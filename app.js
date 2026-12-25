@@ -106,8 +106,6 @@
   const smoothContent = document.getElementById("smoothContent");
   const heroSection = document.getElementById("top");
   const heroName = document.getElementById("heroName");
-  const liquidTurbulence = document.getElementById("liquidTurbulence");
-  const liquidDisplace = document.getElementById("liquidDisplace");
   const radarCanvas = document.getElementById("cyberRadarCanvas");
   const marqueeTrack = document.getElementById("marqueeTrack");
   const worksList = document.getElementById("worksList");
@@ -152,9 +150,7 @@
   let marqueeX = 0;
   let lastFrameVelocity = 0;
 
-  // Pointer Liquid Wave & Directional Stretch State
-  let targetLiquidScale = 0;
-  let currentLiquidScale = 0;
+  // Subtle Directional Stretch State (Crisp Vector, Zero SVG Warp)
   let targetStretchX = 0;
   let currentStretchX = 0;
   let targetStretchY = 1.18;
@@ -170,10 +166,8 @@
       if (lastHeroPx !== null && lastHeroPy !== null) {
         const dx = e.clientX - lastHeroPx;
         const dy = e.clientY - lastHeroPy;
-        const speed = Math.hypot(dx, dy);
-        targetLiquidScale = Math.min(18, Math.max(targetLiquidScale, speed * 0.55));
-        targetStretchX = Math.max(-3.5, Math.min(3.5, dx * 0.14));
-        targetStretchY = 1.18 + Math.min(0.06, Math.abs(dy) * 0.0025);
+        targetStretchX = Math.max(-2.2, Math.min(2.2, dx * 0.1));
+        targetStretchY = 1.18 + Math.min(0.04, Math.abs(dy) * 0.0018);
       }
       lastHeroPx = e.clientX;
       lastHeroPy = e.clientY;
@@ -182,7 +176,6 @@
     heroSection.addEventListener("mouseleave", () => {
       lastHeroPx = null;
       lastHeroPy = null;
-      targetLiquidScale = 0;
       targetStretchX = 0;
       targetStretchY = 1.18;
     });
@@ -360,31 +353,16 @@
       }
     }
 
-    // 7. Interactive Directional Pointer Stretch + Elastic Liquid Wave + RGB Split (60fps)
-    if (!prefersReducedMotion && liquidDisplace && liquidTurbulence && heroName) {
-      currentLiquidScale += (targetLiquidScale - currentLiquidScale) * 0.14;
+    // 7. Crisp Directional Pointer Stretch (No SVG Warp / No Permanent RGB Split)
+    if (!prefersReducedMotion && heroName) {
       currentStretchX += (targetStretchX - currentStretchX) * 0.16;
       currentStretchY += (targetStretchY - currentStretchY) * 0.16;
 
-      targetLiquidScale *= 0.88;
       targetStretchX *= 0.86;
       targetStretchY += (1.18 - targetStretchY) * 0.14;
 
-      if (currentLiquidScale < 0.05 && targetLiquidScale < 0.05) {
-        currentLiquidScale = 0;
-        targetLiquidScale = 0;
-      }
-
-      liquidDisplace.setAttribute("scale", currentLiquidScale.toFixed(2));
-      const freqX = 0.008 + currentLiquidScale * 0.00025;
-      const freqY = 0.025 + currentLiquidScale * 0.00035;
-      liquidTurbulence.setAttribute("baseFrequency", `${freqX.toFixed(4)} ${freqY.toFixed(4)}`);
-
       heroName.style.setProperty("--stretch-x", `${currentStretchX.toFixed(2)}deg`);
       heroName.style.setProperty("--stretch-y", `${currentStretchY.toFixed(3)}`);
-
-      const rgbOffset = currentLiquidScale > 2.2 ? (currentLiquidScale * 0.18).toFixed(2) : "0";
-      heroName.style.setProperty("--rgb-offset", `${rgbOffset}px`);
     }
 
     requestAnimationFrame(updatePhysicsFrame);
@@ -430,7 +408,7 @@
 
       angle += 0.003;
 
-      ctx.strokeStyle = "rgba(200, 247, 220, 0.06)";
+      ctx.strokeStyle = "rgba(244, 244, 240, 0.1)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(cx - maxR, cy);
@@ -443,19 +421,19 @@
       ringRatios.forEach((ratio, idx) => {
         const r = maxR * ratio;
         ctx.beginPath();
-        if (idx % 2 === 1) ctx.setLineDash([6, 8]);
+        if (idx % 2 === 1) ctx.setLineDash([8, 10]);
         else ctx.setLineDash([]);
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = idx === 2 ? "rgba(255, 46, 46, 0.2)" : "rgba(200, 247, 220, 0.12)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = idx === 2 ? "rgba(245, 158, 11, 0.28)" : "rgba(244, 244, 240, 0.18)";
+        ctx.lineWidth = idx === 2 ? 1.5 : 1.1;
         ctx.stroke();
       });
       ctx.setLineDash([]);
 
       ctx.beginPath();
-      ctx.arc(cx, cy, maxR * 0.42, angle, angle + 0.9);
-      ctx.strokeStyle = "rgba(16, 185, 129, 0.35)";
-      ctx.lineWidth = 2;
+      ctx.arc(cx, cy, maxR * 0.42, angle, angle + 0.95);
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
       const nodeCoords = [];
@@ -469,12 +447,12 @@
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(nx, ny);
-        ctx.strokeStyle = "rgba(200, 247, 220, 0.06)";
+        ctx.strokeStyle = "rgba(244, 244, 240, 0.1)";
         ctx.lineWidth = 1;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(nx, ny, 3.5, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 4, 0, Math.PI * 2);
         ctx.fillStyle = n.color;
         ctx.fill();
       });
@@ -483,7 +461,7 @@
         ctx.beginPath();
         ctx.moveTo(nodeCoords[i].x, nodeCoords[i].y);
         ctx.lineTo(nodeCoords[i + 1].x, nodeCoords[i + 1].y);
-        ctx.strokeStyle = "rgba(200, 247, 220, 0.05)";
+        ctx.strokeStyle = "rgba(244, 244, 240, 0.08)";
         ctx.stroke();
       }
 
