@@ -28,10 +28,10 @@
   <meta name="twitter:description" content="AI Systems &amp; Cybersecurity Student | POLINEMA TI-1F • HMTI RMB">
   <meta name="twitter:image" content="https://4asec.github.io/portofolio/assets/og-image.png">
 
-  <!-- Fonts: Silkscreen (Retro Pixel Display) + JetBrains Mono (Clean CLI Body) -->
+  <!-- Fonts: Pixelify Sans (Crisp Pixel Display) + JetBrains Mono (Clean CLI Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Structured Data (schema.org/Person) -->
   <script type="application/ld+json">
@@ -67,7 +67,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <!-- Ultra-Subtle CRT Scanlines -->
@@ -135,7 +135,70 @@
       <p class="hero-ready">System ready. Scroll to explore.<span class="cursor-block" aria-hidden="true"></span></p>
     </section>
 
-    <!-- PROJECTS SECTION (Clean Flat Terminal Index) -->
+    <!-- ABOUT WINDOW (macOS-Style Terminal Window — Jon Saxton Reference) -->
+    <section class="cli-section" id="about" aria-labelledby="aboutHeading">
+      <h2 id="aboutHeading" class="sr-only">About Muhammad Raffa Danendra</h2>
+
+      <div class="mac-window reveal">
+        <div class="mac-titlebar">
+          <div class="mac-dots" aria-hidden="true">
+            <span class="mac-dot dot-red"></span>
+            <span class="mac-dot dot-amber"></span>
+            <span class="mac-dot dot-green"></span>
+          </div>
+          <div class="mac-title">4asec@polinema: ~/about</div>
+          <div class="mac-spacer" aria-hidden="true"></div>
+        </div>
+
+        <div class="mac-body">
+          <!-- Command 1: whoami -->
+          <div class="mac-block">
+            <div class="mac-cmd">
+              <span class="cmd-user">4asec</span><span class="cmd-at">@</span><span class="cmd-host">polinema</span><span class="cmd-path">:~/about$</span> <span class="cmd-text">whoami</span>
+            </div>
+            <div class="mac-out">
+              <div class="about-name">Muhammad Raffa Danendra (4asec)</div>
+              <div class="about-role">AI Systems &amp; Cybersecurity Student specializing in Local-First AI</div>
+              <div class="about-comments">
+                <div>// Informatics Engineering @ Politeknik Negeri Malang (TI-1F)</div>
+                <div>// Class Leader TI-1F &amp; Fungsionaris HMTI (Riset Minat Bakat / RMB)</div>
+                <div>// Malang, East Java, Indonesia</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Command 2: cat ./skills.txt -->
+          <div class="mac-block">
+            <div class="mac-cmd">
+              <span class="cmd-user">4asec</span><span class="cmd-at">@</span><span class="cmd-host">polinema</span><span class="cmd-path">:~/about$</span> <span class="cmd-text">cat ./skills.txt</span>
+            </div>
+            <ul class="about-skills">
+              <li><span class="skill-arrow">→</span> <span>Cybersecurity: Red/Blue Team, PortSwigger Labs, Burp Suite Pro, Kali/WSL2</span></li>
+              <li><span class="skill-arrow">→</span> <span>OSINT &amp; Threat Intel: Maigret, Social Analyzer, Passive Recon</span></li>
+              <li><span class="skill-arrow">→</span> <span>AI &amp; Systems: Python, PyTorch, CUDA, FastAPI, llama.cpp</span></li>
+              <li><span class="skill-arrow">→</span> <span>Security Engineering: SQLite WAL, HMAC-SHA256 Gating, Path Fencing</span></li>
+              <li><span class="skill-arrow">→</span> <span>Languages &amp; Hardware: Java, C++, HTML/CSS/JS, Arduino Nano, ESP32</span></li>
+              <li><span class="skill-arrow">→</span> <span>Beyond Code: Waveform Free 13, Yamaha Piano, ECU Juken 5++ &amp; CVT</span></li>
+            </ul>
+          </div>
+
+          <!-- Command 3: cat ./background.txt -->
+          <div class="mac-block">
+            <div class="mac-cmd">
+              <span class="cmd-user">4asec</span><span class="cmd-at">@</span><span class="cmd-host">polinema</span><span class="cmd-path">:~/about$</span> <span class="cmd-text">cat ./background.txt</span>
+            </div>
+            <div class="mac-out about-bg">
+              <div>D4 Teknik Informatika @ Politeknik Negeri Malang (2026 — Now)</div>
+              <div>Active HMTI (RMB) member &amp; LDK Dodikjur Brawijaya Malang graduate</div>
+              <div>Alumni SMAN 01 Batu — 6 organizations, Best-in-Cohort IoT Glove, Karate</div>
+              <div class="about-comment-end">// Building secure-by-design systems, one commit at a time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION (Terminal README Cards — Jon Saxton Reference) -->
     <section class="cli-section" id="projects" aria-labelledby="projectsHeading">
       <div class="section-head reveal">
         <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> ls -la ./projects/</div>
@@ -150,7 +213,7 @@
         <button type="button" class="filter-btn" data-filter="defense-osint">defense-osint</button>
       </div>
 
-      <div class="projects-list reveal" id="projectsList"></div>
+      <div class="projects-cards" id="projectsList"></div>
     </section>
 
     <!-- TIMELINE SECTION (Minimal git log) -->
@@ -214,34 +277,6 @@
       <div class="certs-list reveal" id="certsList"></div>
     </section>
 
-    <!-- TECH STACK (Minimal 3-column CLI rows) -->
-    <section class="cli-section" id="stack" aria-labelledby="stackHeading">
-      <div class="section-head reveal">
-        <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> cat skills.txt</div>
-        <h2 id="stackHeading" class="section-title">STACK &amp; INTERESTS</h2>
-      </div>
-
-      <div class="stack-grid reveal">
-        <div class="stack-col">
-          <div class="stack-label">01 // CYBERSECURITY</div>
-          <p class="stack-items">Red &amp; Blue Team, PortSwigger Labs, Burp Suite Pro, Kali Linux / WSL2, OSINT (Maigret, Social Analyzer)</p>
-        </div>
-        <div class="stack-col">
-          <div class="stack-label">02 // AI &amp; SYSTEMS</div>
-          <p class="stack-items">Python, PyTorch, CUDA, FastAPI, SQLite WAL, Local LLM (llama.cpp / GGUF)</p>
-        </div>
-        <div class="stack-col">
-          <div class="stack-label">03 // LANGUAGES &amp; HARDWARE</div>
-          <p class="stack-items">Java, C++, HTML5 / CSS3 / JS, Arduino Nano / Uno, ESP32, Sensors</p>
-        </div>
-      </div>
-
-      <div class="beyond-line reveal">
-        <span class="beyond-key">BEYOND CODE</span>
-        <span class="beyond-val">Embedded Prototyping · Audio Production (Waveform Free 13, Yamaha Digital Piano) · Automotive Tuning (ECU Juken 5++ &amp; CVT, Soul GT 125)</span>
-      </div>
-    </section>
-
     <!-- CONTACT & OPTIONAL MINI SHELL -->
     <section class="cli-section" id="contact" aria-labelledby="contactHeading">
       <div class="section-head reveal">
@@ -265,10 +300,10 @@
         <a href="https://www.linkedin.com/in/raffa-danendra/" target="_blank" rel="noopener noreferrer" class="cli-link-btn">[linkedin ↗]</a>
       </div>
 
-      <!-- Compact Interactive CLI (Tucked cleanly at bottom) -->
+      <!-- Compact Interactive CLI -->
       <div class="mini-shell reveal" aria-label="Interactive Terminal Prompt">
         <div class="mini-shell-out" id="terminalOutput" role="log" aria-live="polite">
-          <div class="term-line term-dim">Type <code>help</code> to run quick commands (whoami, projects, skills, certs, contact, clear).</div>
+          <div class="term-line term-dim">Type <code>help</code> to run quick commands (whoami, about, projects, open &lt;slug&gt;, certs, contact, clear).</div>
         </div>
         <form class="mini-shell-form" id="terminalForm" autocomplete="off">
           <label for="terminalInput" class="mini-prompt">guest@4asec:~$</label>
@@ -319,7 +354,7 @@
           <p class="modal-metrics" id="modalMetrics"></p>
         </div>
         <div class="modal-actions">
-          <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" id="modalRepoLink" class="cli-link-btn">[open github ↗]</a>
+          <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" id="modalRepoLink" class="readme-btn">→ ./open --github</a>
           <button type="button" class="cli-link-btn" data-close-modal>[close]</button>
         </div>
       </div>
@@ -342,6 +377,6 @@
 
   <div class="cli-toast" id="cliToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

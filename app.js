@@ -1,5 +1,6 @@
 /* ==========================================================================
-   4ASEC // ULTRA-CLEAN VINTAGE CLI PORTFOLIO ENGINE
+   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v4)
+   README Project Cards • macOS About Window • Cert Lightbox • Mini Shell
    ========================================================================== */
 
 (function () {
@@ -10,12 +11,14 @@
       id: "01",
       slug: "asa-ai",
       filter: "ai-security",
+      role: "Lead Architect",
       category: "AI Systems & Security",
       year: "2026",
       title: "ASA-AI",
+      blueprint: "23 Modules · 41 Tools · HMAC-SHA256 · RTX 3050 (47.97 tok/s)",
       stack: ["Python", "SQLite WAL", "llama.cpp", "FastAPI", "HMAC-SHA256"],
       summary:
-        "23-module local-first modular monolith AI with 41 tools, HMAC-SHA256 gating, and RTX 3050 local inference.",
+        "23-module local-first modular monolith AI with 41 tools across 4 autonomy tiers, HMAC-SHA256 gating, and verified RTX 3050 local inference.",
       overview:
         "A 23-module, 41-tool local-first personal AI operating system engineered to unify autonomous academic tracking, cybersecurity scope guarding, financial/vehicle telemetry, and automated project scaffolding without cloud lock-in.",
       arch: [
@@ -33,12 +36,14 @@
       id: "02",
       slug: "nusavision",
       filter: "defense-osint",
+      role: "Security Architect",
       category: "Kartika Cyber Hackathon",
       year: "2026",
       title: "NusaVision",
+      blueprint: "Multi-Agent Pipeline · Passive OSINT · SOCMINT · Triage",
       stack: ["Python", "Multi-Agent AI", "Passive OSINT", "SOCMINT"],
       summary:
-        "Multi-agent passive OSINT and threat-intelligence pipeline for blue-team triage.",
+        "Multi-agent passive OSINT and threat-intelligence pipeline orchestrating entity correlation and structured defensive briefings for blue-team triage.",
       overview:
         "A multi-agent OSINT and threat intelligence architecture built for Kartika Cyber Hackathon 2026, orchestrating passive reconnaissance, cross-source entity correlation, and prioritized defensive briefings.",
       arch: [
@@ -55,12 +60,14 @@
       id: "03",
       slug: "hydrogrid",
       filter: "iot-hardware",
+      role: "System Designer",
       category: "PKM-GFT Edge IoT",
       year: "2026",
       title: "HydroGrid",
+      blueprint: "Box-Culvert Telemetry · ESP32 · Ultrasonic Nodes · Alerting",
       stack: ["ESP32", "Ultrasonic Sensors", "Edge IoT", "Telemetry"],
       summary:
-        "Smart box-culvert drainage and predictive urban flood mitigation architecture.",
+        "Smart box-culvert drainage and predictive urban flood mitigation architecture created for PKM-GFT POLINEMA.",
       overview:
         "An IoT smart box-culvert drainage and flood mitigation concept designed for PKM-GFT POLINEMA to transform passive urban drainage into an active edge-telemetry and diversion grid.",
       arch: [
@@ -74,14 +81,16 @@
     },
     {
       id: "04",
-      slug: "sign-glove",
+      slug: "iot-sign-glove",
       filter: "iot-hardware",
+      role: "Hardware & Firmware",
       category: "SMAN 01 Batu — Best Project",
       year: "2025",
       title: "IoT Sign-Language Glove",
+      blueprint: "Arduino Nano · Flex Sensors · C++ Calibration · Wearable",
       stack: ["Arduino Nano", "C++", "Flex Sensors", "Embedded"],
       summary:
-        "Wearable flex-sensor glove translating hand gestures; Best-in-Cohort at SMAN 01 Batu.",
+        "Wearable assistive glove translating real-time hand gestures via flex sensors; awarded Best-in-Cohort at SMAN 01 Batu.",
       overview:
         "A wearable assistive communication prototype powered by an Arduino Nano microcontroller and multi-finger flex sensors, translating real-time hand articulation into accessible digital output.",
       arch: [
@@ -96,14 +105,16 @@
     },
     {
       id: "05",
-      slug: "xploit-bots",
+      slug: "xploit-and-bots",
       filter: "defense-osint",
+      role: "Developer & Researcher",
       category: "OPSI & Python Defense",
       year: "2025",
       title: "X:PLOIT & Security Bots",
+      blueprint: "OPSI Cyber Simulation · Honeypot Channels · Audit Logs",
       stack: ["Python", "Discord API", "Honeypot", "Audit Logging"],
       summary:
-        "OPSI cybersecurity research simulation paired with Python honeypot & audit bots.",
+        "OPSI cybersecurity research simulation paired with Python honeypot decoy channels and tamper-aware audit-logging bots.",
       overview:
         "A dual defensive initiative combining X:PLOIT—an interactive cybersecurity research simulation for OPSI—with Python-based Discord honeypot traps and immutable audit-logging bots.",
       arch: [
@@ -118,14 +129,16 @@
     },
     {
       id: "06",
-      slug: "nullbyte",
+      slug: "nullbyte-tooling",
       filter: "ai-security",
+      role: "Maintainer",
       category: "Open Source Tooling",
       year: "2025",
       title: "NullByte-Collective & CLI Tooling",
+      blueprint: "Python CLI Helpers · Kali Linux · WSL2 Automation",
       stack: ["Python", "Bash", "Kali Linux", "WSL2"],
       summary:
-        "Open-source security utilities and Kali Linux / WSL2 automation scripts under 4asec.",
+        "Open-source security utilities and Kali Linux / WSL2 automation scripts published publicly under the 4asec ecosystem.",
       overview:
         "Open-source security utilities, Kali Linux / WSL2 environment automation scripts, and developer tooling maintained under the 4asec & NullByte-Collective ecosystem.",
       arch: [
@@ -252,21 +265,58 @@
       filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.filter === filter);
 
     projectsList.innerHTML = list
-      .map(
-        (p) => `
-        <article class="project-item">
-          <button type="button" class="project-btn" data-open-project="${escapeHtml(p.slug)}">
-            <span class="proj-id">${escapeHtml(p.id)}</span>
-            <span class="proj-title-wrap">
-              <span class="proj-title">${escapeHtml(p.title)}</span>
-              <span class="proj-cat">${escapeHtml(p.category)}</span>
-            </span>
-            <p class="proj-summary">${escapeHtml(p.summary)}</p>
-            <span class="proj-year">${escapeHtml(p.year)}</span>
-          </button>
-        </article>
-      `
-      )
+      .map((p) => {
+        const hasImage = Array.isArray(p.images) && p.images.length > 0;
+        const mediaContent = hasImage
+          ? `<img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(p.title)} preview" class="readme-media-img" loading="lazy" onerror="this.style.display='none';">`
+          : `<div class="readme-placeholder">
+              <div class="ph-top">
+                <span class="ph-id">[${escapeHtml(p.id)} // ${escapeHtml(p.year)}]</span>
+                <span>./projects/${escapeHtml(p.slug)}</span>
+              </div>
+              <div class="ph-center">
+                <div class="ph-title">${escapeHtml(p.title)}</div>
+                <div class="ph-arch">&gt; ${escapeHtml(p.blueprint)}</div>
+              </div>
+              <div class="ph-bottom">
+                <span>STACK: ${escapeHtml(p.stack.slice(0, 4).join(" · "))}</span>
+                <span>[CLICK TO INSPECT]</span>
+              </div>
+            </div>`;
+
+        return `
+          <article class="readme-card">
+            <div class="readme-topbar">
+              <div class="readme-path">
+                <span class="readme-dollar">$</span>
+                <span>cat ./${escapeHtml(p.slug)}/README.md</span>
+              </div>
+              <span class="readme-mode">read</span>
+            </div>
+
+            <div class="readme-media-wrap">
+              <button type="button" class="readme-media-btn" data-open-project="${escapeHtml(p.slug)}" aria-label="Open ${escapeHtml(p.title)} details">
+                ${mediaContent}
+              </button>
+            </div>
+
+            <div class="readme-body">
+              <h3 class="readme-title">${escapeHtml(p.title)}</h3>
+              <p class="readme-desc">${escapeHtml(p.summary)}</p>
+
+              <div class="readme-tags">
+                <span class="readme-tag">Role: ${escapeHtml(p.role)}</span>
+                <span class="readme-tag">Category: ${escapeHtml(p.category)}</span>
+                <span class="readme-tag">Year: ${escapeHtml(p.year)}</span>
+              </div>
+
+              <button type="button" class="readme-btn" data-open-project="${escapeHtml(p.slug)}">
+                → ./open --detail
+              </button>
+            </div>
+          </article>
+        `;
+      })
       .join("");
 
     projectsList.querySelectorAll("[data-open-project]").forEach((btn) => {
@@ -318,7 +368,7 @@
     const p = PROJECTS.find((item) => item.slug === slug);
     if (!p || !projectModal) return;
 
-    modalChromeTitle.textContent = `cat ./projects/${p.slug}/README.md`;
+    modalChromeTitle.textContent = `cat ./${p.slug}/README.md`;
     modalCat.textContent = p.category;
     modalYear.textContent = p.year;
     modalTitle.textContent = `${p.id} // ${p.title}`;
@@ -411,10 +461,13 @@
     const arg = rest.join(" ").toLowerCase();
 
     if (cmd === "help") {
-      appendLine("commands: whoami, projects, open <slug>, skills, certs, contact, clear", "term-dim");
+      appendLine("commands: whoami, about, projects, open <slug>, certs, contact, clear", "term-dim");
     } else if (cmd === "whoami") {
       appendLine("Muhammad Raffa Danendra (4asec) — AI Systems & Cybersecurity Student @ POLINEMA", "term-ok");
       scrollToSection("whoami");
+    } else if (cmd === "about" || cmd === "skills") {
+      appendLine("-> Opening ~/about terminal window", "term-ok");
+      scrollToSection("about");
     } else if (cmd === "projects" || cmd === "ls") {
       PROJECTS.forEach((p) => appendLine(`  ${p.id}  ${p.slug} — ${p.title}`, "term-dim"));
       scrollToSection("projects");
@@ -422,9 +475,6 @@
       const m = PROJECTS.find((p) => p.slug === arg || p.id === arg || p.title.toLowerCase().includes(arg));
       if (m) openProjectModal(m.slug);
       else appendLine(`open: '${arg || "(empty)"}' not found`, "term-err");
-    } else if (cmd === "skills") {
-      appendLine("Python, AI Agents, PyTorch, CUDA, Web Security, Burp Suite, OSINT, Arduino/ESP32", "term-dim");
-      scrollToSection("stack");
     } else if (cmd === "certs") {
       CERTS.forEach((c) => appendLine(`  ${c.id}  ${c.title} (${c.year})`, "term-dim"));
       scrollToSection("certs");

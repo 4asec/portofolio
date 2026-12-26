@@ -1,23 +1,29 @@
 /* ==========================================================================
-   4ASEC // ULTRA-CLEAN VINTAGE CLI PORTFOLIO
-   Reference: Jon Saxton (https://onepagelove.com/jon-saxton)
+   4ASEC // VINTAGE CLI PORTFOLIO — EXACT JON SAXTON STRUCTURE
+   Pixelify Sans Hero • macOS Terminal About • README Project Cards
    ========================================================================== */
 
 :root {
   --bg: #080A08;
-  --surface: #0D110D;
+  --surface: #0A0E0A;
+  --surface-alt: #0D120D;
   --text: #DCE6DC;
   --text-dim: #687568;
-  --text-muted: #93A393;
-  --green: #00E65B;
+  --text-muted: #9AA89A;
+  --green: #22C55E;
+  --green-bright: #00E65B;
   --green-neon: #00FF41;
   --green-soft: #4ADE80;
-  --green-shadow: #007A29;
+  --green-shadow: #006E26;
   --amber: #F59E0B;
-  --border: rgba(0, 230, 91, 0.25);
-  --border-subtle: rgba(0, 230, 91, 0.14);
+  --amber-border: rgba(245, 158, 11, 0.55);
+  --cyan: #38BDF8;
+  --red: #EF4444;
+  --border: rgba(34, 197, 94, 0.35);
+  --border-dim: rgba(34, 197, 94, 0.22);
+  --border-subtle: rgba(34, 197, 94, 0.14);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-pixel: "Silkscreen", "JetBrains Mono", monospace;
+  --font-pixel: "Pixelify Sans", "JetBrains Mono", monospace;
   --max-w: 980px;
 }
 
@@ -46,8 +52,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 ::selection {
-  background: var(--green);
+  background: var(--green-bright);
   color: #050805;
 }
 
@@ -63,11 +81,11 @@ input {
 }
 
 code {
-  color: var(--green);
+  color: var(--green-bright);
   font-size: 0.94em;
 }
 
-/* Subtle CRT Scanlines (barely perceptible, zero text blur) */
+/* Subtle CRT Scanlines */
 .crt-scanlines {
   position: fixed;
   inset: 0;
@@ -77,10 +95,10 @@ code {
     to bottom,
     transparent 0px,
     transparent 2px,
-    rgba(0, 0, 0, 0.16) 3px,
-    rgba(0, 0, 0, 0.16) 4px
+    rgba(0, 0, 0, 0.15) 3px,
+    rgba(0, 0, 0, 0.15) 4px
   );
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
 /* ==========================================================================
@@ -93,7 +111,7 @@ code {
   background: rgba(8, 10, 8, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(0, 230, 91, 0.25);
 }
 
 .cli-header-inner {
@@ -109,9 +127,8 @@ code {
 .cli-brand {
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--green-bright);
   white-space: nowrap;
-  text-shadow: 0 0 8px rgba(0, 230, 91, 0.25);
 }
 
 .cli-nav {
@@ -122,15 +139,14 @@ code {
 
 .cli-nav-link {
   font-size: 0.8rem;
-  color: rgba(0, 230, 91, 0.62);
-  transition: color 0.15s ease, text-shadow 0.15s ease;
+  color: rgba(0, 230, 91, 0.6);
+  transition: color 0.15s ease;
   white-space: nowrap;
 }
 
 .cli-nav-link:hover,
 .cli-nav-link.is-active {
   color: var(--green-neon);
-  text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
 }
 
 /* ==========================================================================
@@ -143,30 +159,29 @@ code {
 }
 
 /* ==========================================================================
-   Hero — Jon Saxton Minimal Structure
+   Hero — Sharp 1-Line Pixelify Sans + Boot Log
    ========================================================================== */
 .hero {
   min-height: calc(100vh - 52px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 4.5rem 0 4rem;
+  padding: 4rem 0 3.5rem;
 }
 
 .hero-identity {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
-  margin-bottom: 3rem;
+  gap: 2rem;
+  margin-bottom: 2.75rem;
 }
 
 .avatar-frame {
-  width: 148px;
-  height: 148px;
+  width: 142px;
+  height: 142px;
   flex-shrink: 0;
-  border: 2px solid var(--green);
+  border: 2px solid var(--green-bright);
   background: var(--surface);
-  box-shadow: 0 0 22px rgba(0, 230, 91, 0.12);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -192,29 +207,30 @@ code {
 
 .avatar-monogram {
   font-family: var(--font-pixel);
-  font-size: 2.4rem;
+  font-size: 2.75rem;
+  font-weight: 700;
   color: var(--green-neon);
-  text-shadow: 0 0 14px rgba(0, 255, 65, 0.35);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .hero-pixel-name {
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: clamp(2rem, 5.2vw, 4.1rem);
+  font-size: clamp(2.2rem, 5.2vw, 4.6rem);
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: 0.01em;
   color: var(--green-neon);
+  white-space: nowrap;
+  /* Crisp pixel edge shadow — no heavy blur */
   text-shadow:
-    0 3px 0 var(--green-shadow),
-    0 0 20px rgba(0, 255, 65, 0.32);
-  word-break: break-word;
+    0 2px 0 var(--green-shadow),
+    0 0 6px rgba(0, 255, 65, 0.22);
 }
 
 /* 2-Column Boot Log */
 .boot-log {
-  margin: 0 0 2.25rem;
+  margin: 0 0 2.2rem;
   display: flex;
   flex-direction: column;
   gap: 0.42rem;
@@ -224,7 +240,7 @@ code {
 .boot-row {
   display: grid;
   grid-template-columns: 156px minmax(0, 1fr);
-  gap: 1.15rem;
+  gap: 1.1rem;
   align-items: baseline;
 }
 
@@ -241,7 +257,7 @@ code {
 }
 
 .boot-ok {
-  color: var(--green);
+  color: var(--green-bright);
   font-weight: 600;
   margin-right: 0.5rem;
 }
@@ -258,8 +274,7 @@ code {
 .hero-ready {
   margin: 0;
   font-size: 0.88rem;
-  color: var(--green);
-  text-shadow: 0 0 8px rgba(0, 230, 91, 0.2);
+  color: var(--green-bright);
 }
 
 .cursor-block {
@@ -268,7 +283,7 @@ code {
   height: 1em;
   margin-left: 0.4rem;
   vertical-align: -0.15em;
-  background: var(--green);
+  background: var(--green-bright);
   animation: blinkCursor 1.05s steps(1, end) infinite;
 }
 
@@ -278,7 +293,7 @@ code {
 }
 
 /* ==========================================================================
-   Below-the-Fold Sections (Flat, Clean, Zero Box Clutter)
+   Common Section Styling
    ========================================================================== */
 .cli-section {
   padding: 3.75rem 0;
@@ -286,13 +301,13 @@ code {
 }
 
 .section-head {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.65rem;
 }
 
 .cmd-line {
   font-size: 0.78rem;
   color: var(--text-dim);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .prompt-green {
@@ -302,19 +317,136 @@ code {
 .section-title {
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  font-size: clamp(1.35rem, 2.8vw, 1.95rem);
   font-weight: 700;
   color: var(--green-neon);
   letter-spacing: 0.02em;
 }
 
-/* Filter Bar */
+/* ==========================================================================
+   macOS-Style Terminal About Window (Reference Screenshot #2)
+   ========================================================================== */
+.mac-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+}
+
+.mac-titlebar {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border-dim);
+  background: var(--surface-alt);
+}
+
+.mac-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mac-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-red { background: var(--red); }
+.dot-amber { background: var(--amber); }
+.dot-green { background: var(--green); }
+
+.mac-title {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mac-body {
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.mac-cmd {
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+  word-break: break-word;
+}
+
+.cmd-user { color: var(--amber); font-weight: 600; }
+.cmd-at { color: var(--text-dim); }
+.cmd-host { color: var(--cyan); }
+.cmd-path { color: var(--green); }
+.cmd-text { color: var(--text); }
+
+.about-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--green-neon);
+  margin-bottom: 0.35rem;
+}
+
+.about-role {
+  font-size: 0.88rem;
+  color: var(--green-soft);
+  margin-bottom: 0.75rem;
+}
+
+.about-comments {
+  font-size: 0.82rem;
+  color: rgba(74, 222, 128, 0.58);
+  line-height: 1.75;
+}
+
+.about-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.84rem;
+  color: var(--green-soft);
+}
+
+.about-skills li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+}
+
+.skill-arrow {
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.about-bg {
+  padding-left: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.about-comment-end {
+  margin-top: 0.65rem;
+  color: rgba(74, 222, 128, 0.58);
+}
+
+/* ==========================================================================
+   Projects — Terminal README Window Cards (Reference Screenshot #1)
+   ========================================================================== */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.4rem;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
   font-size: 0.78rem;
 }
 
@@ -343,81 +475,209 @@ code {
   font-weight: 600;
 }
 
-/* Flat Projects List */
-.projects-list {
+.projects-cards {
   display: flex;
   flex-direction: column;
+  gap: 1.85rem;
 }
 
-.project-item {
-  border-top: 1px dashed var(--border);
+.readme-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.project-item:last-child {
-  border-bottom: 1px dashed var(--border);
+.readme-card:hover {
+  border-color: rgba(34, 197, 94, 0.62);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
 }
 
-.project-btn {
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: none;
-  padding: 1.1rem 0.25rem;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1.2fr) minmax(0, 1.6fr) 56px;
-  gap: 1rem;
-  align-items: baseline;
-  transition: padding-left 0.18s ease, background-color 0.18s ease;
+.readme-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.58rem 1rem;
+  border-bottom: 1px solid var(--border-dim);
+  background: var(--surface-alt);
+  font-size: 0.78rem;
 }
 
-.project-btn:hover {
-  background: rgba(0, 230, 91, 0.04);
-  padding-left: 0.65rem;
-}
-
-.proj-id {
-  color: var(--green);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.proj-title-wrap {
+.readme-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   min-width: 0;
+  color: var(--green);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.proj-title {
-  display: block;
-  font-size: 0.96rem;
+.readme-dollar {
+  color: var(--amber);
   font-weight: 700;
-  color: var(--text);
 }
 
-.project-btn:hover .proj-title {
-  color: var(--green-neon);
+.readme-mode {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  flex-shrink: 0;
 }
 
-.proj-cat {
+.readme-media-wrap {
+  padding: 1rem 1rem 0;
+}
+
+.readme-media-btn {
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-dim);
+  background: #060906;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  text-align: left;
+}
+
+.readme-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.readme-media-btn:hover .readme-media-img {
+  transform: scale(1.02);
+}
+
+/* Clean 16:9 Terminal Blueprint Placeholder when no image file is attached */
+.readme-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem 1.5rem;
+  background-color: #070B07;
+  background-image:
+    linear-gradient(rgba(34, 197, 94, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 197, 94, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.ph-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
   font-size: 0.72rem;
   color: var(--text-dim);
-  margin-top: 0.15rem;
 }
 
-.proj-summary {
-  margin: 0;
-  font-size: 0.81rem;
-  color: var(--text-muted);
+.ph-id {
+  color: var(--amber);
+  font-weight: 600;
 }
 
-.proj-year {
+.ph-center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ph-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.6rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  color: var(--green-neon);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 0 var(--green-shadow);
+}
+
+.ph-arch {
   font-size: 0.78rem;
-  color: var(--text-dim);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+  color: var(--green-soft);
+  opacity: 0.85;
 }
 
-/* Minimal Git Timeline */
+.ph-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-dim);
+  padding-top: 0.55rem;
+}
+
+.readme-body {
+  padding: 1.15rem 1rem 1.25rem;
+}
+
+.readme-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.readme-desc {
+  margin: 0 0 0.9rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 72ch;
+}
+
+.readme-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.readme-tag {
+  font-size: 0.7rem;
+  color: var(--green-soft);
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid var(--border-dim);
+  padding: 0.16rem 0.5rem;
+}
+
+.readme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.44rem 0.85rem;
+  background: transparent;
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.readme-btn:hover,
+.readme-btn:focus-visible {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: var(--amber);
+  outline: none;
+}
+
+/* ==========================================================================
+   Minimal Git Timeline
+   ========================================================================== */
 .git-list {
   position: relative;
   padding-left: 1.75rem;
@@ -432,7 +692,7 @@ code {
   bottom: 8px;
   left: 5px;
   width: 1px;
-  background: rgba(0, 230, 91, 0.2);
+  background: rgba(34, 197, 94, 0.22);
 }
 
 .git-rail-fill {
@@ -459,7 +719,6 @@ code {
 
 .git-dot-active {
   background: var(--green-neon);
-  box-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
 }
 
 .git-meta-line {
@@ -470,17 +729,9 @@ code {
   margin-bottom: 0.25rem;
 }
 
-.git-hash {
-  color: var(--amber);
-}
-
-.git-period {
-  color: var(--green);
-}
-
-.git-branch {
-  color: var(--text-dim);
-}
+.git-hash { color: var(--amber); }
+.git-period { color: var(--green); }
+.git-branch { color: var(--text-dim); }
 
 .git-title {
   margin: 0 0 0.35rem;
@@ -499,7 +750,9 @@ code {
   color: var(--text);
 }
 
-/* Flat Certifications List */
+/* ==========================================================================
+   Flat Certifications List
+   ========================================================================== */
 .certs-list {
   display: flex;
   flex-direction: column;
@@ -519,15 +772,8 @@ code {
   border-bottom: 1px dashed var(--border-subtle);
 }
 
-.cert-id {
-  color: var(--green);
-  font-size: 0.75rem;
-}
-
-.cert-name {
-  color: var(--text);
-  font-weight: 600;
-}
+.cert-id { color: var(--green); font-size: 0.75rem; }
+.cert-name { color: var(--text); font-weight: 600; }
 
 .cert-note {
   display: block;
@@ -536,27 +782,14 @@ code {
   font-weight: 400;
 }
 
-.cert-issuer {
-  color: var(--text-muted);
-  font-size: 0.78rem;
-}
-
-.cert-year {
-  color: var(--amber);
-  font-size: 0.76rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.cert-status {
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  text-align: right;
-}
+.cert-issuer { color: var(--text-muted); font-size: 0.78rem; }
+.cert-year { color: var(--amber); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+.cert-status { font-size: 0.72rem; color: var(--text-dim); text-align: right; }
 
 .cert-view-btn {
   background: transparent;
   border: none;
-  color: var(--green);
+  color: var(--amber);
   font-size: 0.74rem;
   cursor: pointer;
   padding: 0;
@@ -564,52 +797,12 @@ code {
 }
 
 .cert-view-btn:hover {
-  color: var(--green-neon);
   text-decoration: underline;
 }
 
-/* Stack & Beyond */
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
-  margin-bottom: 1.75rem;
-}
-
-.stack-label {
-  font-size: 0.74rem;
-  color: var(--green);
-  font-weight: 700;
-  margin-bottom: 0.45rem;
-  letter-spacing: 0.04em;
-}
-
-.stack-items {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.beyond-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
-  padding-top: 1.15rem;
-  border-top: 1px dashed var(--border-subtle);
-  font-size: 0.8rem;
-}
-
-.beyond-key {
-  color: var(--text-dim);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.beyond-val {
-  color: var(--text-muted);
-}
-
-/* Contact JSON */
+/* ==========================================================================
+   Contact JSON & Mini Shell
+   ========================================================================== */
 .json-block {
   margin: 0 0 1.25rem;
   padding: 0;
@@ -624,9 +817,8 @@ code {
 .j-amber { color: var(--amber); }
 
 .j-link {
-  color: var(--green);
+  color: var(--green-bright);
   border-bottom: 1px dashed var(--border);
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .j-link:hover {
@@ -648,15 +840,12 @@ code {
   color: var(--green);
   font-size: 0.82rem;
   cursor: pointer;
-  transition: color 0.15s ease, text-shadow 0.15s ease;
 }
 
 .cli-link-btn:hover {
   color: var(--green-neon);
-  text-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
 }
 
-/* Compact Mini Shell (Bottom) */
 .mini-shell {
   padding-top: 1.25rem;
   border-top: 1px dashed var(--border-subtle);
@@ -672,14 +861,10 @@ code {
   font-size: 0.79rem;
 }
 
-.term-line {
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
+.term-line { white-space: pre-wrap; word-break: break-word; }
 .term-dim { color: var(--text-dim); }
-.term-cmd { color: var(--green); }
-.term-err { color: #F87171; }
+.term-cmd { color: var(--green-bright); }
+.term-err { color: var(--red); }
 .term-ok { color: var(--green-soft); }
 
 .mini-shell-form {
@@ -724,13 +909,8 @@ code {
   color: var(--text-dim);
 }
 
-.footer-top {
-  color: var(--green);
-}
-
-.footer-top:hover {
-  color: var(--green-neon);
-}
+.footer-top { color: var(--green); }
+.footer-top:hover { color: var(--green-neon); }
 
 /* ==========================================================================
    Project Modal & Lightbox
@@ -762,7 +942,7 @@ code {
 .lightbox-box {
   position: relative;
   z-index: 1;
-  width: min(740px, 100%);
+  width: min(760px, 100%);
   max-height: 88vh;
   background: var(--bg);
   border: 1px solid var(--green);
@@ -771,13 +951,8 @@ code {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
 }
 
-.lightbox-modal {
-  z-index: 1200;
-}
-
-.lightbox-box {
-  width: min(920px, 100%);
-}
+.lightbox-modal { z-index: 1200; }
+.lightbox-box { width: min(920px, 100%); }
 
 .modal-topbar {
   display: flex;
@@ -785,7 +960,8 @@ code {
   align-items: center;
   gap: 1rem;
   padding: 0.6rem 1rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-dim);
+  background: var(--surface-alt);
   font-size: 0.76rem;
   color: var(--text-muted);
 }
@@ -798,9 +974,7 @@ code {
   cursor: pointer;
 }
 
-.modal-close:hover {
-  color: var(--green-neon);
-}
+.modal-close:hover { color: var(--green-neon); }
 
 .modal-body {
   padding: 1.35rem 1.25rem;
@@ -818,7 +992,7 @@ code {
 .modal-title {
   margin: 0 0 0.7rem;
   font-family: var(--font-pixel);
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
   color: var(--green-neon);
 }
 
@@ -849,9 +1023,7 @@ code {
   display: block;
 }
 
-.modal-block {
-  margin-bottom: 1.1rem;
-}
+.modal-block { margin-bottom: 1.1rem; }
 
 .modal-block h3 {
   margin: 0 0 0.35rem;
@@ -891,6 +1063,7 @@ code {
 
 .modal-actions {
   display: flex;
+  align-items: center;
   gap: 1.25rem;
   margin-top: 1.25rem;
 }
@@ -931,7 +1104,7 @@ code {
   transform: translateY(0);
 }
 
-/* Subtle Scroll Reveal */
+/* Subtle Reveal */
 .reveal {
   opacity: 0;
   transform: translateY(10px);
@@ -944,24 +1117,16 @@ code {
 }
 
 /* ==========================================================================
-   Responsive (Clean Mobile Stack Matching Reference Screenshot)
+   Responsive Design (Zero Horizontal Overflow)
    ========================================================================== */
 @media (max-width: 720px) {
   .cli-header-inner {
     padding: 0.7rem 1.1rem;
   }
 
-  .cli-brand {
-    font-size: 0.78rem;
-  }
-
-  .cli-nav {
-    gap: 0.9rem;
-  }
-
-  .cli-nav-link {
-    font-size: 0.74rem;
-  }
+  .cli-brand { font-size: 0.78rem; }
+  .cli-nav { gap: 0.9rem; }
+  .cli-nav-link { font-size: 0.74rem; }
 
   .cli-container {
     padding: 0 1.1rem 2.75rem;
@@ -969,31 +1134,29 @@ code {
 
   .hero {
     min-height: auto;
-    padding: 3.75rem 0 3.25rem;
-    align-items: flex-start;
+    padding: 3.5rem 0 3rem;
   }
 
   .hero-identity {
-    width: 100%;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
+    gap: 1.35rem;
+    margin-bottom: 2.35rem;
   }
 
   .avatar-frame {
-    width: 128px;
-    height: 128px;
+    width: 126px;
+    height: 126px;
   }
 
   .hero-pixel-name {
-    font-size: clamp(1.65rem, 8.2vw, 2.6rem);
+    white-space: normal;
+    font-size: clamp(2rem, 10vw, 3rem);
     text-align: center;
   }
 
   .boot-log {
-    width: 100%;
     gap: 0.55rem;
     font-size: 0.77rem;
   }
@@ -1002,22 +1165,27 @@ code {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    align-items: baseline;
   }
 
-  .boot-row dt {
-    font-size: 0.74rem;
-    min-width: auto;
+  .boot-row dt { font-size: 0.74rem; }
+
+  .mac-titlebar {
+    grid-template-columns: 60px minmax(0, 1fr) 24px;
   }
 
-  .project-btn {
-    grid-template-columns: 32px minmax(0, 1fr) 44px;
-    gap: 0.5rem 0.65rem;
+  .mac-body {
+    padding: 1.25rem 1.15rem;
+    gap: 1.5rem;
   }
 
-  .proj-summary {
-    grid-column: 2 / -1;
-    margin-top: 0.1rem;
+  .readme-placeholder {
+    padding: 0.95rem 1rem;
+  }
+
+  .ph-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
   }
 
   .cert-row {
@@ -1032,25 +1200,10 @@ code {
     grid-column: 2;
     text-align: left;
   }
-
-  .stack-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .cursor-block {
-    animation: none;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .cursor-block { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
