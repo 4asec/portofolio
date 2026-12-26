@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raffa Danendra (4asec) — AI Systems &amp; Cybersecurity Engineer</title>
-  <meta name="description" content="Portfolio of Muhammad Raffa Danendra (4asec) — AI Systems &amp; Cybersecurity Engineer at Politeknik Negeri Malang (POLINEMA).">
-  <meta name="keywords" content="4asec, Muhammad Raffa Danendra, AI Systems, Cybersecurity, POLINEMA, ASA-AI, NusaVision, HydroGrid, OSINT, Python">
+  <title>4asec@polinema:~$ — Raffa Danendra | AI Systems &amp; Cybersecurity Engineer</title>
+  <meta name="description" content="Portfolio of Muhammad Raffa Danendra (4asec) — AI Systems &amp; Cybersecurity Engineer at Politeknik Negeri Malang (POLINEMA). Explore ASA-AI, NusaVision, HydroGrid, IoT Sign-Language Glove, and X:PLOIT.">
+  <meta name="keywords" content="4asec, Muhammad Raffa Danendra, AI Systems, Cybersecurity, POLINEMA, ASA-AI, NusaVision, HydroGrid, OSINT, Python, Jon Saxton terminal portfolio">
   <meta name="author" content="Muhammad Raffa Danendra (4asec)">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="L2eEfNNbbqE_mP8BF2tgigkIjWAzvyzxEw8ASzItOUw" />
@@ -28,10 +28,10 @@
   <meta name="twitter:description" content="AI Systems &amp; Cybersecurity Engineer | POLINEMA TI-1F • HMTI RMB">
   <meta name="twitter:image" content="https://4asec.github.io/portofolio/assets/og-image.png">
 
-  <!-- Condensed Display & Clean Body Fonts -->
+  <!-- JetBrains Mono (Vintage CLI / Terminal Typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <!-- Structured Data (schema.org/Person) -->
   <script type="application/ld+json">
@@ -40,10 +40,13 @@
     "@type": "Person",
     "name": "Muhammad Raffa Danendra",
     "alternateName": "4asec",
+    "jobTitle": "AI Systems & Cybersecurity Engineer",
     "description": "AI Systems & Cybersecurity Engineer, Informatics Engineering student at Politeknik Negeri Malang (POLINEMA).",
     "url": "https://4asec.github.io/portofolio/",
+    "email": "mailto:raffadanendraa@gmail.com",
     "sameAs": [
-      "https://github.com/4asec"
+      "https://github.com/4asec",
+      "https://www.linkedin.com/in/raffa-danendra/"
     ],
     "affiliation": {
       "@type": "CollegeOrUniversity",
@@ -67,332 +70,488 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Fixed UI Elements (Outside Smooth Scroll Transform Context) -->
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-  <aside class="hover-preview" id="hoverPreview" aria-hidden="true">
-    <div class="preview-cat" id="previewCat">AI Systems &amp; Security</div>
-    <div class="preview-name" id="previewName">ASA-AI</div>
-    <p class="preview-desc" id="previewDesc">23-module local-first modular monolith.</p>
-  </aside>
+  <!-- Subtle CRT Scanline & Vignette Layers (Non-blocking) -->
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
 
-  <!-- Virtual Smooth Scroll Viewport -->
-  <div class="smooth-viewport" id="smoothViewport">
-    <div class="smooth-content" id="smoothContent">
-      <main>
-        <!-- 100vh Hero Section -->
-        <section class="hero" id="top">
-          <canvas id="cyberRadarCanvas" class="hero-radar-canvas" aria-hidden="true"></canvas>
+  <!-- Sticky Terminal Navigation Bar -->
+  <header class="cli-header" id="cliHeader">
+    <div class="cli-header-inner">
+      <a href="#top" class="cli-brand" aria-label="4asec terminal home">
+        <span class="prompt-user">4asec</span><span class="prompt-at">@</span><span class="prompt-host">polinema</span><span class="prompt-sep">:~$</span><span class="cursor-block" aria-hidden="true"></span>
+      </a>
 
-          <div class="hero-display-wrap">
-            <h1 class="hero-name chromatic-target" id="heroName" aria-label="Raffa Danendra">RAFFA DANENDRA</h1>
+      <nav class="cli-nav" id="cliNav" aria-label="Primary Navigation">
+        <a href="#work" class="cli-nav-link"><span class="nav-hash">#</span>work</a>
+        <a href="#timeline" class="cli-nav-link"><span class="nav-hash">#</span>timeline</a>
+        <a href="#certs" class="cli-nav-link"><span class="nav-hash">#</span>certs</a>
+        <a href="#about" class="cli-nav-link"><span class="nav-hash">#</span>about</a>
+        <a href="#contact" class="cli-nav-link"><span class="nav-hash">#</span>contact</a>
+      </nav>
+
+      <div class="cli-header-right">
+        <div class="availability-badge" title="Open for research collaborations and engineering opportunities">
+          <span class="avail-dot" aria-hidden="true"></span>
+          <span class="avail-text">AVAILABLE FOR COLLAB / RESEARCH</span>
+        </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="cliNav" aria-label="Toggle navigation menu">
+          [menu]
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cli-container" id="top">
+    <!-- Top System Session Strip -->
+    <div class="sys-strip">
+      <span>[SESSION: tty0]</span>
+      <span class="sys-sep">|</span>
+      <span>LOC: Malang, Indonesia</span>
+      <span class="sys-sep">|</span>
+      <span id="wibClock">--:--:-- WIB</span>
+      <span class="sys-sep sys-hide-sm">|</span>
+      <span class="sys-hide-sm">KERNEL: 4asec-portfolio v2.0</span>
+    </div>
+
+    <!-- HERO: whoami Profile + Interactive Command Prompt -->
+    <section class="cli-section hero-section" aria-label="Introduction and Command Prompt">
+      <div class="cmd-heading">
+        <span class="prompt-prefix">4asec@polinema:~$</span> <span class="cmd-typed">whoami --verbose</span>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="hero-profile-col">
+          <div class="avatar-frame">
+            <img
+              src="assets/profile.jpg"
+              alt="Muhammad Raffa Danendra (4asec)"
+              class="avatar-img"
+              loading="eager"
+              onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+            >
+            <div class="avatar-fallback" id="avatarFallback" aria-label="4asec monochrome avatar">
+              <svg viewBox="0 0 120 120" width="76" height="76" aria-hidden="true">
+                <rect x="6" y="6" width="108" height="108" fill="none" stroke="rgba(74,222,128,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="60" cy="46" r="17" fill="none" stroke="#4ADE80" stroke-width="2"/>
+                <path d="M27 98 C27 72, 93 72, 93 98" fill="none" stroke="#E2E8E2" stroke-width="2"/>
+                <text x="60" y="112" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">4ASEC</text>
+              </svg>
+            </div>
+            <span class="frame-corner tl" aria-hidden="true"></span>
+            <span class="frame-corner tr" aria-hidden="true"></span>
+            <span class="frame-corner bl" aria-hidden="true"></span>
+            <span class="frame-corner br" aria-hidden="true"></span>
           </div>
-
-          <div class="hero-center-band">
-            <p class="hero-subtitle">AI Systems &amp; Cybersecurity Engineer — D4 Teknik Informatika POLINEMA</p>
-            <div class="hero-cta-group">
-              <a href="#works" class="hero-cta-primary" data-cursor="link">View Work ↓</a>
-              <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" class="hero-cta-outline" data-cursor="link">GitHub ↗</a>
-            </div>
-          </div>
-
-          <footer class="hero-bottom">
-            <nav class="hero-nav" aria-label="Hero Navigation">
-              <a href="#works" data-cursor="link">Work</a>
-              <a href="#about" data-cursor="link">About</a>
-              <a href="#beyond" data-cursor="link">Beyond</a>
-              <a href="#contact" data-cursor="link">Contact</a>
-            </nav>
-
-            <div class="hero-col-center">
-              <div class="hero-accent-text">AI &amp; Cybersecurity</div>
-              <div>POLINEMA TI-1F • HMTI RMB</div>
-            </div>
-
-            <div class="hero-col-right">
-              <div>4asec — Malang, Indonesia</div>
-              <div class="hero-status-online"><span class="dot-emerald" aria-hidden="true"></span>Available for Research &amp; Collabs</div>
-            </div>
-          </footer>
-        </section>
-
-        <!-- 1. Animated Impact Metrics Bar -->
-        <section class="metrics-strip" id="metrics" aria-label="Empirical Impact Metrics">
-          <div class="metrics-grid">
-            <div class="metric-cell masked-reveal">
-              <div class="metric-val" data-count="23" data-decimals="0" data-suffix="">0</div>
-              <div class="metric-lbl">AI Modules Built (ASA-AI)</div>
-            </div>
-            <div class="metric-cell masked-reveal">
-              <div class="metric-val" data-count="47.97" data-decimals="2" data-suffix="">0.00</div>
-              <div class="metric-lbl">tok/s Local RTX 3050 Benchmark</div>
-            </div>
-            <div class="metric-cell masked-reveal">
-              <div class="metric-val" data-count="300" data-decimals="0" data-suffix="+">0</div>
-              <div class="metric-lbl">Automated Security &amp; Unit Tests</div>
-            </div>
-            <div class="metric-cell masked-reveal">
-              <div class="metric-val" data-count="6" data-decimals="0" data-suffix="">0</div>
-              <div class="metric-lbl">Organizations &amp; Leadership Roles</div>
-            </div>
-            <div class="metric-cell masked-reveal">
-              <div class="metric-val" data-count="1" data-decimals="0" data-pad="2" data-suffix="">00</div>
-              <div class="metric-lbl">Best-in-Cohort IoT Project</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 2. Velocity-Reactive Kinetic Marquee -->
-        <div class="kinetic-marquee" aria-label="Core Disciplines Ticker">
-          <div class="marquee-track" id="marqueeTrack">
-            <span class="marquee-copy">AI ENGINEERING • CYBERSECURITY • RED &amp; BLUE TEAM • OSINT • EDGE IOT • POLINEMA TI-1F • </span>
-            <span class="marquee-copy" aria-hidden="true">AI ENGINEERING • CYBERSECURITY • RED &amp; BLUE TEAM • OSINT • EDGE IOT • POLINEMA TI-1F • </span>
-            <span class="marquee-copy" aria-hidden="true">AI ENGINEERING • CYBERSECURITY • RED &amp; BLUE TEAM • OSINT • EDGE IOT • POLINEMA TI-1F • </span>
-            <span class="marquee-copy" aria-hidden="true">AI ENGINEERING • CYBERSECURITY • RED &amp; BLUE TEAM • OSINT • EDGE IOT • POLINEMA TI-1F • </span>
-          </div>
+          <div class="avatar-caption">UID: 1000 (4asec) · STATUS: <span class="text-green">ACTIVE</span></div>
         </div>
 
-        <!-- 3. Works Section (Staggered Ultra-Condensed Rows) -->
-        <section class="works-section" id="works">
-          <div class="works-header masked-reveal">
-            <span class="works-label">Works</span>
+        <div class="hero-info-col">
+          <div class="hero-kicker">
+            <span class="tag-bracket">[IDENTITY]</span> D4 Teknik Informatika · POLINEMA TI-1F · HMTI RMB
           </div>
+          <h1 class="hero-name glitch-hover" data-text="Muhammad Raffa Danendra">
+            Muhammad Raffa Danendra <span class="hero-handle">(4asec)</span>
+          </h1>
+          <p class="hero-role">
+            &gt; AI Systems &amp; Cybersecurity Engineer <span class="role-pipe">|</span> D4 Teknik Informatika POLINEMA
+          </p>
+          <p class="hero-summary">
+            Building secure-by-design autonomous AI architectures, passive OSINT threat-intelligence pipelines, edge IoT prototypes, and Python defensive tooling — engineered local-first without unnecessary cloud lock-in.
+          </p>
 
-          <div class="works-list" id="worksList">
-            <button type="button" class="work-row stagger-1 masked-reveal" data-work="asa-ai" data-cursor="work">
-              <span class="work-title-drift"><span class="work-title chromatic-target scramble-text" data-text="ASA-AI">ASA-AI</span></span>
-              <span class="work-cat">AI Systems &amp; Security</span>
-            </button>
-
-            <button type="button" class="work-row stagger-2 masked-reveal" data-work="nusavision" data-cursor="work">
-              <span class="work-title-drift"><span class="work-title chromatic-target scramble-text" data-text="NUSAVISION">NUSAVISION</span></span>
-              <span class="work-cat">Kartika Cyber Hackathon</span>
-            </button>
-
-            <button type="button" class="work-row stagger-3 masked-reveal" data-work="hydrogrid" data-cursor="work">
-              <span class="work-title-drift"><span class="work-title chromatic-target scramble-text" data-text="HYDROGRID">HYDROGRID</span></span>
-              <span class="work-cat">PKM-GFT Edge IoT</span>
-            </button>
-
-            <button type="button" class="work-row stagger-4 masked-reveal" data-work="sign-glove" data-cursor="work">
-              <span class="work-title-drift"><span class="work-title chromatic-target scramble-text" data-text="IOT SIGN GLOVE">IOT SIGN GLOVE</span></span>
-              <span class="work-cat">SMAN 01 Batu — Best Project</span>
-            </button>
-
-            <button type="button" class="work-row stagger-5 masked-reveal" data-work="xploit-bots" data-cursor="work">
-              <span class="work-title-drift"><span class="work-title chromatic-target scramble-text" data-text="X:PLOIT & BOTS">X:PLOIT &amp; BOTS</span></span>
-              <span class="work-cat">OPSI &amp; Python Defense</span>
-            </button>
-
-            <button type="button" class="work-row stagger-6 masked-reveal" data-work="nullbyte" data-cursor="work">
-              <span class="work-title-drift"><span class="work-title chromatic-target scramble-text" data-text="NULLBYTE">NULLBYTE</span></span>
-              <span class="work-cat">Open Source Tooling</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- 4. About & Scroll-Linked Vertical Timeline (Expanded Chronicle) -->
-        <section class="about-section" id="about">
-          <div class="section-divider-label masked-reveal">
-            <span>About &amp; Chronicle</span>
-          </div>
-
-          <div class="about-grid">
-            <div class="about-headline-col masked-reveal">
-              <h2 class="condensed-heading chromatic-target">ABOUT<br>4ASEC</h2>
-
-              <div class="profile-box">
-                <img
-                  src="assets/profile.jpg"
-                  alt="Muhammad Raffa Danendra (4asec)"
-                  class="profile-img"
-                  onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';"
-                >
-                <div class="profile-fallback" id="profileFallback">
-                  <svg viewBox="0 0 120 120" width="64" height="64" aria-hidden="true">
-                    <circle cx="60" cy="44" r="18" fill="none" stroke="#F4F4F0" stroke-width="2"/>
-                    <path d="M26 102 C26 76, 94 76, 94 102" fill="none" stroke="#F59E0B" stroke-width="2"/>
-                  </svg>
-                  <span>4ASEC</span>
-                </div>
-              </div>
-              <p class="profile-caption">Muhammad Raffa Danendra — Malang, ID</p>
-            </div>
-
-            <div class="about-content-col">
-              <p class="about-lead masked-reveal">
-                Informatics Engineering undergraduate at <strong>Politeknik Negeri Malang (POLINEMA, TI-1F)</strong> engineering secure-by-design autonomous AI systems, OSINT intelligence pipelines, and defensive cyber tooling.
-              </p>
-
-              <!-- Scroll-Linked Vertical Timeline -->
-              <div class="chronicle-timeline" id="chronicleTimeline">
-                <div class="timeline-track" aria-hidden="true">
-                  <div class="timeline-fill" id="timelineFill"></div>
-                </div>
-
-                <article class="timeline-item masked-reveal">
-                  <div class="timeline-dot" aria-hidden="true"></div>
-                  <div class="chronicle-year">2026 — NOW // POLINEMA</div>
-                  <h3 class="timeline-title">Informatics Leadership, AI Monolith &amp; National Cyber</h3>
-                  <p class="chronicle-text">
-                    Mahasiswa D4 Teknik Informatika <strong>TI-1F</strong> di Politeknik Negeri Malang, mengemban amanah sebagai <strong>Ketua Kelas TI-1F</strong> serta <strong>Fungsionaris HMTI (Departemen Riset Minat Bakat / RMB)</strong>, sekaligus menuntaskan pelatihan kedisiplinan <strong>LDK Dodikjur Brawijaya Malang</strong>. Memimpin arsitektur <em>ASA-AI</em>, merancang konsep mitigasi banjir <em>HydroGrid</em> untuk PKM-GFT, dan mengembangkan <em>NusaVision</em> pada <strong>Kartika Cyber Hackathon</strong>.
-                  </p>
-                </article>
-
-                <article class="timeline-item masked-reveal">
-                  <div class="timeline-dot" aria-hidden="true"></div>
-                  <div class="chronicle-year">2023 — 2026 // SMAN 01 BATU &amp; KOMPETISI</div>
-                  <h3 class="timeline-title">Multi-Organization, IoT Hardware &amp; Martial Focus</h3>
-                  <p class="chronicle-text">
-                    Aktif berkontribusi di ~6 organisasi siswa secara paralel (termasuk <strong>Pramuka</strong> dan <strong>Koperasi Sekolah</strong>). Meraih predikat <strong>Best-in-Cohort</strong> melalui purwarupa <em>IoT Sign-Language Glove</em>, menjadi peneliti <strong>OPSI</strong> (<em>X:PLOIT</em>), serta meraih gelar juara di beberapa turnamen <strong>Karate</strong>.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <!-- Expanded Technical Arsenal (3 Interactive Clusters with Bar Fill & Tag Stagger) -->
-          <div class="arsenal-section" id="arsenal">
-            <div class="section-divider-label masked-reveal">
-              <span>Technical Arsenal</span>
-            </div>
-
-            <div class="arsenal-grid">
-              <div class="arsenal-card masked-reveal">
-                <div class="arsenal-top">
-                  <h4>01 // Cybersecurity</h4>
-                  <span class="arsenal-pct">94%</span>
-                </div>
-                <div class="arsenal-bar-track"><div class="arsenal-bar-fill" style="--fill: 94%;"></div></div>
-                <div class="arsenal-tags">
-                  <span class="tag-pill">Red / Blue Team</span>
-                  <span class="tag-pill">PortSwigger Labs</span>
-                  <span class="tag-pill">Burp Suite Pro</span>
-                  <span class="tag-pill">Kali Linux / WSL2</span>
-                  <span class="tag-pill">OSINT (Maigret, Social Analyzer)</span>
-                </div>
-              </div>
-
-              <div class="arsenal-card masked-reveal">
-                <div class="arsenal-top">
-                  <h4>02 // AI &amp; Systems</h4>
-                  <span class="arsenal-pct">92%</span>
-                </div>
-                <div class="arsenal-bar-track"><div class="arsenal-bar-fill" style="--fill: 92%;"></div></div>
-                <div class="arsenal-tags">
-                  <span class="tag-pill">Python</span>
-                  <span class="tag-pill">PyTorch</span>
-                  <span class="tag-pill">CUDA</span>
-                  <span class="tag-pill">FastAPI</span>
-                  <span class="tag-pill">SQLite WAL</span>
-                  <span class="tag-pill">Local LLM (llama.cpp)</span>
-                </div>
-              </div>
-
-              <div class="arsenal-card masked-reveal">
-                <div class="arsenal-top">
-                  <h4>03 // Languages &amp; Hardware</h4>
-                  <span class="arsenal-pct">88%</span>
-                </div>
-                <div class="arsenal-bar-track"><div class="arsenal-bar-fill" style="--fill: 88%;"></div></div>
-                <div class="arsenal-tags">
-                  <span class="tag-pill">Java</span>
-                  <span class="tag-pill">C++</span>
-                  <span class="tag-pill">HTML5 / CSS3</span>
-                  <span class="tag-pill">Arduino Nano / Uno</span>
-                  <span class="tag-pill">ESP32</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Beyond Code (Multidisciplinary Edge with Subtle Scroll Parallax) -->
-          <div class="beyond-section" id="beyond">
-            <div class="section-divider-label masked-reveal">
-              <span>Beyond Code // Multidisciplinary Edge</span>
-            </div>
-
-            <div class="beyond-grid">
-              <article class="beyond-card parallax-card masked-reveal" data-parallax-speed="18">
-                <div class="beyond-idx">01 // HARDWARE</div>
-                <h3>Embedded Prototyping</h3>
-                <p>Perancangan rangkaian sensor &amp; purwarupa IoT tanpa solder (*breadboard* &amp; modul mikrokontroler cepat).</p>
-              </article>
-
-              <article class="beyond-card parallax-card masked-reveal" data-parallax-speed="-14">
-                <div class="beyond-idx">02 // AUDIO</div>
-                <h3>Audio Production</h3>
-                <p>DJ Mixing &amp; aransemen audio di <strong>Tracktion Waveform Free 13</strong> serta permainan <strong>Yamaha Digital Piano</strong>.</p>
-              </article>
-
-              <article class="beyond-card parallax-card masked-reveal" data-parallax-speed="22">
-                <div class="beyond-idx">03 // AUTOMOTIVE</div>
-                <h3>Automotive Engineering</h3>
-                <p>Modifikasi &amp; tuning programmable <strong>ECU Juken 5++</strong> serta rekayasa sistem <strong>CVT</strong> (Yamaha Mio Soul GT 125).</p>
-              </article>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <!-- Giant Contact Footer -->
-      <footer class="contact-footer" id="contact">
-        <div class="section-divider-label masked-reveal">
-          <span>Contact</span>
-        </div>
-
-        <div class="footer-display masked-reveal">
-          <h2 class="lets-talk chromatic-target" id="letsTalkTitle">LET'S TALK</h2>
-        </div>
-
-        <div class="footer-bottom-bar">
-          <div class="footer-links">
-            <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" data-cursor="link">GitHub (4asec) ↗</a>
-            <a href="https://linkedin.com/in/4asec" target="_blank" rel="noopener noreferrer" data-cursor="link">LinkedIn ↗</a>
-            <button type="button" id="copyEmailBtn" data-email="contact@4asec.dev" data-cursor="link">Copy Email (contact@4asec.dev)</button>
-          </div>
-
-          <div class="footer-meta">
-            <span id="wibClock">--:--:-- WIB</span>
-            <span>•</span>
-            <a href="#top" data-cursor="link">Back to Top ↑</a>
+          <div class="hero-actions">
+            <a href="#work" class="cli-btn cli-btn-primary">$ ./view-projects.sh</a>
+            <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" class="cli-btn">github.com/4asec ↗</a>
+            <a href="#contact" class="cli-btn">cat contact.json</a>
           </div>
         </div>
-      </footer>
+      </div>
+
+      <!-- Compact Impact Telemetry Strip -->
+      <div class="telemetry-bar reveal" aria-label="Key Engineering Metrics">
+        <div class="telemetry-cell">
+          <span class="telemetry-val" data-count="23" data-decimals="0">23</span>
+          <span class="telemetry-lbl">AI_MODULES (ASA-AI)</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val" data-count="47.97" data-decimals="2">47.97</span>
+          <span class="telemetry-lbl">TOK/S_RTX_3050</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val" data-count="300" data-decimals="0" data-suffix="+">300+</span>
+          <span class="telemetry-lbl">PASSING_TESTS</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val" data-count="6" data-decimals="0">6</span>
+          <span class="telemetry-lbl">ORGS &amp; ROLES</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val" data-count="1" data-decimals="0" data-pad="2">01</span>
+          <span class="telemetry-lbl">BEST_IN_COHORT_IOT</span>
+        </div>
+      </div>
+
+      <!-- Interactive Command Prompt Box -->
+      <div class="terminal-console reveal" id="terminalConsole">
+        <div class="terminal-chrome">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="chrome-title">interactive-shell — 4asec@polinema: ~</div>
+          <div class="chrome-hint">type <kbd>help</kbd></div>
+        </div>
+
+        <div class="terminal-output" id="terminalOutput" role="log" aria-live="polite">
+          <div class="term-line term-muted">Welcome to 4asec shell (v2.0.26). Scroll freely or run a command below.</div>
+          <div class="term-line">Try: <span class="text-green">help</span>, <span class="text-green">whoami</span>, <span class="text-green">projects</span>, <span class="text-green">skills</span>, <span class="text-green">certs</span>, <span class="text-green">contact</span>, <span class="text-green">clear</span></div>
+        </div>
+
+        <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+          <label for="terminalInput" class="terminal-prompt-label">guest@4asec:~$</label>
+          <input
+            type="text"
+            id="terminalInput"
+            class="terminal-input"
+            placeholder="enter command (e.g. help, projects, contact)..."
+            spellcheck="false"
+            aria-label="Interactive terminal command input"
+          >
+          <button type="submit" class="terminal-run-btn">[run]</button>
+        </form>
+
+        <div class="quick-cmds" aria-label="Quick terminal commands">
+          <button type="button" class="cmd-chip" data-cmd="help">help</button>
+          <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
+          <button type="button" class="cmd-chip" data-cmd="skills">skills</button>
+          <button type="button" class="cmd-chip" data-cmd="certs">certs</button>
+          <button type="button" class="cmd-chip" data-cmd="timeline">timeline</button>
+          <button type="button" class="cmd-chip" data-cmd="contact">contact</button>
+          <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Selected Work / Projects (ls -la ./projects/) -->
+    <section class="cli-section" id="work" aria-labelledby="workHeading">
+      <div class="section-head reveal">
+        <div class="cmd-heading">
+          <span class="prompt-prefix">4asec@polinema:~$</span> <span class="cmd-typed">ls -la ./projects/</span>
+        </div>
+        <h2 id="workHeading" class="section-title glitch-hover" data-text="01 // SELECTED PROJECTS">01 // SELECTED PROJECTS</h2>
+      </div>
+
+      <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+        <span class="filter-label">--filter=</span>
+        <button type="button" class="filter-btn is-active" data-filter="all">all (06)</button>
+        <button type="button" class="filter-btn" data-filter="ai-security">ai-security</button>
+        <button type="button" class="filter-btn" data-filter="iot-hardware">iot-hardware</button>
+        <button type="button" class="filter-btn" data-filter="defense-osint">defense-osint</button>
+      </div>
+
+      <div class="projects-meta-header" aria-hidden="true">
+        <span>MODE</span>
+        <span>ID</span>
+        <span>PROJECT</span>
+        <span>CATEGORY</span>
+        <span>YEAR</span>
+      </div>
+
+      <!-- Populated cleanly via JS so images in assets/projects/ render safely without broken paths -->
+      <div class="projects-list" id="projectsList"></div>
+      <div class="section-foot-note">
+        <span class="text-muted"># Tip: Click any project entry to inspect architecture, metrics, and screenshots.</span>
+      </div>
+    </section>
+
+    <!-- SECTION: Vertical Timeline (git log --graph) -->
+    <section class="cli-section" id="timeline" aria-labelledby="timelineHeading">
+      <div class="section-head reveal">
+        <div class="cmd-heading">
+          <span class="prompt-prefix">4asec@polinema:~$</span> <span class="cmd-typed">git log --graph --decorate --stat</span>
+        </div>
+        <h2 id="timelineHeading" class="section-title glitch-hover" data-text="02 // JOURNEY LOG">02 // JOURNEY LOG</h2>
+      </div>
+
+      <div class="git-graph" id="gitGraph">
+        <div class="git-rail" aria-hidden="true">
+          <div class="git-rail-fill" id="gitRailFill"></div>
+        </div>
+
+        <article class="git-commit reveal">
+          <div class="git-node git-node-head" aria-hidden="true"></div>
+          <div class="git-header">
+            <span class="git-hash">commit 9f4a20e</span>
+            <span class="git-ref ref-head">HEAD -&gt; main</span>
+            <span class="git-ref ref-tag">2026 — NOW</span>
+          </div>
+          <h3 class="git-title">Politeknik Negeri Malang (POLINEMA) — D4 Teknik Informatika</h3>
+          <div class="git-meta">Role: Ketua Kelas TI-1F · Fungsionaris HMTI (Riset Minat Bakat / RMB)</div>
+          <ul class="git-body">
+            <li><span class="diff-add">+</span> Memimpin koordinasi akademik kelas <strong>TI-1F</strong> serta mendukung pengembangan riset &amp; kompetisi mahasiswa melalui <strong>HMTI RMB</strong>.</li>
+            <li><span class="diff-add">+</span> Merancang &amp; membangun <strong>ASA-AI</strong> (23 modul, 41 tools, HMAC-SHA256 gating, RTX 3050 47.97 tok/s, 300/300 tests).</li>
+            <li><span class="diff-add">+</span> Mengembangkan konsep <strong>NusaVision</strong> (Kartika Cyber Hackathon 2026) dan <strong>HydroGrid</strong> (PKM-GFT).</li>
+            <li><span class="diff-add">+</span> Menuntaskan pelatihan kedisiplinan &amp; kepemimpinan <strong>LDK Dodikjur Brawijaya Malang</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="git-commit reveal">
+          <div class="git-node" aria-hidden="true"></div>
+          <div class="git-header">
+            <span class="git-hash">commit 4b1c80d</span>
+            <span class="git-ref ref-branch">origin/research</span>
+            <span class="git-ref ref-tag">2025 — 2026</span>
+          </div>
+          <h3 class="git-title">National Cyber &amp; Research Competitions</h3>
+          <div class="git-meta">Focus: OSINT · Blue-Team Defense · Hardware Prototyping</div>
+          <ul class="git-body">
+            <li><span class="diff-add">+</span> Peneliti <strong>OPSI</strong> dengan proyek simulasi keamanan siber <strong>X:PLOIT</strong>.</li>
+            <li><span class="diff-add">+</span> Mengembangkan bot keamanan &amp; honeypot berbasis Python untuk audit log dan mitigasi spam.</li>
+            <li><span class="diff-add">+</span> Mempublikasikan skrip otomasi Kali Linux / WSL2 dan utilitas keamanan sumber terbuka di <strong>github.com/4asec</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="git-commit reveal">
+          <div class="git-node" aria-hidden="true"></div>
+          <div class="git-header">
+            <span class="git-hash">commit 1d07a32</span>
+            <span class="git-ref ref-tag">tag: v1.0-sman01</span>
+            <span class="git-ref ref-tag">2023 — 2026</span>
+          </div>
+          <h3 class="git-title">SMAN 01 Batu — Organizations, IoT &amp; Martial Focus</h3>
+          <div class="git-meta">Focus: Leadership (~6 Organizations) · Embedded Systems · Karate</div>
+          <ul class="git-body">
+            <li><span class="diff-add">+</span> Aktif di <strong>~6 organisasi siswa</strong> secara paralel, termasuk <strong>Pramuka</strong> dan <strong>Koperasi Sekolah</strong>.</li>
+            <li><span class="diff-add">+</span> Meraih predikat <strong>Best-in-Cohort</strong> melalui purwarupa perangkat wearable <strong>IoT Sign-Language Glove</strong> (Arduino Nano).</li>
+            <li><span class="diff-add">+</span> Meraih gelar juara di beberapa turnamen <strong>Karate</strong> dengan fokus pada disiplin dan ketahanan mental.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION: Certifications & Achievements -->
+    <section class="cli-section" id="certs" aria-labelledby="certsHeading">
+      <div class="section-head reveal">
+        <div class="cmd-heading">
+          <span class="prompt-prefix">4asec@polinema:~$</span> <span class="cmd-typed">cat ./certs/achievements.log</span>
+        </div>
+        <h2 id="certsHeading" class="section-title glitch-hover" data-text="03 // CERTS &amp; ACHIEVEMENTS">03 // CERTS &amp; ACHIEVEMENTS</h2>
+      </div>
+
+      <div class="certs-table-wrap reveal">
+        <div class="certs-table-head" aria-hidden="true">
+          <span>ID</span>
+          <span>ACHIEVEMENT / CREDENTIAL</span>
+          <span>ISSUER / EVENT</span>
+          <span>YEAR</span>
+          <span>ASSET</span>
+        </div>
+        <!-- Populated dynamically via JS (supports clickable lightbox when image file is configured in assets/certs/) -->
+        <div class="certs-table-body" id="certsList"></div>
+      </div>
+
+      <div class="section-foot-note">
+        <span class="text-muted"># Entries with attached certificate scans in <code>assets/certs/</code> open in full-screen lightbox view.</span>
+      </div>
+    </section>
+
+    <!-- SECTION: About & Tech Stack -->
+    <section class="cli-section" id="about" aria-labelledby="aboutHeading">
+      <div class="section-head reveal">
+        <div class="cmd-heading">
+          <span class="prompt-prefix">4asec@polinema:~$</span> <span class="cmd-typed">cat skills.yml &amp;&amp; cat beyond.txt</span>
+        </div>
+        <h2 id="aboutHeading" class="section-title glitch-hover" data-text="04 // ABOUT &amp; TECH STACK">04 // ABOUT &amp; TECH STACK</h2>
+      </div>
+
+      <div class="about-panel reveal">
+        <p class="about-bio">
+          I am <strong>Muhammad Raffa Danendra</strong> (<strong>4asec</strong>), an Informatics Engineering undergraduate at <strong>Politeknik Negeri Malang (POLINEMA, TI-1F)</strong>. My engineering focus sits at the intersection of <strong>AI Systems</strong> and <strong>Cybersecurity</strong> — building local-first autonomous tools guarded by explicit permission tiers, cryptographic approvals, and verifiable offline telemetry.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card reveal">
+          <div class="skill-card-head">
+            <span class="skill-title">01 // CYBERSECURITY</span>
+            <span class="skill-level">94%</span>
+          </div>
+          <div class="ascii-bar" data-pct="94" aria-label="Proficiency 94 percent"></div>
+          <ul class="skill-list">
+            <li>Red &amp; Blue Team Methodology</li>
+            <li>PortSwigger Web Security Labs</li>
+            <li>Burp Suite Pro</li>
+            <li>Kali Linux / WSL2 Automation</li>
+            <li>OSINT (Maigret, Social Analyzer)</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-card-head">
+            <span class="skill-title">02 // AI &amp; SYSTEMS</span>
+            <span class="skill-level">92%</span>
+          </div>
+          <div class="ascii-bar" data-pct="92" aria-label="Proficiency 92 percent"></div>
+          <ul class="skill-list">
+            <li>Python (Architecture &amp; Automation)</li>
+            <li>PyTorch &amp; CUDA Local Inference</li>
+            <li>FastAPI REST Services</li>
+            <li>SQLite WAL &amp; Integrity Tooling</li>
+            <li>Local LLM (llama.cpp / GGUF)</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-card-head">
+            <span class="skill-title">03 // LANGUAGES &amp; HARDWARE</span>
+            <span class="skill-level">88%</span>
+          </div>
+          <div class="ascii-bar" data-pct="88" aria-label="Proficiency 88 percent"></div>
+          <ul class="skill-list">
+            <li>Java &amp; C++</li>
+            <li>HTML5 / CSS3 / Vanilla JS</li>
+            <li>Arduino Nano / Uno</li>
+            <li>ESP32 Prototyping</li>
+            <li>Flex / Ultrasonic Sensor Integration</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="beyond-grid">
+        <div class="beyond-item reveal">
+          <span class="beyond-tag">[HW]</span>
+          <h3>Embedded Prototyping</h3>
+          <p>Solderless sensor circuits &amp; rapid microcontroller prototyping with Arduino and ESP32.</p>
+        </div>
+        <div class="beyond-item reveal">
+          <span class="beyond-tag">[AUDIO]</span>
+          <h3>Audio Production</h3>
+          <p>DJ mixing &amp; arrangement in Tracktion Waveform Free 13 and Yamaha Digital Piano.</p>
+        </div>
+        <div class="beyond-item reveal">
+          <span class="beyond-tag">[AUTO]</span>
+          <h3>Automotive Engineering</h3>
+          <p>Programmable ECU Juken 5++ tuning &amp; CVT engineering (Yamaha Mio Soul GT 125).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Contact (cat contact.json) -->
+    <section class="cli-section contact-section" id="contact" aria-labelledby="contactHeading">
+      <div class="section-head reveal">
+        <div class="cmd-heading">
+          <span class="prompt-prefix">4asec@polinema:~$</span> <span class="cmd-typed">cat contact.json</span>
+        </div>
+        <h2 id="contactHeading" class="section-title glitch-hover" data-text="05 // CONTACT">05 // CONTACT</h2>
+      </div>
+
+      <div class="json-card reveal">
+        <div class="terminal-chrome">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="chrome-title">contact.json — utf-8</div>
+          <button type="button" class="chrome-copy-btn" id="copyEmailBtn" data-email="raffadanendraa@gmail.com">[copy email]</button>
+        </div>
+
+        <pre class="json-block"><code><span class="j-brace">{</span>
+  <span class="j-key">"name"</span>: <span class="j-str">"Muhammad Raffa Danendra"</span>,
+  <span class="j-key">"handle"</span>: <span class="j-str">"4asec"</span>,
+  <span class="j-key">"affiliation"</span>: <span class="j-str">"Politeknik Negeri Malang (TI-1F)"</span>,
+  <span class="j-key">"location"</span>: <span class="j-str">"Malang, East Java, Indonesia"</span>,
+  <span class="j-key">"status"</span>: <span class="j-str">"available_for_collab_and_research"</span>,
+  <span class="j-key">"github"</span>: <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" class="j-link">"https://github.com/4asec"</a>,
+  <span class="j-key">"linkedin"</span>: <a href="https://www.linkedin.com/in/raffa-danendra/" target="_blank" rel="noopener noreferrer" class="j-link">"https://www.linkedin.com/in/raffa-danendra/"</a>,
+  <span class="j-key">"email"</span>: <a href="mailto:raffadanendraa@gmail.com" class="j-link">"raffadanendraa@gmail.com"</a>
+<span class="j-brace">}</span></code></pre>
+      </div>
+
+      <div class="contact-cta-row reveal">
+        <a href="mailto:raffadanendraa@gmail.com" class="cli-btn cli-btn-primary">$ mail raffadanendraa@gmail.com</a>
+        <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" class="cli-btn">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/raffa-danendra/" target="_blank" rel="noopener noreferrer" class="cli-btn">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <!-- Terminal Footer -->
+    <footer class="cli-footer">
+      <div class="footer-inner">
+        <span>-- EOF // &copy; 2026 Muhammad Raffa Danendra (4asec)</span>
+        <a href="#top" class="footer-top-link">cd /top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Project Detail Modal (Terminal Overlay) -->
+  <div class="cli-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="cli-modal-backdrop" data-close-modal></div>
+    <div class="cli-modal-box">
+      <div class="terminal-chrome">
+        <div class="chrome-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="chrome-title" id="modalChromeTitle">cat ./projects/README.md</div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close project detail">[x] esc</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span class="modal-badge" id="modalCat">CATEGORY</span>
+          <span class="modal-year" id="modalYear">2026</span>
+        </div>
+
+        <h2 class="modal-title" id="modalTitle">PROJECT</h2>
+        <p class="modal-overview" id="modalOverview"></p>
+
+        <div class="modal-gallery" id="modalGallery" hidden></div>
+
+        <div class="modal-block">
+          <h3># tech_stack</h3>
+          <div class="modal-tags" id="modalStack"></div>
+        </div>
+
+        <div class="modal-block">
+          <h3># architecture_and_execution</h3>
+          <ul class="modal-list" id="modalArch"></ul>
+        </div>
+
+        <div class="modal-block">
+          <h3># verified_metrics</h3>
+          <p class="modal-metrics" id="modalMetrics"></p>
+        </div>
+
+        <div class="modal-actions">
+          <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" id="modalRepoLink" class="cli-btn cli-btn-primary">
+            git open repo ↗
+          </a>
+          <button type="button" class="cli-btn" data-close-modal>close [esc]</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Dedicated Full-Screen Per-Project View (100vw x 100vh) -->
-  <div class="project-view" id="projectView" data-theme="asa-ai" role="dialog" aria-modal="true" aria-labelledby="viewTitle" hidden>
-    <button type="button" class="view-close-circle" id="viewCloseBtn" aria-label="Close Project View" data-cursor="link">✕</button>
-
-    <div class="view-container">
-      <div class="view-left">
-        <h2 class="view-title-stacked" id="viewTitle">ASA-AI</h2>
+  <!-- Lightbox Modal for Project Screenshots & Certificate Scans -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image Lightbox Viewer" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-content">
+      <div class="lightbox-topbar">
+        <span id="lightboxCaption">asset_preview</span>
+        <button type="button" class="modal-close-btn" id="lightboxCloseBtn" aria-label="Close image preview">[x] esc</button>
       </div>
-
-      <div class="view-right">
-        <div class="view-cat" id="viewCat">AI Systems &amp; Security</div>
-        <p class="view-overview" id="viewOverview"></p>
-
-        <div class="view-block">
-          <h3>Architecture &amp; Execution</h3>
-          <ul id="viewArch"></ul>
-        </div>
-
-        <div class="view-block">
-          <h3>Key Metrics</h3>
-          <p class="view-metrics" id="viewMetrics"></p>
-        </div>
-
-        <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" id="viewRepoLink" class="view-repo-btn" data-cursor="link">
-          Visit GitHub / Repository ↗
-        </a>
+      <div class="lightbox-img-wrap">
+        <img src="" alt="" id="lightboxImg" class="lightbox-img">
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+  <div class="cli-toast" id="cliToast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

@@ -1,17 +1,28 @@
 /* ==========================================================================
-   4ASEC // 60FPS SCROLL PHYSICS & CYBER-EDITORIAL INTERACTIVITY
-   Smooth Inertia Lerp (0.085) • Velocity Skew (±6deg) • Parallax & Drift
+   4ASEC // VINTAGE CLI PORTFOLIO ENGINE
+   Interactive Command Shell • Project Matrix • Cert Lightbox • Git Timeline
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const WORKS = {
-    "asa-ai": {
-      cat: "AI Systems & Security",
+  /* ------------------------------------------------------------------------
+     1. Project Data
+        To attach screenshots later, drop image files into `assets/projects/`
+        and list their relative paths in `images: ["assets/projects/foo.png"]`.
+     ------------------------------------------------------------------------ */
+  const PROJECTS = [
+    {
+      id: "01",
+      slug: "asa-ai",
+      perms: "drwxr-xr-x",
+      filter: "ai-security",
+      category: "AI Systems & Security",
+      year: "2026",
       title: "ASA-AI",
-      stacked: "ASA-AI",
-      preview: "23-module local-first modular monolith with 41 tools & HMAC-SHA256 gating.",
+      stack: ["Python", "SQLite WAL", "llama.cpp", "FastAPI", "HMAC-SHA256"],
+      summary:
+        "23-module local-first modular monolith AI operating system with 41 tools, cryptographic approval gating, and RTX 3050 local inference.",
       overview:
         "A 23-module, 41-tool local-first personal AI operating system engineered to unify autonomous academic tracking, cybersecurity scope guarding, financial/vehicle telemetry, and automated project scaffolding without cloud lock-in.",
       arch: [
@@ -20,14 +31,22 @@
         "Hybrid LLM router pairing deterministic zero-GPU fallback with local llama-server GPU inference (Qwen2.5-3B Q4_K_M).",
         "SQLite WAL-mode core with automated integrity diagnostics and verified online backups."
       ],
-      metrics: "47.97 tokens/sec on RTX 3050 (2,360 MiB peak VRAM) · 300/300 passing assertions across 24 test suites.",
-      repo: "https://github.com/4asec"
+      metrics:
+        "47.97 tokens/sec on RTX 3050 (2,360 MiB peak VRAM) · 300/300 passing assertions across 24 test suites.",
+      repo: "https://github.com/4asec",
+      images: []
     },
-    "nusavision": {
-      cat: "Kartika Cyber Hackathon",
-      title: "NUSAVISION",
-      stacked: "NUSA\nVISION",
-      preview: "Multi-agent passive OSINT & threat intelligence pipeline for blue-team triage.",
+    {
+      id: "02",
+      slug: "nusavision",
+      perms: "drwxr-xr-x",
+      filter: "defense-osint",
+      category: "Kartika Cyber Hackathon",
+      year: "2026",
+      title: "NusaVision",
+      stack: ["Python", "Multi-Agent AI", "Passive OSINT", "SOCMINT"],
+      summary:
+        "Multi-agent passive OSINT and threat-intelligence pipeline designed for blue-team triage at Kartika Cyber Hackathon 2026.",
       overview:
         "A multi-agent OSINT and threat intelligence architecture built for Kartika Cyber Hackathon 2026, orchestrating passive reconnaissance, cross-source entity correlation, and prioritized defensive briefings.",
       arch: [
@@ -35,14 +54,22 @@
         "Built around passive, non-intrusive OSINT/SOCMINT workflows to preserve operational safety.",
         "Generates structured analyst briefings with confidence indicators and traceable evidence chains."
       ],
-      metrics: "Kartika Cyber Hackathon 2026 — Multi-Agent Defensive Threat Intelligence Concept.",
-      repo: "https://github.com/4asec"
+      metrics:
+        "Kartika Cyber Hackathon 2026 — Multi-Agent Defensive Threat Intelligence Concept.",
+      repo: "https://github.com/4asec",
+      images: []
     },
-    "hydrogrid": {
-      cat: "PKM-GFT Edge IoT",
-      title: "HYDROGRID",
-      stacked: "HYDRO\nGRID",
-      preview: "Smart box-culvert drainage & predictive urban flood mitigation grid.",
+    {
+      id: "03",
+      slug: "hydrogrid",
+      perms: "drwxr-xr-x",
+      filter: "iot-hardware",
+      category: "PKM-GFT Edge IoT",
+      year: "2026",
+      title: "HydroGrid",
+      stack: ["ESP32", "Ultrasonic Sensors", "Edge IoT", "Telemetry"],
+      summary:
+        "Smart box-culvert drainage and predictive urban flood mitigation architecture created for PKM-GFT POLINEMA.",
       overview:
         "An IoT smart box-culvert drainage and flood mitigation concept designed for PKM-GFT POLINEMA to transform passive urban drainage into an active edge-telemetry and diversion grid.",
       arch: [
@@ -51,13 +78,20 @@
         "Engineered for scalable municipal deployment across flood-prone corridors."
       ],
       metrics: "PKM-GFT POLINEMA — Futuristic Civic Flood Resilience Blueprint.",
-      repo: "https://github.com/4asec"
+      repo: "https://github.com/4asec",
+      images: []
     },
-    "sign-glove": {
-      cat: "SMAN 01 Batu — Best Project",
-      title: "IOT SIGN GLOVE",
-      stacked: "IOT SIGN\nGLOVE",
-      preview: "Arduino Nano flex-sensor wearable awarded Best-in-Cohort at SMAN 01 Batu.",
+    {
+      id: "04",
+      slug: "sign-glove",
+      perms: "drwxr-xr-x",
+      filter: "iot-hardware",
+      category: "SMAN 01 Batu — Best Project",
+      year: "2025",
+      title: "IoT Sign-Language Glove",
+      stack: ["Arduino Nano", "C++", "Flex Sensors", "Embedded"],
+      summary:
+        "Wearable assistive glove translating real-time hand gestures via flex sensors; awarded Best-in-Cohort at SMAN 01 Batu.",
       overview:
         "A wearable assistive communication prototype powered by an Arduino Nano microcontroller and multi-finger flex sensors, translating real-time hand articulation into accessible digital output.",
       arch: [
@@ -65,14 +99,22 @@
         "Embedded C++ calibration and noise-filtering thresholds for reliable gesture recognition.",
         "Low-cost ergonomic build utilizing accessible off-the-shelf embedded hardware."
       ],
-      metrics: "Awarded Best-in-Cohort Hardware Engineering Project at SMAN 01 Batu.",
-      repo: "https://github.com/4asec"
+      metrics:
+        "Awarded Best-in-Cohort Hardware Engineering Project at SMAN 01 Batu.",
+      repo: "https://github.com/4asec",
+      images: []
     },
-    "xploit-bots": {
-      cat: "OPSI & Python Defense",
-      title: "X:PLOIT & BOTS",
-      stacked: "X:PLOIT\n& BOTS",
-      preview: "OPSI cyber research simulation paired with Python honeypot & audit bots.",
+    {
+      id: "05",
+      slug: "xploit-bots",
+      perms: "drwxr-xr-x",
+      filter: "defense-osint",
+      category: "OPSI & Python Defense",
+      year: "2025",
+      title: "X:PLOIT & Security Bots",
+      stack: ["Python", "Discord API", "Honeypot", "Audit Logging"],
+      summary:
+        "OPSI cybersecurity research simulation paired with Python honeypot channels and tamper-aware audit logging bots.",
       overview:
         "A dual defensive initiative combining X:PLOIT—an interactive cybersecurity research simulation for OPSI—with Python-based Discord honeypot traps and immutable audit-logging bots.",
       arch: [
@@ -80,14 +122,22 @@
         "X:PLOIT OPSI simulation modeling real-world attack vectors and defensive trade-offs.",
         "Automated input inspection and role-verification guards mitigating spam and phishing raids."
       ],
-      metrics: "OPSI Cybersecurity Research Simulation + Active Python SecOps Telemetry Tooling.",
-      repo: "https://github.com/4asec"
+      metrics:
+        "OPSI Cybersecurity Research Simulation + Active Python SecOps Telemetry Tooling.",
+      repo: "https://github.com/4asec",
+      images: []
     },
-    "nullbyte": {
-      cat: "Open Source Tooling",
-      title: "NULLBYTE",
-      stacked: "NULL\nBYTE",
-      preview: "GitHub 4asec repositories, Kali Linux / WSL2 automation & security scripts.",
+    {
+      id: "06",
+      slug: "nullbyte",
+      perms: "drwxr-xr-x",
+      filter: "ai-security",
+      category: "Open Source Tooling",
+      year: "2025",
+      title: "NullByte-Collective & CLI Tooling",
+      stack: ["Python", "Bash", "Kali Linux", "WSL2"],
+      summary:
+        "Open-source security utilities, Kali Linux / WSL2 automation scripts, and developer helpers published under 4asec.",
       overview:
         "Open-source security utilities, Kali Linux / WSL2 environment automation scripts, and developer tooling maintained under the 4asec & NullByte-Collective ecosystem.",
       arch: [
@@ -96,554 +146,501 @@
         "Maintained openly for Informatics Engineering peers and blue-team learners."
       ],
       metrics: "Open-source repositories published publicly at github.com/4asec.",
-      repo: "https://github.com/4asec"
+      repo: "https://github.com/4asec",
+      images: []
     }
-  };
+  ];
 
-  // Elements
-  const htmlEl = document.documentElement;
-  const smoothViewport = document.getElementById("smoothViewport");
-  const smoothContent = document.getElementById("smoothContent");
-  const heroSection = document.getElementById("top");
-  const heroName = document.getElementById("heroName");
-  const radarCanvas = document.getElementById("cyberRadarCanvas");
-  const marqueeTrack = document.getElementById("marqueeTrack");
-  const worksList = document.getElementById("worksList");
-  const workDrifts = document.querySelectorAll(".work-title-drift");
-  const chronicleTimeline = document.getElementById("chronicleTimeline");
-  const timelineFill = document.getElementById("timelineFill");
-  const parallaxCards = document.querySelectorAll(".parallax-card");
-  const letsTalkTitle = document.getElementById("letsTalkTitle");
+  /* ------------------------------------------------------------------------
+     2. Certifications & Achievements Data
+        To attach real certificate scans later, place them in `assets/certs/`
+        and set `image: "assets/certs/your-file.jpg"` on the relevant entry.
+     ------------------------------------------------------------------------ */
+  const CERTS = [
+    {
+      id: "CRT-01",
+      title: "Best-in-Cohort — IoT Sign-Language Glove",
+      note: "Arduino Nano & flex-sensor assistive prototype",
+      issuer: "SMAN 01 Batu",
+      year: "2025",
+      image: ""
+    },
+    {
+      id: "CRT-02",
+      title: "Kartika Cyber Hackathon — NusaVision",
+      note: "Multi-agent OSINT & threat-intelligence architecture",
+      issuer: "Kartika Cyber Hackathon",
+      year: "2026",
+      image: ""
+    },
+    {
+      id: "CRT-03",
+      title: "PKM-GFT — HydroGrid",
+      note: "Smart box-culvert drainage & flood mitigation blueprint",
+      issuer: "POLINEMA",
+      year: "2026",
+      image: ""
+    },
+    {
+      id: "CRT-04",
+      title: "OPSI Research — X:PLOIT",
+      note: "Cybersecurity attack/defense simulation research",
+      issuer: "OPSI / Kemendikbud",
+      year: "2025",
+      image: ""
+    },
+    {
+      id: "CRT-05",
+      title: "Juara Turnamen Karate",
+      note: "Multi-tournament competitive martial arts awards",
+      issuer: "Regional Tournaments",
+      year: "2023–25",
+      image: ""
+    },
+    {
+      id: "CRT-06",
+      title: "LDK Dodikjur Brawijaya Malang",
+      note: "Leadership & discipline readiness training",
+      issuer: "Dodikjur Rindam V/Brawijaya",
+      year: "2026",
+      image: ""
+    }
+  ];
 
-  const projectView = document.getElementById("projectView");
-  const viewCloseBtn = document.getElementById("viewCloseBtn");
-  const viewTitle = document.getElementById("viewTitle");
-  const viewCat = document.getElementById("viewCat");
-  const viewOverview = document.getElementById("viewOverview");
-  const viewArch = document.getElementById("viewArch");
-  const viewMetrics = document.getElementById("viewMetrics");
-  const viewRepoLink = document.getElementById("viewRepoLink");
+  /* ------------------------------------------------------------------------
+     3. DOM References
+     ------------------------------------------------------------------------ */
+  const projectsList = document.getElementById("projectsList");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const certsList = document.getElementById("certsList");
 
-  const cursorRing = document.getElementById("cursorRing");
-  const hoverPreview = document.getElementById("hoverPreview");
-  const previewCat = document.getElementById("previewCat");
-  const previewName = document.getElementById("previewName");
-  const previewDesc = document.getElementById("previewDesc");
+  const terminalOutput = document.getElementById("terminalOutput");
+  const terminalForm = document.getElementById("terminalForm");
+  const terminalInput = document.getElementById("terminalInput");
+  const cmdChips = document.querySelectorAll(".cmd-chip");
+
+  const navToggle = document.getElementById("navToggle");
+  const cliNav = document.getElementById("cliNav");
+  const navLinks = document.querySelectorAll(".cli-nav-link");
+  const wibClock = document.getElementById("wibClock");
+  const gitGraph = document.getElementById("gitGraph");
+  const gitRailFill = document.getElementById("gitRailFill");
+
+  const projectModal = document.getElementById("projectModal");
+  const modalChromeTitle = document.getElementById("modalChromeTitle");
+  const modalCat = document.getElementById("modalCat");
+  const modalYear = document.getElementById("modalYear");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalOverview = document.getElementById("modalOverview");
+  const modalGallery = document.getElementById("modalGallery");
+  const modalStack = document.getElementById("modalStack");
+  const modalArch = document.getElementById("modalArch");
+  const modalMetrics = document.getElementById("modalMetrics");
+  const modalRepoLink = document.getElementById("modalRepoLink");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
 
   const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const wibClock = document.getElementById("wibClock");
-  const toastMsg = document.getElementById("toastMsg");
+  const cliToast = document.getElementById("cliToast");
 
   let toastTimer = null;
-  let isProjectOpen = false;
-  let savedScrollY = 0;
 
-  // =========================================================================
-  // 1. 60FPS Smooth Inertia Scroll + Velocity Skew + Parallax Drift
-  // =========================================================================
-  const ease = 0.085;
-  let targetScroll = window.scrollY || 0;
-  let currentScroll = targetScroll;
-  let smoothEnabled = false;
-  let pointerOffsetX = 0;
-  let pointerOffsetY = 0;
-  let marqueeX = 0;
-  let lastFrameVelocity = 0;
+  /* ------------------------------------------------------------------------
+     4. Helpers
+     ------------------------------------------------------------------------ */
+  function showToast(msg) {
+    if (!cliToast) return;
+    cliToast.textContent = `[OK] ${msg}`;
+    cliToast.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      cliToast.classList.remove("is-visible");
+    }, 2400);
+  }
 
-  // Subtle Directional Stretch State (Crisp Vector, Zero SVG Warp)
-  let targetStretchX = 0;
-  let currentStretchX = 0;
-  let targetStretchY = 1.18;
-  let currentStretchY = 1.18;
-  let lastHeroPx = null;
-  let lastHeroPy = null;
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
-  if (heroSection && !prefersReducedMotion) {
-    heroSection.addEventListener("mousemove", (e) => {
-      if (lastHeroPx !== null && lastHeroPy !== null) {
-        const dx = e.clientX - lastHeroPx;
-        const dy = e.clientY - lastHeroPy;
-        targetStretchX = Math.max(-2.2, Math.min(2.2, dx * 0.1));
-        targetStretchY = 1.18 + Math.min(0.04, Math.abs(dy) * 0.0018);
-      }
-      lastHeroPx = e.clientX;
-      lastHeroPy = e.clientY;
-    }, { passive: true });
+  function copyText(value, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(
+        () => showToast(successMsg),
+        () => fallbackCopy(value, successMsg)
+      );
+    } else {
+      fallbackCopy(value, successMsg);
+    }
+  }
 
-    heroSection.addEventListener("mouseleave", () => {
-      lastHeroPx = null;
-      lastHeroPy = null;
-      targetStretchX = 0;
-      targetStretchY = 1.18;
+  function fallbackCopy(value, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = value;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch (_err) {
+      showToast("Copy unavailable — select email manually.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Render Projects (ls -la ./projects/)
+     ------------------------------------------------------------------------ */
+  function renderProjects(filter = "all") {
+    if (!projectsList) return;
+    const filtered =
+      filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.filter === filter);
+
+    projectsList.innerHTML = filtered
+      .map((proj) => {
+        const tagsHtml = proj.stack
+          .map((t) => `<span class="cli-tag">${escapeHtml(t)}</span>`)
+          .join("");
+
+        const thumbsHtml =
+          Array.isArray(proj.images) && proj.images.length > 0
+            ? `<div class="proj-thumb-strip">${proj.images
+                .map(
+                  (src) =>
+                    `<img src="${escapeHtml(src)}" alt="${escapeHtml(proj.title)} screenshot" class="proj-thumb" loading="lazy" onerror="this.style.display='none'">`
+                )
+                .join("")}</div>`
+            : "";
+
+        return `
+          <article class="project-entry" data-slug="${escapeHtml(proj.slug)}">
+            <button type="button" class="project-trigger" data-open-project="${escapeHtml(proj.slug)}" aria-label="Inspect ${escapeHtml(proj.title)}">
+              <div class="project-row-top">
+                <span class="proj-perms">${escapeHtml(proj.perms)}</span>
+                <span class="proj-id">${escapeHtml(proj.id)}</span>
+                <span class="proj-title">${escapeHtml(proj.title)}</span>
+                <span class="proj-cat">${escapeHtml(proj.category)}</span>
+                <span class="proj-year">${escapeHtml(proj.year)}</span>
+              </div>
+              <div class="project-row-body">
+                <p class="proj-summary">${escapeHtml(proj.summary)}</p>
+                <div class="proj-tags-row">
+                  ${tagsHtml}
+                  <span class="proj-open-hint">[cat README.md →]</span>
+                </div>
+                ${thumbsHtml}
+              </div>
+            </button>
+          </article>
+        `;
+      })
+      .join("");
+
+    projectsList.querySelectorAll("[data-open-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openProjectModal(btn.getAttribute("data-open-project"));
+      });
     });
   }
 
-  function syncBodyHeight() {
-    if (!smoothContent) return;
-    if (smoothEnabled && !isProjectOpen) {
-      document.body.style.height = `${smoothContent.scrollHeight}px`;
-    } else if (!smoothEnabled) {
-      document.body.style.height = "";
-      smoothContent.style.transform = "";
-    }
-  }
-
-  function evaluateSmoothMode() {
-    const shouldEnable = window.innerWidth >= 768 && !prefersReducedMotion;
-    if (shouldEnable !== smoothEnabled) {
-      smoothEnabled = shouldEnable;
-      htmlEl.classList.toggle("has-smooth-scroll", smoothEnabled);
-      if (!smoothEnabled) {
-        if (smoothViewport) smoothViewport.style.transform = "";
-        if (worksList) worksList.style.transform = "";
-        if (letsTalkTitle) letsTalkTitle.style.transform = "";
-        workDrifts.forEach((el) => { el.style.transform = ""; });
-        document.body.classList.remove("is-glitching");
-      }
-      syncBodyHeight();
-    }
-  }
-
-  evaluateSmoothMode();
-  window.addEventListener("resize", () => {
-    evaluateSmoothMode();
-    syncBodyHeight();
-  });
-
-  if (smoothContent && "ResizeObserver" in window) {
-    const ro = new ResizeObserver(() => syncBodyHeight());
-    ro.observe(smoothContent);
-  }
-
-  window.addEventListener("scroll", () => {
-    if (!isProjectOpen) {
-      targetScroll = window.scrollY || 0;
-    }
-  }, { passive: true });
-
-  // Anchor Navigation inside Virtual Smooth Scroll
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (e) => {
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const targetEl = document.querySelector(id);
-      if (!targetEl) return;
-
-      e.preventDefault();
-      if (smoothEnabled && smoothContent) {
-        const contentRect = smoothContent.getBoundingClientRect();
-        const targetRect = targetEl.getBoundingClientRect();
-        const destY = Math.max(0, targetRect.top - contentRect.top);
-        window.scrollTo(0, destY);
-      } else {
-        targetEl.scrollIntoView({ behavior: "smooth" });
-      }
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderProjects(btn.getAttribute("data-filter") || "all");
     });
   });
 
-  function updatePhysicsFrame() {
-    if (smoothEnabled && !isProjectOpen && smoothContent) {
-      currentScroll += (targetScroll - currentScroll) * ease;
-      if (Math.abs(targetScroll - currentScroll) < 0.05) {
-        currentScroll = targetScroll;
-      }
+  /* ------------------------------------------------------------------------
+     6. Render Certifications & Achievements
+     ------------------------------------------------------------------------ */
+  function renderCerts() {
+    if (!certsList) return;
+    certsList.innerHTML = CERTS.map((cert) => {
+      const assetCell = cert.image
+        ? `<button type="button" class="cert-asset-btn" data-lightbox-src="${escapeHtml(cert.image)}" data-lightbox-caption="${escapeHtml(cert.title)}">[view scan]</button>`
+        : `<span class="cert-asset-status">verified</span>`;
 
-      const velocity = targetScroll - currentScroll;
-      const absVel = Math.abs(velocity);
-      lastFrameVelocity = velocity;
+      return `
+        <div class="cert-row">
+          <span class="cert-id">${escapeHtml(cert.id)}</span>
+          <div>
+            <span class="cert-name">${escapeHtml(cert.title)}</span>
+            <span class="cert-sub">${escapeHtml(cert.note)}</span>
+          </div>
+          <span class="cert-issuer">${escapeHtml(cert.issuer)}</span>
+          <span class="cert-year">${escapeHtml(cert.year)}</span>
+          <div>${assetCell}</div>
+        </div>
+      `;
+    }).join("");
 
-      // 1. Virtual Scroll Translation
-      smoothContent.style.transform = `translate3d(0, ${(-currentScroll).toFixed(2)}px, 0)`;
-
-      // 2. Pure Diagonal Edge Skew (skewY clamped between -2.5deg and +2.5deg, no box shrink)
-      if (smoothViewport) {
-        const edgeSkew = Math.max(-2.5, Math.min(2.5, velocity * 0.04));
-        if (Math.abs(edgeSkew) > 0.02) {
-          smoothViewport.style.transform = `skewY(${edgeSkew.toFixed(2)}deg)`;
-        } else {
-          smoothViewport.style.transform = "";
-        }
-      }
-
-      // 3. Scroll-Velocity Skew (clamped safely between -6deg and +6deg)
-      const skew = Math.max(-6, Math.min(6, velocity * 0.035));
-      if (worksList) {
-        worksList.style.transform = Math.abs(skew) > 0.02 ? `skewY(${skew.toFixed(2)}deg)` : "";
-      }
-      if (letsTalkTitle) {
-        letsTalkTitle.style.transform = Math.abs(skew) > 0.02 ? `skewY(${(skew * 0.4).toFixed(2)}deg)` : "";
-      }
-
-      // 4. Scroll-Velocity Chromatic Glitch
-      if (absVel > 32) {
-        document.body.classList.add("is-glitching");
-      } else {
-        document.body.classList.remove("is-glitching");
-      }
-
-      // 5. Hero Cyber-Radar Scroll-Linked Parallax (scale + rotate)
-      const heroProgress = Math.min(1, Math.max(0, currentScroll / Math.max(1, window.innerHeight)));
-      if (radarCanvas) {
-        const scale = 1 + heroProgress * 0.14;
-        const rot = heroProgress * 18;
-        radarCanvas.style.transform = `scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
-      }
-
-      // 6. Works Staggered Horizontal Drift
-      const vh = window.innerHeight;
-      const vCenter = vh * 0.5;
-      workDrifts.forEach((driftEl, idx) => {
-        const rect = driftEl.getBoundingClientRect();
-        if (rect.bottom > -120 && rect.top < vh + 120) {
-          const elCenter = rect.top + rect.height * 0.5;
-          const norm = (elCenter - vCenter) / vh;
-          const dir = idx % 2 === 0 ? 1 : -1;
-          const shiftX = norm * 42 * dir;
-          driftEl.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
-        }
+    certsList.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(
+          btn.getAttribute("data-lightbox-src"),
+          btn.getAttribute("data-lightbox-caption") || "certificate_scan"
+        );
       });
-
-      // 6b. Scroll-Linked Vertical Timeline Progress Fill
-      if (chronicleTimeline && timelineFill) {
-        const tRect = chronicleTimeline.getBoundingClientRect();
-        const startY = vh * 0.78;
-        const total = Math.max(1, tRect.height);
-        const rawProgress = (startY - tRect.top) / total;
-        const clamped = Math.max(0, Math.min(1, rawProgress));
-        timelineFill.style.transform = `scaleY(${clamped.toFixed(3)})`;
-      }
-
-      // 6c. Beyond Code Subtle Scroll Parallax
-      parallaxCards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        if (rect.bottom > -120 && rect.top < vh + 120) {
-          const speed = parseFloat(card.getAttribute("data-parallax-speed") || "16");
-          const norm = ((rect.top + rect.height * 0.5) - vCenter) / vh;
-          const shiftY = norm * speed;
-          card.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
-        }
-      });
-    } else if (!smoothEnabled && !isProjectOpen && radarCanvas && !prefersReducedMotion) {
-      // Mobile lightweight radar parallax & timeline fill
-      const heroProgress = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(1, window.innerHeight)));
-      radarCanvas.style.transform = `scale(${(1 + heroProgress * 0.08).toFixed(3)}) rotate(${(heroProgress * 10).toFixed(2)}deg)`;
-
-      if (chronicleTimeline && timelineFill) {
-        const tRect = chronicleTimeline.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const rawProgress = (vh * 0.78 - tRect.top) / Math.max(1, tRect.height);
-        const clamped = Math.max(0, Math.min(1, rawProgress));
-        timelineFill.style.transform = `scaleY(${clamped.toFixed(3)})`;
-      }
-      lastFrameVelocity *= 0.85;
-    }
-
-    // 6d. Velocity-Reactive Kinetic Marquee (Speed + Direction follow scroll)
-    if (marqueeTrack && !prefersReducedMotion && !isProjectOpen) {
-      const halfWidth = marqueeTrack.scrollWidth * 0.5;
-      if (halfWidth > 0) {
-        const speed = 0.9 + lastFrameVelocity * 0.16;
-        marqueeX -= speed;
-        if (marqueeX <= -halfWidth) marqueeX += halfWidth;
-        if (marqueeX > 0) marqueeX -= halfWidth;
-        marqueeTrack.style.transform = `translate3d(${marqueeX.toFixed(1)}px, 0, 0)`;
-      }
-    }
-
-    // 7. Crisp Directional Pointer Stretch (No SVG Warp / No Permanent RGB Split)
-    if (!prefersReducedMotion && heroName) {
-      currentStretchX += (targetStretchX - currentStretchX) * 0.16;
-      currentStretchY += (targetStretchY - currentStretchY) * 0.16;
-
-      targetStretchX *= 0.86;
-      targetStretchY += (1.18 - targetStretchY) * 0.14;
-
-      heroName.style.setProperty("--stretch-x", `${currentStretchX.toFixed(2)}deg`);
-      heroName.style.setProperty("--stretch-y", `${currentStretchY.toFixed(3)}`);
-    }
-
-    requestAnimationFrame(updatePhysicsFrame);
+    });
   }
 
-  requestAnimationFrame(updatePhysicsFrame);
+  /* ------------------------------------------------------------------------
+     7. Project Modal & Lightbox
+     ------------------------------------------------------------------------ */
+  function openProjectModal(slug) {
+    const proj = PROJECTS.find((p) => p.slug === slug);
+    if (!proj || !projectModal) return;
 
-  // =========================================================================
-  // 2. Interactive Cyber-Radar & Neural Node Canvas
-  // =========================================================================
-  if (radarCanvas && radarCanvas.getContext) {
-    const ctx = radarCanvas.getContext("2d");
-    let cw = 0;
-    let ch = 0;
-    let angle = 0;
+    modalChromeTitle.textContent = `cat ./projects/${proj.slug}/README.md`;
+    modalCat.textContent = proj.category;
+    modalYear.textContent = proj.year;
+    modalTitle.textContent = `${proj.id} // ${proj.title}`;
+    modalOverview.textContent = proj.overview;
+    modalMetrics.textContent = proj.metrics;
+    modalRepoLink.href = proj.repo;
 
-    const nodes = [
-      { ring: 0.28, baseAngle: 0.4, speed: 0.0022, color: "#10B981" },
-      { ring: 0.28, baseAngle: 2.5, speed: 0.0022, color: "#C8F7DC" },
-      { ring: 0.42, baseAngle: 1.1, speed: -0.0016, color: "#FF2E2E" },
-      { ring: 0.42, baseAngle: 3.9, speed: -0.0016, color: "#10B981" },
-      { ring: 0.56, baseAngle: 0.8, speed: 0.0011, color: "#C8F7DC" },
-      { ring: 0.56, baseAngle: 2.9, speed: 0.0011, color: "#FF2E2E" },
-      { ring: 0.56, baseAngle: 5.1, speed: 0.0011, color: "#10B981" }
-    ];
+    modalStack.innerHTML = proj.stack
+      .map((s) => `<span class="cli-tag">${escapeHtml(s)}</span>`)
+      .join("");
 
-    function resizeRadar() {
-      const rect = radarCanvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      cw = rect.width;
-      ch = rect.height;
-      radarCanvas.width = cw * dpr;
-      radarCanvas.height = ch * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    modalArch.innerHTML = proj.arch
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join("");
 
-    function drawRadar() {
-      ctx.clearRect(0, 0, cw, ch);
-
-      const cx = cw * 0.5 + pointerOffsetX * 26;
-      const cy = ch * 0.62 + pointerOffsetY * 22;
-      const maxR = Math.min(cw, ch) * 0.82;
-
-      angle += 0.003;
-
-      ctx.strokeStyle = "rgba(244, 244, 240, 0.1)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(cx - maxR, cy);
-      ctx.lineTo(cx + maxR, cy);
-      ctx.moveTo(cx, cy - maxR);
-      ctx.lineTo(cx, cy + maxR);
-      ctx.stroke();
-
-      const ringRatios = [0.28, 0.42, 0.56, 0.72];
-      ringRatios.forEach((ratio, idx) => {
-        const r = maxR * ratio;
-        ctx.beginPath();
-        if (idx % 2 === 1) ctx.setLineDash([8, 10]);
-        else ctx.setLineDash([]);
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = idx === 2 ? "rgba(245, 158, 11, 0.28)" : "rgba(244, 244, 240, 0.18)";
-        ctx.lineWidth = idx === 2 ? 1.5 : 1.1;
-        ctx.stroke();
-      });
-      ctx.setLineDash([]);
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, maxR * 0.42, angle, angle + 0.95);
-      ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      const nodeCoords = [];
-      nodes.forEach((n) => {
-        n.baseAngle += n.speed;
-        const r = maxR * n.ring;
-        const nx = cx + Math.cos(n.baseAngle) * r;
-        const ny = cy + Math.sin(n.baseAngle) * r;
-        nodeCoords.push({ x: nx, y: ny, color: n.color });
-
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(nx, ny);
-        ctx.strokeStyle = "rgba(244, 244, 240, 0.1)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(nx, ny, 4, 0, Math.PI * 2);
-        ctx.fillStyle = n.color;
-        ctx.fill();
-      });
-
-      for (let i = 0; i < nodeCoords.length - 1; i++) {
-        ctx.beginPath();
-        ctx.moveTo(nodeCoords[i].x, nodeCoords[i].y);
-        ctx.lineTo(nodeCoords[i + 1].x, nodeCoords[i + 1].y);
-        ctx.strokeStyle = "rgba(244, 244, 240, 0.08)";
-        ctx.stroke();
-      }
-
-      requestAnimationFrame(drawRadar);
-    }
-
-    resizeRadar();
-    drawRadar();
-    window.addEventListener("resize", resizeRadar);
-  }
-
-  // =========================================================================
-  // 3. Cyber Text-Scramble Reveal
-  // =========================================================================
-  const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*";
-
-  function scrambleText(el) {
-    const target = el.getAttribute("data-text") || el.textContent;
-    if (el.dataset.scrambling === "1") return;
-    el.dataset.scrambling = "1";
-
-    let iteration = 0;
-    const interval = setInterval(() => {
-      el.textContent = target
-        .split("")
-        .map((char, idx) => {
-          if (char === " " || char === "&" || char === ":") return char;
-          if (idx < iteration) return target[idx];
-          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-        })
+    if (Array.isArray(proj.images) && proj.images.length > 0) {
+      modalGallery.hidden = false;
+      modalGallery.innerHTML = proj.images
+        .map(
+          (src, idx) =>
+            `<button type="button" class="modal-gallery-btn" data-lb-src="${escapeHtml(src)}" data-lb-cap="${escapeHtml(proj.title)} — screenshot #${idx + 1}">
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(proj.title)} screenshot ${idx + 1}" onerror="this.parentElement.style.display='none'">
+            </button>`
+        )
         .join("");
 
-      iteration += 0.65;
-      if (iteration >= target.length) {
-        clearInterval(interval);
-        el.textContent = target;
-        el.dataset.scrambling = "0";
-      }
-    }, 24);
-  }
-
-  const scrambleEls = document.querySelectorAll(".scramble-text");
-  if ("IntersectionObserver" in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            scrambleText(entry.target);
-            obs.unobserve(entry.target);
-          }
+      modalGallery.querySelectorAll("[data-lb-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openLightbox(
+            btn.getAttribute("data-lb-src"),
+            btn.getAttribute("data-lb-cap")
+          );
         });
-      },
-      { threshold: 0.25 }
-    );
-    scrambleEls.forEach((el) => obs.observe(el));
-  }
-
-  // =========================================================================
-  // 3b. Masked Reveal & Impact Metrics Number Count-Up
-  // =========================================================================
-  function animateCountUp(el) {
-    if (el.dataset.counted === "1") return;
-    el.dataset.counted = "1";
-
-    const target = parseFloat(el.getAttribute("data-count") || "0");
-    const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    const pad = parseInt(el.getAttribute("data-pad") || "0", 10);
-    const suffix = el.getAttribute("data-suffix") || "";
-    const duration = 1100;
-    const start = performance.now();
-
-    function step(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 4);
-      const val = target * eased;
-      let text = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
-      if (pad > 0) text = text.padStart(pad, "0");
-      el.textContent = `${text}${suffix}`;
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        let finalText = decimals > 0 ? target.toFixed(decimals) : String(Math.round(target));
-        if (pad > 0) finalText = finalText.padStart(pad, "0");
-        el.textContent = `${finalText}${suffix}`;
-      }
+      });
+    } else {
+      modalGallery.hidden = true;
+      modalGallery.innerHTML = "";
     }
 
-    requestAnimationFrame(step);
-  }
-
-  const maskedEls = document.querySelectorAll(".masked-reveal");
-  const metricVals = document.querySelectorAll(".metric-val[data-count]");
-
-  if ("IntersectionObserver" in window) {
-    const revealObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            revealObs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-    maskedEls.forEach((el) => revealObs.observe(el));
-
-    const countObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCountUp(entry.target);
-            countObs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    metricVals.forEach((el) => countObs.observe(el));
-  } else {
-    maskedEls.forEach((el) => el.classList.add("is-revealed"));
-    metricVals.forEach((el) => animateCountUp(el));
-  }
-
-  // =========================================================================
-  // 4. Dedicated Full-Screen Per-Project View (Clean Scroll Lock/Restore)
-  // =========================================================================
-  function openProjectView(id) {
-    const data = WORKS[id];
-    if (!data || !projectView) return;
-
-    savedScrollY = window.scrollY || targetScroll;
-    isProjectOpen = true;
-
-    projectView.setAttribute("data-theme", id);
-    viewCat.textContent = data.cat;
-    viewTitle.innerText = data.stacked;
-    viewOverview.textContent = data.overview;
-
-    viewArch.innerHTML = "";
-    data.arch.forEach((line) => {
-      const li = document.createElement("li");
-      li.textContent = line;
-      viewArch.appendChild(li);
-    });
-
-    viewMetrics.textContent = data.metrics;
-    if (viewRepoLink) viewRepoLink.href = data.repo;
-
-    projectView.hidden = false;
-    projectView.scrollTop = 0;
+    projectModal.hidden = false;
     document.body.style.overflow = "hidden";
-    if (hoverPreview) hoverPreview.classList.remove("visible");
-    if (viewCloseBtn) viewCloseBtn.focus();
+    modalCloseBtn.focus();
   }
 
-  function closeProjectView() {
-    if (!projectView || projectView.hidden) return;
-    projectView.hidden = true;
+  function closeProjectModal() {
+    if (!projectModal || projectModal.hidden) return;
+    projectModal.hidden = true;
     document.body.style.overflow = "";
-    isProjectOpen = false;
-    syncBodyHeight();
-    window.scrollTo(0, savedScrollY);
-    targetScroll = savedScrollY;
-    currentScroll = savedScrollY;
   }
 
-  document.querySelectorAll("[data-work]").forEach((row) => {
-    row.addEventListener("click", () => {
-      openProjectView(row.getAttribute("data-work"));
+  function openLightbox(src, caption) {
+    if (!lightboxModal || !src) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || "Preview image";
+    lightboxCaption.textContent = caption || "asset_preview";
+    lightboxModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    lightboxCloseBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal || lightboxModal.hidden) return;
+    lightboxModal.hidden = true;
+    lightboxImg.src = "";
+    if (!projectModal || projectModal.hidden) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  document.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", closeProjectModal);
+  });
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProjectModal);
+
+  document.querySelectorAll("[data-close-lightbox]").forEach((el) => {
+    el.addEventListener("click", closeLightbox);
+  });
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (lightboxModal && !lightboxModal.hidden) {
+        closeLightbox();
+      } else if (projectModal && !projectModal.hidden) {
+        closeProjectModal();
+      }
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Interactive Command Prompt
+     ------------------------------------------------------------------------ */
+  function appendTermLine(text, cls = "") {
+    if (!terminalOutput) return;
+    const div = document.createElement("div");
+    div.className = `term-line ${cls}`.trim();
+    div.textContent = text;
+    terminalOutput.appendChild(div);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  function runCommand(raw) {
+    const input = raw.trim();
+    if (!input) return;
+
+    appendTermLine(`guest@4asec:~$ ${input}`, "term-cmd");
+    const parts = input.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const arg = parts.slice(1).join(" ").toLowerCase();
+
+    switch (cmd) {
+      case "help":
+        appendTermLine("Available commands:");
+        appendTermLine("  whoami      - Identity & education summary", "term-muted");
+        appendTermLine("  projects    - List & jump to ./projects/ (01-06)", "term-muted");
+        appendTermLine("  open <slug> - Open project modal (e.g. open asa-ai)", "term-muted");
+        appendTermLine("  skills      - Print tech stack & jump to #about", "term-muted");
+        appendTermLine("  timeline    - Jump to git log journey", "term-muted");
+        appendTermLine("  certs       - Print achievements & jump to #certs", "term-muted");
+        appendTermLine("  contact     - Print contact.json & jump to #contact", "term-muted");
+        appendTermLine("  uname       - Show system info", "term-muted");
+        appendTermLine("  clear       - Clear terminal buffer", "term-muted");
+        break;
+
+      case "whoami":
+        appendTermLine("Muhammad Raffa Danendra (4asec)", "term-accent");
+        appendTermLine("AI Systems & Cybersecurity Engineer | D4 Teknik Informatika POLINEMA", "term-muted");
+        appendTermLine("Roles: Ketua Kelas TI-1F · Fungsionaris HMTI (RMB) · Malang, ID", "term-muted");
+        break;
+
+      case "projects":
+      case "ls":
+        PROJECTS.forEach((p) => {
+          appendTermLine(`  ${p.id}  ${p.slug.padEnd(14)} ${p.title} [${p.category}]`, "term-muted");
+        });
+        appendTermLine("-> Jumping to #work (tip: run 'open asa-ai' to inspect)", "term-accent");
+        scrollToSection("work");
+        break;
+
+      case "open": {
+        if (!arg) {
+          appendTermLine("Usage: open <slug> (asa-ai, nusavision, hydrogrid, sign-glove, xploit-bots, nullbyte)", "term-error");
+          break;
+        }
+        const match = PROJECTS.find(
+          (p) => p.slug === arg || p.title.toLowerCase().includes(arg) || p.id === arg
+        );
+        if (match) {
+          appendTermLine(`-> Opening ./projects/${match.slug}/README.md ...`, "term-accent");
+          openProjectModal(match.slug);
+        } else {
+          appendTermLine(`open: '${arg}' not found. Run 'projects' to list available slugs.`, "term-error");
+        }
+        break;
+      }
+
+      case "skills":
+        appendTermLine("[01] Cybersecurity: Red/Blue Team, PortSwigger, Burp Suite Pro, Kali/WSL2, OSINT", "term-muted");
+        appendTermLine("[02] AI & Systems : Python, PyTorch, CUDA, FastAPI, SQLite WAL, llama.cpp", "term-muted");
+        appendTermLine("[03] Lang & HW    : Java, C++, HTML/CSS/JS, Arduino Nano/Uno, ESP32", "term-muted");
+        scrollToSection("about");
+        break;
+
+      case "timeline":
+      case "git":
+        appendTermLine("-> Jumping to #timeline (git log --graph)", "term-accent");
+        scrollToSection("timeline");
+        break;
+
+      case "certs":
+        CERTS.forEach((c) => {
+          appendTermLine(`  ${c.id}  ${c.title} (${c.year})`, "term-muted");
+        });
+        appendTermLine("-> Jumping to #certs", "term-accent");
+        scrollToSection("certs");
+        break;
+
+      case "contact":
+        appendTermLine('  github   : https://github.com/4asec', "term-muted");
+        appendTermLine('  linkedin : https://www.linkedin.com/in/raffa-danendra/', "term-muted");
+        appendTermLine('  email    : raffadanendraa@gmail.com', "term-muted");
+        appendTermLine("-> Jumping to #contact", "term-accent");
+        scrollToSection("contact");
+        break;
+
+      case "uname":
+        appendTermLine("Linux 4asec-portfolio 2.0.26-cli #1 SMP POLINEMA Malang x86_64 GNU/Linux", "term-muted");
+        break;
+
+      case "clear":
+        if (terminalOutput) terminalOutput.innerHTML = "";
+        appendTermLine("Buffer cleared. Type 'help' for commands.", "term-muted");
+        break;
+
+      default:
+        appendTermLine(`bash: ${cmd}: command not found. Type 'help' for available commands.`, "term-error");
+    }
+  }
+
+  if (terminalForm && terminalInput) {
+    terminalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCommand(terminalInput.value);
+      terminalInput.value = "";
+    });
+  }
+
+  cmdChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const cmd = chip.getAttribute("data-cmd") || "";
+      runCommand(cmd);
+      if (terminalInput && cmd !== "clear") terminalInput.focus();
     });
   });
 
-  if (viewCloseBtn) viewCloseBtn.addEventListener("click", closeProjectView);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeProjectView();
+  /* ------------------------------------------------------------------------
+     9. ASCII Progress Bars
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll(".ascii-bar").forEach((bar) => {
+    const pct = Math.max(0, Math.min(100, Number(bar.getAttribute("data-pct")) || 0));
+    const total = 20;
+    const filled = Math.round((pct / 100) * total);
+    const empty = total - filled;
+    bar.textContent = `[${"█".repeat(filled)}${"░".repeat(empty)}]`;
   });
 
-  // =========================================================================
-  // 5. Live WIB Clock & Copy Email Toast
-  // =========================================================================
-  function updateWibClock() {
+  /* ------------------------------------------------------------------------
+     10. Live WIB Clock
+     ------------------------------------------------------------------------ */
+  function updateClock() {
     if (!wibClock) return;
     try {
       const formatted = new Intl.DateTimeFormat("en-GB", {
@@ -654,125 +651,123 @@
         hour12: false
       }).format(new Date());
       wibClock.textContent = `${formatted} WIB`;
-    } catch (_err) {
-      const now = new Date();
-      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-      const wib = new Date(utc + 7 * 3600000);
-      wibClock.textContent = `${String(wib.getHours()).padStart(2, "0")}:${String(wib.getMinutes()).padStart(2, "0")}:${String(wib.getSeconds()).padStart(2, "0")} WIB`;
+    } catch (_e) {
+      wibClock.textContent = "MALANG, ID (WIB)";
     }
   }
+  updateClock();
+  setInterval(updateClock, 1000);
 
-  updateWibClock();
-  setInterval(updateWibClock, 1000);
+  /* ------------------------------------------------------------------------
+     11. Mobile Menu Toggle & Scroll Spy
+     ------------------------------------------------------------------------ */
+  if (navToggle && cliNav) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = cliNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "[close]" : "[menu]";
+    });
 
-  function showToast(msg) {
-    if (!toastMsg) return;
-    toastMsg.textContent = msg;
-    toastMsg.classList.add("visible");
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastMsg.classList.remove("visible");
-    }, 2400);
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        cliNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "[menu]";
+      });
+    });
   }
 
+  function updateScrollEffects() {
+    // Git timeline rail fill
+    if (gitGraph && gitRailFill) {
+      const rect = gitGraph.getBoundingClientRect();
+      const winH = window.innerHeight;
+      const start = winH * 0.78;
+      const progress = (start - rect.top) / Math.max(1, rect.height * 0.85);
+      const clamped = Math.max(0, Math.min(1, progress));
+      gitRailFill.style.height = `${(clamped * 100).toFixed(1)}%`;
+    }
+
+    // Active nav link highlight
+    const sections = ["work", "timeline", "certs", "about", "contact"];
+    let current = "";
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top <= 160) current = id;
+    });
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      link.classList.toggle("is-active", href === `#${current}`);
+    });
+  }
+
+  window.addEventListener("scroll", updateScrollEffects, { passive: true });
+  updateScrollEffects();
+
+  /* ------------------------------------------------------------------------
+     12. Scroll Reveal & Count-Up
+     ------------------------------------------------------------------------ */
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const revealObs = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealEls.forEach((el) => revealObs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  function animateMetric(el) {
+    const target = Number(el.getAttribute("data-count")) || 0;
+    const decimals = Number(el.getAttribute("data-decimals")) || 0;
+    const suffix = el.getAttribute("data-suffix") || "";
+    const pad = Number(el.getAttribute("data-pad")) || 0;
+    const duration = 700;
+    const startTime = performance.now();
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = target * eased;
+      let formatted =
+        decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+      if (pad > 0 && decimals === 0) formatted = formatted.padStart(pad, "0");
+      el.textContent = `${formatted}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (!prefersReduced) {
+    document.querySelectorAll(".telemetry-val[data-count]").forEach(animateMetric);
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Copy Email Button
+     ------------------------------------------------------------------------ */
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", () => {
-      const email = copyEmailBtn.getAttribute("data-email") || "contact@4asec.dev";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard
-          .writeText(email)
-          .then(() => showToast(`Copied: ${email}`))
-          .catch(() => showToast(`Email: ${email}`));
-      } else {
-        showToast(`Email: ${email}`);
-      }
+      const email = copyEmailBtn.getAttribute("data-email") || "raffadanendraa@gmail.com";
+      copyText(email, `Copied ${email}`);
     });
   }
 
-  // =========================================================================
-  // 6. Custom Cursor, Lerp Preview & Hover Scramble (Desktop)
-  // =========================================================================
-  const isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (isFinePointer && cursorRing) {
-    let mouseX = -200;
-    let mouseY = -200;
-    let ringX = -200;
-    let ringY = -200;
-    let prevX = -200;
-    let prevY = -200;
-    let animating = false;
-
-    function tickPointer() {
-      ringX += (mouseX - ringX) * 0.25;
-      ringY += (mouseY - ringY) * 0.25;
-      prevX += (mouseX - prevX) * 0.14;
-      prevY += (mouseY - prevY) * 0.14;
-
-      cursorRing.style.left = `${ringX}px`;
-      cursorRing.style.top = `${ringY}px`;
-
-      if (hoverPreview) {
-        const left = Math.min(window.innerWidth - 310, prevX + 24);
-        const top = Math.min(window.innerHeight - 150, Math.max(16, prevY - 36));
-        hoverPreview.style.left = `${left}px`;
-        hoverPreview.style.top = `${top}px`;
-      }
-
-      const settled =
-        Math.abs(mouseX - ringX) < 0.2 &&
-        Math.abs(mouseY - ringY) < 0.2 &&
-        Math.abs(mouseX - prevX) < 0.2 &&
-        Math.abs(mouseY - prevY) < 0.2;
-
-      if (!settled) {
-        requestAnimationFrame(tickPointer);
-      } else {
-        animating = false;
-      }
-    }
-
-    document.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      pointerOffsetX = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
-      pointerOffsetY = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
-
-      cursorRing.classList.add("active");
-      if (!animating) {
-        animating = true;
-        requestAnimationFrame(tickPointer);
-      }
-    }, { passive: true });
-
-    document.addEventListener("mouseleave", () => {
-      cursorRing.classList.remove("active");
-      if (hoverPreview) hoverPreview.classList.remove("visible");
-    });
-
-    document.querySelectorAll("[data-cursor='link']").forEach((el) => {
-      el.addEventListener("mouseenter", () => cursorRing.classList.add("is-link"));
-      el.addEventListener("mouseleave", () => cursorRing.classList.remove("is-link"));
-    });
-
-    document.querySelectorAll("[data-cursor='work']").forEach((row) => {
-      row.addEventListener("mouseenter", () => {
-        cursorRing.classList.add("is-work");
-        const titleEl = row.querySelector(".scramble-text");
-        if (titleEl) scrambleText(titleEl);
-
-        const work = WORKS[row.getAttribute("data-work")];
-        if (work && hoverPreview) {
-          previewCat.textContent = work.cat;
-          previewName.textContent = work.title;
-          previewDesc.textContent = work.preview;
-          hoverPreview.classList.add("visible");
-        }
-      });
-
-      row.addEventListener("mouseleave", () => {
-        cursorRing.classList.remove("is-work");
-        if (hoverPreview) hoverPreview.classList.remove("visible");
-      });
-    });
-  }
+  /* ------------------------------------------------------------------------
+     14. Initialize
+     ------------------------------------------------------------------------ */
+  renderProjects("all");
+  renderCerts();
 })();
