@@ -1,6 +1,6 @@
 /* ==========================================================================
-   4ASEC // KALI SLATE PORTFOLIO ENGINE (v5)
-   Compact Terminal Directory • Text Scramble • Accessible Detail Modal
+   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v4)
+   README Project Cards • macOS About Window • Cert Lightbox • Mini Shell
    ========================================================================== */
 
 (function () {
@@ -9,173 +9,222 @@
   const PROJECTS = [
     {
       id: "01",
-      slug: "waaiscr",
-      filters: ["ai-systems", "security"],
-      status: "LIVE",
-      statusClass: "badge-live",
-      role: "Creator & Developer",
+      slug: "asa-ai",
+      filter: "ai-security",
+      role: "Lead Architect",
+      category: "AI Systems & Security",
       year: "2026",
-      title: "WAAISCR",
-      summary: "WhatsApp AI Second Brain & proactive planner dengan arsip per semester.",
+      title: "ASA-AI",
+      blueprint: "23 Modules · 41 Tools · HMAC-SHA256 · RTX 3050 (47.97 tok/s)",
+      stack: ["Python", "SQLite WAL", "llama.cpp", "FastAPI", "HMAC-SHA256"],
+      summary:
+        "23-module local-first modular monolith AI with 41 tools across 4 autonomy tiers, HMAC-SHA256 gating, and verified RTX 3050 local inference.",
       overview:
-        "Asisten AI pribadi berbasis WhatsApp yang menerima tautan web/media sosial, merangkum secara kritis dengan Gemini API, menyimpannya ke SQLite bernomor urut per kategori, mengelola jadwal & tugas proaktif via APScheduler, serta menjawab pertanyaan kuliah dari file Markdown lokal per semester.",
-      highlights: [
-        "Bridge WhatsApp Baileys (Node.js) dengan whitelist pengirim dan proteksi anti-echo.",
-        "Multi-layer Instagram extractor (embed, yt-dlp dengan ignore-no-formats-error, instaloader, dan WA preview fallback).",
-        "Penomoran otomatis per kategori di SQLite (`1.1`, `1.2`, `2.1`) dengan deteksi duplikat URL.",
-        "Mode jadwal dinamis (`liburan` / `kuliah`), pengingat proaktif WIB, `/replan`, dan Markdown RAG hemat token."
+        "A 23-module, 41-tool local-first personal AI operating system engineered to unify autonomous academic tracking, cybersecurity scope guarding, financial/vehicle telemetry, and automated project scaffolding without cloud lock-in.",
+      arch: [
+        "Centralized ToolRegistry governing 41 tools across 4 strict autonomy tiers (LEVEL_0_READ_ONLY to LEVEL_3_EXTERNAL_MUTATION).",
+        "HMAC-SHA256 approval tokens and strict path fencing preventing unauthorized filesystem access.",
+        "Hybrid LLM router pairing zero-GPU deterministic fallback with local llama-server GPU inference (Qwen2.5-3B Q4_K_M).",
+        "SQLite WAL-mode core with integrity diagnostics and verified online backups."
       ],
-      note: "Repositori publik aktif di github.com/4asec/WAAISCR.",
-      stack: ["FastAPI", "Baileys", "SQLite", "Gemini API", "APScheduler", "yt-dlp", "Markdown RAG"],
-      repo: "https://github.com/4asec/WAAISCR",
-      repoLabel: "Open WAAISCR on GitHub ↗",
+      metrics:
+        "47.97 tokens/sec on RTX 3050 (2,360 MiB peak VRAM) · 300/300 passing assertions across 24 test suites.",
+      repo: "https://github.com/4asec",
       images: []
     },
     {
       id: "02",
-      slug: "asa-ai",
-      filters: ["ai-systems", "security"],
-      status: "LOCAL BUILD",
-      statusClass: "badge-local",
-      role: "Architect & Developer",
+      slug: "nusavision",
+      filter: "defense-osint",
+      role: "Security Architect",
+      category: "Kartika Cyber Hackathon",
       year: "2026",
-      title: "ASA-AI",
-      summary: "Monolit modular AI lokal 23 modul, 41 tools, dan gating HMAC-SHA256.",
+      title: "NusaVision",
+      blueprint: "Multi-Agent Pipeline · Passive OSINT · SOCMINT · Triage",
+      stack: ["Python", "Multi-Agent AI", "Passive OSINT", "SOCMINT"],
+      summary:
+        "Multi-agent passive OSINT and threat-intelligence pipeline orchestrating entity correlation and structured defensive briefings for blue-team triage.",
       overview:
-        "Sistem asisten AI pribadi local-first berarsitektur modular monolith yang menyatukan pencatatan akademik, penjaga ruang lingkup keamanan, telemetri anggaran/aset, dan kerangka kerja otomatisasi tanpa ketergantungan penuh pada cloud.",
-      highlights: [
-        "ToolRegistry terpusat untuk 41 tools lintas 4 tingkat otonomi (`LEVEL_0_READ_ONLY` hingga `LEVEL_3_EXTERNAL_MUTATION`).",
-        "Token persetujuan HMAC-SHA256 dan path fencing ketat dengan sanitasi log otomatis.",
-        "Router LLM hibrida: fallback deterministik nol-GPU dan inferensi lokal `llama-server` (Qwen2.5-3B Q4_K_M).",
-        "Penyimpanan SQLite mode WAL dengan diagnostik integritas dan pencadangan online terverifikasi."
+        "A multi-agent OSINT and threat intelligence architecture built for Kartika Cyber Hackathon 2026, orchestrating passive reconnaissance, cross-source entity correlation, and prioritized defensive briefings.",
+      arch: [
+        "Separates signal collection, cross-source entity verification, and threat scoring into isolated agent roles.",
+        "Built around passive, non-intrusive OSINT/SOCMINT workflows for operational safety.",
+        "Generates structured analyst briefings with confidence indicators and traceable evidence chains."
       ],
-      note: "Build lokal privat (belum dipublikasikan sebagai repositori terpisah). Catatan benchmark internal: 47.97 tok/s di RTX 3050 dan 300/300 assertion pengujian — tautan bukti publik belum tersedia di repo ini.",
-      stack: ["Python", "SQLite WAL", "llama.cpp", "FastAPI", "HMAC-SHA256"],
+      metrics:
+        "Kartika Cyber Hackathon 2026 — Multi-Agent Defensive Threat Intelligence Concept.",
       repo: "https://github.com/4asec",
-      repoLabel: "View GitHub Profile ↗",
       images: []
     },
     {
       id: "03",
-      slug: "nusavision",
-      filters: ["security", "research"],
-      status: "HACKATHON",
-      statusClass: "badge-hackathon",
-      role: "Security Architecture",
+      slug: "hydrogrid",
+      filter: "iot-hardware",
+      role: "System Designer",
+      category: "PKM-GFT Edge IoT",
       year: "2026",
-      title: "NusaVision",
-      summary: "Pipeline multi-agent OSINT pasif & threat intelligence (Kartika Cyber Hackathon).",
+      title: "HydroGrid",
+      blueprint: "Box-Culvert Telemetry · ESP32 · Ultrasonic Nodes · Alerting",
+      stack: ["ESP32", "Ultrasonic Sensors", "Edge IoT", "Telemetry"],
+      summary:
+        "Smart box-culvert drainage and predictive urban flood mitigation architecture created for PKM-GFT POLINEMA.",
       overview:
-        "Arsitektur intelijen ancaman defensif berbasis multi-agent untuk Kartika Cyber Hackathon 2026 yang mengorkestrasi pengumpulan sinyal OSINT/SOCMINT pasif, korelasi entitas lintas sumber, dan penyusunan briefing analis.",
-      highlights: [
-        "Memisahkan pengumpulan sinyal, verifikasi entitas lintas sumber, dan penilaian ancaman ke peran agen terisolasi.",
-        "Berfokus pada alur OSINT pasif yang non-intrusif dan aman secara operasional.",
-        "Menghasilkan ringkasan defensif terstruktur dengan indikator keyakinan dan rantai bukti."
+        "An IoT smart box-culvert drainage and flood mitigation concept designed for PKM-GFT POLINEMA to transform passive urban drainage into an active edge-telemetry and diversion grid.",
+      arch: [
+        "Distributed ultrasonic water-level and flow-velocity sensor nodes embedded inside urban box culverts.",
+        "Edge threshold evaluation triggers early overflow warnings and automated diversion routing.",
+        "Engineered for scalable municipal deployment across flood-prone corridors."
       ],
-      note: "Arsitektur kompetisi Kartika Cyber Hackathon 2026 (belum memiliki demo publik di repo ini).",
-      stack: ["Python", "Multi-Agent AI", "Passive OSINT", "SOCMINT"],
+      metrics: "PKM-GFT POLINEMA — Futuristic Civic Flood Resilience Blueprint.",
       repo: "https://github.com/4asec",
-      repoLabel: "View GitHub Profile ↗",
       images: []
     },
     {
       id: "04",
       slug: "iot-sign-glove",
-      filters: ["ai-systems"],
-      status: "PROTOTYPE",
-      statusClass: "badge-neutral",
+      filter: "iot-hardware",
       role: "Hardware & Firmware",
+      category: "SMAN 01 Batu — Best Project",
       year: "2025",
       title: "IoT Sign-Language Glove",
-      summary: "Purwarupa sarung tangan sensor fleksibel penerjemah isyarat berbasis Arduino Nano.",
-      overview:
-        "Purwarupa perangkat wearable asistif berbasis mikrokontroler Arduino Nano dan sensor fleksibel multi-jari untuk membaca artikulasi tangan secara real-time menjadi keluaran digital (proyek SMAN 01 Batu).",
-      highlights: [
-        "Sampling resistansi analog berkelanjutan pada sensor fleksibel menggunakan Arduino Nano.",
-        "Kalibrasi C++ tertanam dan penyaringan noise untuk menjaga konsistensi pembacaan gestur.",
-        "Desain perangkat keras terjangkau dengan komponen off-the-shelf."
-      ],
-      note: "Proyek perangkat keras akademik SMAN 01 Batu.",
+      blueprint: "Arduino Nano · Flex Sensors · C++ Calibration · Wearable",
       stack: ["Arduino Nano", "C++", "Flex Sensors", "Embedded"],
+      summary:
+        "Wearable assistive glove translating real-time hand gestures via flex sensors; awarded Best-in-Cohort at SMAN 01 Batu.",
+      overview:
+        "A wearable assistive communication prototype powered by an Arduino Nano microcontroller and multi-finger flex sensors, translating real-time hand articulation into accessible digital output.",
+      arch: [
+        "Arduino Nano microcontroller sampling continuous analog resistance across multi-finger flex sensors.",
+        "Embedded C++ calibration and noise-filtering thresholds for reliable gesture recognition.",
+        "Low-cost ergonomic build utilizing accessible off-the-shelf embedded hardware."
+      ],
+      metrics:
+        "Awarded Best-in-Cohort Hardware Engineering Project at SMAN 01 Batu.",
       repo: "https://github.com/4asec",
-      repoLabel: "View GitHub Profile ↗",
       images: []
     },
     {
       id: "05",
-      slug: "xploit-security-bots",
-      filters: ["security", "research"],
-      status: "RESEARCH",
-      statusClass: "badge-neutral",
-      role: "Researcher & Developer",
+      slug: "xploit-and-bots",
+      filter: "defense-osint",
+      role: "Developer & Researcher",
+      category: "OPSI & Python Defense",
       year: "2025",
       title: "X:PLOIT & Security Bots",
-      summary: "Simulasi riset keamanan siber OPSI dan bot honeypot/audit log Python.",
-      overview:
-        "Inisiatif defensif ganda yang menggabungkan X:PLOIT — simulasi riset keamanan siber untuk OPSI — dengan bot Discord Python berfitur kanal umpan (honeypot) dan pencatatan audit peristiwa.",
-      highlights: [
-        "Kanal decoy honeypot dan audit logging untuk mendeteksi perilaku mencurigakan serta spam.",
-        "Simulasi X:PLOIT memodelkan vektor serangan umum dan kompromi keputusan defensif.",
-        "Validasi input otomatis dan penjaga verifikasi peran dasar."
-      ],
-      note: "Riset simulasi OPSI dan skrip pertahanan Python.",
+      blueprint: "OPSI Cyber Simulation · Honeypot Channels · Audit Logs",
       stack: ["Python", "Discord API", "Honeypot", "Audit Logging"],
+      summary:
+        "OPSI cybersecurity research simulation paired with Python honeypot decoy channels and tamper-aware audit-logging bots.",
+      overview:
+        "A dual defensive initiative combining X:PLOIT—an interactive cybersecurity research simulation for OPSI—with Python-based Discord honeypot traps and immutable audit-logging bots.",
+      arch: [
+        "Python Discord security bots deploying decoy honeypot channels and tamper-aware event audit logs.",
+        "X:PLOIT OPSI simulation modeling real-world attack vectors and defensive trade-offs.",
+        "Automated input inspection and role-verification guards mitigating spam and phishing raids."
+      ],
+      metrics:
+        "OPSI Cybersecurity Research Simulation + Active Python SecOps Telemetry Tooling.",
       repo: "https://github.com/4asec",
-      repoLabel: "View GitHub Profile ↗",
       images: []
     },
     {
       id: "06",
       slug: "nullbyte-tooling",
-      filters: ["security"],
-      status: "OPEN SOURCE",
-      statusClass: "badge-neutral",
+      filter: "ai-security",
       role: "Maintainer",
+      category: "Open Source Tooling",
       year: "2025",
       title: "NullByte-Collective & CLI Tooling",
-      summary: "Skrip otomasi Kali Linux / WSL2 dan utilitas keamanan Python di GitHub.",
-      overview:
-        "Kumpulan utilitas CLI modular dan skrip otomasi lingkungan Kali Linux / WSL2 untuk mempercepat alur kerja belajar keamanan siber dan pengembangan perangkat lunak.",
-      highlights: [
-        "Skrip Python & Bash ringan dengan dependensi minimal agar portabel.",
-        "Menekankan sanitasi input dan pola eksekusi aman untuk penggunaan harian.",
-        "Dikelola terbuka melalui akun GitHub 4asec."
-      ],
-      note: "Repositori sumber terbuka tersedia di github.com/4asec.",
+      blueprint: "Python CLI Helpers · Kali Linux · WSL2 Automation",
       stack: ["Python", "Bash", "Kali Linux", "WSL2"],
+      summary:
+        "Open-source security utilities and Kali Linux / WSL2 automation scripts published publicly under the 4asec ecosystem.",
+      overview:
+        "Open-source security utilities, Kali Linux / WSL2 environment automation scripts, and developer tooling maintained under the 4asec & NullByte-Collective ecosystem.",
+      arch: [
+        "Modular Python CLI helpers and shell automation tailored for Kali Linux and WSL2 workflows.",
+        "Strict input sanitization and minimal dependency footprint for portable execution.",
+        "Maintained openly for Informatics Engineering peers and blue-team learners."
+      ],
+      metrics: "Open-source repositories published publicly at github.com/4asec.",
       repo: "https://github.com/4asec",
-      repoLabel: "View GitHub Profile ↗",
       images: []
     }
   ];
 
-  /*
-   * Cara menambahkan sertifikat/medali Karate:
-   * 1. Simpan file gambar ke `assets/certificates/` (mis. `karate-01.jpg`).
-   * 2. Tambahkan entri:
-   *    { src: "assets/certificates/karate-01.jpg", alt: "Deskripsi singkat", caption: "Judul Tingkat Tertinggi" }
-   */
-  const CERTIFICATES = [];
+  // Add `image: "assets/certs/filename.jpg"` to enable lightbox viewer on any row.
+  const CERTS = [
+    {
+      id: "CRT-01",
+      title: "Best-in-Cohort — IoT Sign-Language Glove",
+      note: "Arduino Nano & flex-sensor assistive prototype",
+      issuer: "SMAN 01 Batu",
+      year: "2025",
+      image: ""
+    },
+    {
+      id: "CRT-02",
+      title: "Kartika Cyber Hackathon — NusaVision",
+      note: "Multi-agent OSINT & threat-intelligence architecture",
+      issuer: "Kartika Cyber Hackathon",
+      year: "2026",
+      image: ""
+    },
+    {
+      id: "CRT-03",
+      title: "PKM-GFT — HydroGrid",
+      note: "Smart box-culvert drainage & flood mitigation blueprint",
+      issuer: "POLINEMA",
+      year: "2026",
+      image: ""
+    },
+    {
+      id: "CRT-04",
+      title: "OPSI Research — X:PLOIT",
+      note: "Cybersecurity attack/defense simulation research",
+      issuer: "OPSI / Kemendikbud",
+      year: "2025",
+      image: ""
+    },
+    {
+      id: "CRT-05",
+      title: "Juara Turnamen Karate",
+      note: "Multi-tournament competitive martial arts awards",
+      issuer: "Regional Tournaments",
+      year: "2023–25",
+      image: ""
+    },
+    {
+      id: "CRT-06",
+      title: "LDK Dodikjur Brawijaya Malang",
+      note: "Leadership & discipline readiness training",
+      issuer: "Dodikjur Rindam V/Brawijaya",
+      year: "2026",
+      image: ""
+    }
+  ];
 
   const projectsList = document.getElementById("projectsList");
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const certGallery = document.getElementById("certGallery");
-  const certEmptyNote = document.getElementById("certEmptyNote");
-  const navLinks = document.querySelectorAll(".nav-link");
+  const certsList = document.getElementById("certsList");
+  const navLinks = document.querySelectorAll(".cli-nav-link");
+  const gitGraph = document.getElementById("gitGraph");
+  const gitRailFill = document.getElementById("gitRailFill");
+
+  const terminalOutput = document.getElementById("terminalOutput");
+  const terminalForm = document.getElementById("terminalForm");
+  const terminalInput = document.getElementById("terminalInput");
 
   const projectModal = document.getElementById("projectModal");
-  const modalFilePath = document.getElementById("modalFilePath");
-  const modalIdx = document.getElementById("modalIdx");
-  const modalStatus = document.getElementById("modalStatus");
+  const modalChromeTitle = document.getElementById("modalChromeTitle");
+  const modalCat = document.getElementById("modalCat");
   const modalYear = document.getElementById("modalYear");
   const modalTitle = document.getElementById("modalTitle");
-  const modalRole = document.getElementById("modalRole");
   const modalOverview = document.getElementById("modalOverview");
   const modalGallery = document.getElementById("modalGallery");
-  const modalHighlights = document.getElementById("modalHighlights");
-  const modalNoteWrap = document.getElementById("modalNoteWrap");
-  const modalNote = document.getElementById("modalNote");
   const modalStack = document.getElementById("modalStack");
+  const modalArch = document.getElementById("modalArch");
+  const modalMetrics = document.getElementById("modalMetrics");
   const modalRepoLink = document.getElementById("modalRepoLink");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
 
@@ -185,14 +234,8 @@
   const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
 
   const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const toastEl = document.getElementById("toast");
-
+  const cliToast = document.getElementById("cliToast");
   let toastTimer = null;
-  let lastTriggerEl = null;
-
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
 
   function escapeHtml(str) {
     return String(str)
@@ -204,138 +247,119 @@
   }
 
   function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add("is-visible");
+    if (!cliToast) return;
+    cliToast.textContent = `[OK] ${msg}`;
+    cliToast.classList.add("is-visible");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2200);
+    toastTimer = setTimeout(() => cliToast.classList.remove("is-visible"), 2200);
   }
 
-  function scrambleText(el) {
-    if (!el || prefersReducedMotion) return;
-    const original = el.getAttribute("data-text") || el.textContent;
-    if (!original) return;
-
-    if (el._scrambleFrame) {
-      cancelAnimationFrame(el._scrambleFrame);
-      el._scrambleFrame = null;
-    }
-
-    const duration = 260;
-    const startTime = performance.now();
-
-    function step(now) {
-      const progress = Math.min(1, (now - startTime) / duration);
-      if (progress >= 1) {
-        el.textContent = original;
-        el._scrambleFrame = null;
-        return;
-      }
-      const lockedCount = Math.floor(progress * original.length);
-      let out = "";
-      for (let i = 0; i < original.length; i++) {
-        const ch = original[i];
-        if (i < lockedCount || ch === " " || ch === ":" || ch === "-" || ch === "&") {
-          out += ch;
-        } else {
-          out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-        }
-      }
-      el.textContent = out;
-      el._scrambleFrame = requestAnimationFrame(step);
-    }
-
-    el._scrambleFrame = requestAnimationFrame(step);
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderProjects(filter = "all") {
     if (!projectsList) return;
-    const items =
-      filter === "all"
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.filters.includes(filter));
+    const list =
+      filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.filter === filter);
 
-    projectsList.innerHTML = items
+    projectsList.innerHTML = list
       .map((p) => {
-        const pills = p.stack
-          .slice(0, 3)
-          .map((t) => `<span class="stack-pill">${escapeHtml(t)}</span>`)
-          .join("");
+        const hasImage = Array.isArray(p.images) && p.images.length > 0;
+        const mediaContent = hasImage
+          ? `<img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(p.title)} preview" class="readme-media-img" loading="lazy" onerror="this.style.display='none';">`
+          : `<div class="readme-placeholder">
+              <div class="ph-top">
+                <span class="ph-id">[${escapeHtml(p.id)} // ${escapeHtml(p.year)}]</span>
+                <span>./projects/${escapeHtml(p.slug)}</span>
+              </div>
+              <div class="ph-center">
+                <div class="ph-title">${escapeHtml(p.title)}</div>
+                <div class="ph-arch">&gt; ${escapeHtml(p.blueprint)}</div>
+              </div>
+              <div class="ph-bottom">
+                <span>STACK: ${escapeHtml(p.stack.slice(0, 4).join(" · "))}</span>
+                <span>[CLICK TO INSPECT]</span>
+              </div>
+            </div>`;
+
         return `
-          <button
-            type="button"
-            class="dir-row"
-            data-slug="${escapeHtml(p.slug)}"
-            aria-label="Buka detail proyek ${escapeHtml(p.title)} (${escapeHtml(p.status)})"
-          >
-            <span class="mono-id">[${escapeHtml(p.id)}]</span>
-            <span class="dir-project-cell">
-              <span class="dir-title" data-text="${escapeHtml(p.title)}">${escapeHtml(p.title)}</span>
-              <span class="dir-summary">${escapeHtml(p.summary)}</span>
-            </span>
-            <span class="dir-stack-cell">${pills}</span>
-            <span class="dir-status-cell">
-              <span class="badge ${escapeHtml(p.statusClass)}">${escapeHtml(p.status)}</span>
-            </span>
-            <span class="dir-action-cell" aria-hidden="true">→</span>
-          </button>
+          <article class="readme-card">
+            <div class="readme-topbar">
+              <div class="readme-path">
+                <span class="readme-dollar">$</span>
+                <span>cat ./${escapeHtml(p.slug)}/README.md</span>
+              </div>
+              <span class="readme-mode">read</span>
+            </div>
+
+            <div class="readme-media-wrap">
+              <button type="button" class="readme-media-btn" data-open-project="${escapeHtml(p.slug)}" aria-label="Open ${escapeHtml(p.title)} details">
+                ${mediaContent}
+              </button>
+            </div>
+
+            <div class="readme-body">
+              <h3 class="readme-title">${escapeHtml(p.title)}</h3>
+              <p class="readme-desc">${escapeHtml(p.summary)}</p>
+
+              <div class="readme-tags">
+                <span class="readme-tag">Role: ${escapeHtml(p.role)}</span>
+                <span class="readme-tag">Category: ${escapeHtml(p.category)}</span>
+                <span class="readme-tag">Year: ${escapeHtml(p.year)}</span>
+              </div>
+
+              <button type="button" class="readme-btn" data-open-project="${escapeHtml(p.slug)}">
+                → ./open --detail
+              </button>
+            </div>
+          </article>
         `;
       })
       .join("");
 
-    projectsList.querySelectorAll(".dir-row").forEach((row) => {
-      const titleEl = row.querySelector(".dir-title");
-      row.addEventListener("mouseenter", () => scrambleText(titleEl));
-      row.addEventListener("mouseleave", () => {
-        if (titleEl && titleEl._scrambleFrame) {
-          cancelAnimationFrame(titleEl._scrambleFrame);
-          titleEl._scrambleFrame = null;
-          titleEl.textContent = titleEl.getAttribute("data-text") || titleEl.textContent;
-        }
-      });
-      row.addEventListener("click", () => {
-        lastTriggerEl = row;
-        openProjectModal(row.getAttribute("data-slug"));
+    projectsList.querySelectorAll("[data-open-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openProjectModal(btn.getAttribute("data-open-project"));
       });
     });
   }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const targetFilter = btn.getAttribute("data-filter") || "all";
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      renderProjects(targetFilter);
+      filterBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderProjects(btn.getAttribute("data-filter") || "all");
     });
   });
 
-  function renderCertificates() {
-    if (!certGallery || !certEmptyNote) return;
-    if (!Array.isArray(CERTIFICATES) || CERTIFICATES.length === 0) {
-      certGallery.hidden = true;
-      certGallery.innerHTML = "";
-      certEmptyNote.hidden = false;
-      return;
-    }
+  function renderCerts() {
+    if (!certsList) return;
+    certsList.innerHTML = CERTS.map((c) => {
+      const action = c.image
+        ? `<button type="button" class="cert-view-btn" data-lb-src="${escapeHtml(c.image)}" data-lb-cap="${escapeHtml(c.title)}">[view]</button>`
+        : `<span class="cert-status">verified</span>`;
+      return `
+        <div class="cert-row">
+          <span class="cert-id">${escapeHtml(c.id)}</span>
+          <div>
+            <span class="cert-name">${escapeHtml(c.title)}</span>
+            <span class="cert-note">${escapeHtml(c.note)}</span>
+          </div>
+          <span class="cert-issuer">${escapeHtml(c.issuer)}</span>
+          <span class="cert-year">${escapeHtml(c.year)}</span>
+          ${action}
+        </div>
+      `;
+    }).join("");
 
-    certEmptyNote.hidden = true;
-    certGallery.hidden = false;
-    certGallery.innerHTML = CERTIFICATES.map(
-      (cert) => `
-        <button type="button" class="cert-thumb-btn" data-lb-src="${escapeHtml(cert.src)}" data-lb-cap="${escapeHtml(cert.caption || cert.alt)}">
-          <img src="${escapeHtml(cert.src)}" alt="${escapeHtml(cert.alt || cert.caption)}" loading="lazy">
-          <span class="cert-thumb-caption">${escapeHtml(cert.caption || "")}</span>
-        </button>
-      `
-    ).join("");
-
-    certGallery.querySelectorAll("[data-lb-src]").forEach((btn) => {
+    certsList.querySelectorAll("[data-lb-src]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        lastTriggerEl = btn;
-        openLightbox(btn.getAttribute("data-lb-src"), btn.getAttribute("data-lb-cap"));
+        openLightbox(
+          btn.getAttribute("data-lb-src"),
+          btn.getAttribute("data-lb-cap") || "certificate"
+        );
       });
     });
   }
@@ -344,42 +368,39 @@
     const p = PROJECTS.find((item) => item.slug === slug);
     if (!p || !projectModal) return;
 
-    modalFilePath.textContent = `cat ./projects/${p.slug}/README.md`;
-    modalIdx.textContent = `[${p.id}]`;
-    modalStatus.textContent = p.status;
-    modalStatus.className = `badge ${p.statusClass}`;
+    modalChromeTitle.textContent = `cat ./${p.slug}/README.md`;
+    modalCat.textContent = p.category;
     modalYear.textContent = p.year;
-    modalTitle.textContent = p.title;
-    modalRole.textContent = `Role: ${p.role}`;
+    modalTitle.textContent = `${p.id} // ${p.title}`;
     modalOverview.textContent = p.overview;
-
-    modalHighlights.innerHTML = p.highlights
-      .map((h) => `<li>${escapeHtml(h)}</li>`)
-      .join("");
-
-    if (p.note) {
-      modalNoteWrap.hidden = false;
-      modalNote.textContent = p.note;
-    } else {
-      modalNoteWrap.hidden = true;
-    }
-
-    modalStack.innerHTML = p.stack
-      .map((s) => `<span class="stack-pill">${escapeHtml(s)}</span>`)
-      .join("");
+    modalStack.textContent = p.stack.join(" · ");
+    modalMetrics.textContent = p.metrics;
+    modalRepoLink.href = p.repo;
+    modalArch.innerHTML = p.arch.map((a) => `<li>${escapeHtml(a)}</li>`).join("");
 
     if (Array.isArray(p.images) && p.images.length > 0) {
       modalGallery.hidden = false;
       modalGallery.innerHTML = p.images
-        .map((src) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(p.title)} screenshot" loading="lazy">`)
+        .map(
+          (src, idx) =>
+            `<button type="button" class="modal-gallery-btn" data-lb-src="${escapeHtml(src)}" data-lb-cap="${escapeHtml(p.title)} #${idx + 1}">
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(p.title)} screenshot ${idx + 1}" onerror="this.parentElement.style.display='none'">
+            </button>`
+        )
         .join("");
+
+      modalGallery.querySelectorAll("[data-lb-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openLightbox(
+            btn.getAttribute("data-lb-src"),
+            btn.getAttribute("data-lb-cap")
+          );
+        });
+      });
     } else {
       modalGallery.hidden = true;
       modalGallery.innerHTML = "";
     }
-
-    modalRepoLink.href = p.repo;
-    modalRepoLink.textContent = p.repoLabel || "Open Repository ↗";
 
     projectModal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -390,17 +411,13 @@
     if (!projectModal || projectModal.hidden) return;
     projectModal.hidden = true;
     document.body.style.overflow = "";
-    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-      lastTriggerEl.focus();
-      lastTriggerEl = null;
-    }
   }
 
   function openLightbox(src, caption) {
     if (!lightboxModal || !src) return;
     lightboxImg.src = src;
-    lightboxImg.alt = caption || "Sertifikat";
-    lightboxCaption.textContent = caption || "certificate";
+    lightboxImg.alt = caption || "Preview";
+    lightboxCaption.textContent = caption || "preview";
     lightboxModal.hidden = false;
     document.body.style.overflow = "hidden";
     lightboxCloseBtn.focus();
@@ -410,13 +427,7 @@
     if (!lightboxModal || lightboxModal.hidden) return;
     lightboxModal.hidden = true;
     lightboxImg.src = "";
-    if (!projectModal || projectModal.hidden) {
-      document.body.style.overflow = "";
-    }
-    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-      lastTriggerEl.focus();
-      lastTriggerEl = null;
-    }
+    if (!projectModal || projectModal.hidden) document.body.style.overflow = "";
   }
 
   document.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeProjectModal));
@@ -431,12 +442,68 @@
     }
   });
 
+  // Mini shell command handler
+  function appendLine(text, cls = "") {
+    if (!terminalOutput) return;
+    const div = document.createElement("div");
+    div.className = `term-line ${cls}`.trim();
+    div.textContent = text;
+    terminalOutput.appendChild(div);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  function runCommand(raw) {
+    const input = raw.trim();
+    if (!input) return;
+    appendLine(`guest@4asec:~$ ${input}`, "term-cmd");
+    const [cmdRaw, ...rest] = input.split(/\s+/);
+    const cmd = cmdRaw.toLowerCase();
+    const arg = rest.join(" ").toLowerCase();
+
+    if (cmd === "help") {
+      appendLine("commands: whoami, about, projects, open <slug>, certs, contact, clear", "term-dim");
+    } else if (cmd === "whoami") {
+      appendLine("Muhammad Raffa Danendra (4asec) — AI Systems & Cybersecurity Student @ POLINEMA", "term-ok");
+      scrollToSection("whoami");
+    } else if (cmd === "about" || cmd === "skills") {
+      appendLine("-> Opening ~/about terminal window", "term-ok");
+      scrollToSection("about");
+    } else if (cmd === "projects" || cmd === "ls") {
+      PROJECTS.forEach((p) => appendLine(`  ${p.id}  ${p.slug} — ${p.title}`, "term-dim"));
+      scrollToSection("projects");
+    } else if (cmd === "open") {
+      const m = PROJECTS.find((p) => p.slug === arg || p.id === arg || p.title.toLowerCase().includes(arg));
+      if (m) openProjectModal(m.slug);
+      else appendLine(`open: '${arg || "(empty)"}' not found`, "term-err");
+    } else if (cmd === "certs") {
+      CERTS.forEach((c) => appendLine(`  ${c.id}  ${c.title} (${c.year})`, "term-dim"));
+      scrollToSection("certs");
+    } else if (cmd === "contact") {
+      appendLine("github: https://github.com/4asec", "term-dim");
+      appendLine("linkedin: https://www.linkedin.com/in/raffa-danendra/", "term-dim");
+      appendLine("email: raffadanendraa@gmail.com", "term-dim");
+    } else if (cmd === "clear") {
+      if (terminalOutput) terminalOutput.innerHTML = "";
+    } else {
+      appendLine(`bash: ${cmd}: command not found (try 'help')`, "term-err");
+    }
+  }
+
+  if (terminalForm && terminalInput) {
+    terminalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCommand(terminalInput.value);
+      terminalInput.value = "";
+    });
+  }
+
+  // Copy email
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", () => {
       const email = copyEmailBtn.getAttribute("data-email") || "raffadanendraa@gmail.com";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(
-          () => showToast(`Email disalin: ${email}`),
+          () => showToast(`Copied ${email}`),
           () => showToast(email)
         );
       } else {
@@ -445,21 +512,46 @@
     });
   }
 
-  function updateActiveNav() {
-    const ids = ["projects", "concepts", "achievements", "about"];
-    let active = "";
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= 180) active = id;
-    });
+  // Scroll rail & active nav
+  function onScroll() {
+    if (gitGraph && gitRailFill) {
+      const rect = gitGraph.getBoundingClientRect();
+      const start = window.innerHeight * 0.8;
+      const pct = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, rect.height * 0.85)));
+      gitRailFill.style.height = `${(pct * 100).toFixed(1)}%`;
+    }
+
+    let active = "whoami";
+    if (document.getElementById("contact").getBoundingClientRect().top <= 240) active = "contact";
+    else if (document.getElementById("projects").getBoundingClientRect().top <= 240) active = "projects";
+
     navLinks.forEach((link) => {
       link.classList.toggle("is-active", link.getAttribute("href") === `#${active}`);
     });
   }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  updateActiveNav();
+  // Subtle reveal
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const obs = new IntersectionObserver(
+      (entries, o) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            o.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    reveals.forEach((el) => obs.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
 
   renderProjects("all");
-  renderCertificates();
+  renderCerts();
 })();
