@@ -412,6 +412,33 @@
     });
   });
 
+  function openEventBundle(deck, item, startIndex, triggerEl) {
+    if (!deck || !item || !Array.isArray(item.media) || !item.media.length) return;
+    const slides = item.media.map((m) => ({
+      title: item.title,
+      issuer: `${m.caption} — ${item.issuer}`,
+      year: item.year,
+      credentialId: item.credentialId || "",
+      desc: item.desc || "",
+      pdfUrl: item.pdfUrl || "",
+      proofUrl: m.src
+    }));
+    lastTriggerEl = triggerEl || null;
+    openGalleryLightbox(slides, startIndex || 0, `${deck.label}${item.slug ? item.slug + "/" : ""}`);
+  }
+
+  // Bind timeline action photos directly to their Event Viewer slide index
+  document.querySelectorAll("[data-open-event-deck][data-open-event-slug]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const deckKey = btn.getAttribute("data-open-event-deck");
+      const slug = btn.getAttribute("data-open-event-slug");
+      const idx = Number(btn.getAttribute("data-open-event-idx")) || 0;
+      const deck = CERT_DECKS[deckKey];
+      const item = deck ? deck.items.find((it) => it.slug === slug) : null;
+      if (deck && item) openEventBundle(deck, item, idx, btn);
+    });
+  });
+
   // Bind stacked category decks (sports/ -> gallery viewer, tech/ & research/ -> modal list)
   certDeckBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -459,19 +486,7 @@
     certListModalBody.querySelectorAll("[data-open-event]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.getAttribute("data-open-event")) || 0;
-        const item = deck.items[idx];
-        if (!item || !Array.isArray(item.media) || !item.media.length) return;
-        const slides = item.media.map((m) => ({
-          title: item.title,
-          issuer: `${m.caption} — ${item.issuer}`,
-          year: item.year,
-          credentialId: item.credentialId || "",
-          desc: item.desc || "",
-          pdfUrl: item.pdfUrl || "",
-          proofUrl: m.src
-        }));
-        lastTriggerEl = btn;
-        openGalleryLightbox(slides, 0, `${deck.label}${item.slug ? item.slug + "/" : ""}`);
+        openEventBundle(deck, deck.items[idx], 0, btn);
       });
     });
 

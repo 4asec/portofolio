@@ -2484,3 +2484,103 @@ body::before {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Timeline Action Strip & Tightened Event Lightbox Fit (v12)
+   ========================================================================== */
+.git-photo-strip {
+  margin-top: 0.9rem;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.git-photo-btn {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 160ms ease;
+}
+
+.git-photo-btn:hover,
+.git-photo-btn:focus-visible {
+  border-color: var(--green-bright);
+  outline: none;
+}
+
+.git-photo-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.git-photo-cap {
+  padding: 0.34rem 0.55rem;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  border-top: 1px dashed var(--border-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tighter Event Viewer fit so 1440x900 shows full modal without double scroll */
+.lightbox-box {
+  max-height: 92vh;
+  overflow: hidden;
+}
+
+.lightbox-wrap {
+  padding: 0.6rem 0.9rem 0.45rem;
+  overflow: hidden;
+}
+
+.lightbox-img {
+  max-height: clamp(220px, 46vh, 420px);
+}
+
+.lightbox-meta {
+  padding: 0.55rem 0.9rem 0.6rem;
+  gap: 0.16rem;
+}
+
+.lightbox-nav {
+  padding: 0.42rem 0.9rem;
+}
+
+.lightbox-thumbs {
+  padding: 0.45rem 0.9rem 0.55rem;
+  gap: 0.42rem;
+}
+
+.lb-thumb-btn {
+  width: 48px;
+  height: 34px;
+}
+
+@media (max-width: 560px) {
+  .git-photo-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 780px) {
+  .lightbox-img {
+    max-height: clamp(190px, 38vh, 300px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .git-photo-btn {
+    transition: none;
+  }
+}
