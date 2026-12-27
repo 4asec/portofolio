@@ -1,57 +1,51 @@
 /* ==========================================================================
-   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v5)
-   Compact Scramble Project List • Original README Card Modal • Mini Shell
+   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v6)
+   Progressive Enhancement over Static Unix `tree` HTML • Original Card Modal
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const PROJECTS = [
-    {
+  const PROJECTS_BY_SLUG = {
+    waaiscr: {
       id: "01",
       slug: "waaiscr",
-      filter: "ai-security",
-      status: "LIVE",
-      statusClass: "is-live",
+      group: "ai-automation",
+      status: "live",
       role: "Creator & Developer",
-      category: "AI Systems & Automation",
+      category: "AI Automation",
       year: "2026",
       title: "WAAISCR",
       blueprint: "FastAPI · Baileys · SQLite · Gemini API · APScheduler · yt-dlp · Markdown RAG",
       stack: ["FastAPI", "Baileys", "SQLite", "Gemini API", "APScheduler", "yt-dlp", "Markdown RAG"],
-      summary:
-        "WhatsApp AI Second Brain & proactive planner with auto-numbering SQLite archive, multi-layer IG extraction, and per-semester Markdown RAG.",
       overview:
-        "WhatsApp AI Second Brain & proactive planner built to ingest links, summarize critically with Gemini API, archive items with per-category auto-numbering in SQLite, fire scheduled reminders in WIB via APScheduler, and answer course queries from local per-semester Markdown notes.",
+        "WhatsApp AI planner & link curator that summarizes incoming links critically with Gemini API, stores items with per-category auto-numbering in SQLite, fires scheduled WIB reminders via APScheduler, and answers course questions from local Markdown notes.",
       arch: [
         "Baileys Node.js WhatsApp bridge with whitelist enforcement, anti-echo protection, and link-preview forwarding.",
         "Multi-layer Instagram extractor (embed, yt-dlp --ignore-no-formats-error, instaloader, and WhatsApp preview fallback).",
         "SQLite auto-numbering archive (1.1, 1.2, 2.1) with normalized URL deduplication and /list, /search, /item commands.",
-        "APScheduler proactive reminders with dynamic mode filtering (liburan/kuliah), /tugas, /replan, and token-saving Markdown RAG."
+        "APScheduler reminders with dynamic mode filtering (liburan/kuliah), /tugas, /replan, and token-saving Markdown RAG."
       ],
       metrics: "Public live repository published at github.com/4asec/WAAISCR.",
       repo: "https://github.com/4asec/WAAISCR",
       images: []
     },
-    {
+    "asa-ai": {
       id: "02",
       slug: "asa-ai",
-      filter: "ai-security",
-      status: "LOCAL BUILD",
-      statusClass: "",
+      group: "ai-automation",
+      status: "local",
       role: "Lead Architect",
       category: "AI Systems & Security",
       year: "2026",
       title: "ASA-AI",
       blueprint: "23 Modules · 41 Tools · HMAC-SHA256 · RTX 3050 (47.97 tok/s)",
       stack: ["Python", "SQLite WAL", "llama.cpp", "FastAPI", "HMAC-SHA256"],
-      summary:
-        "23-module local-first modular monolith AI with 41 tools across 4 autonomy tiers, HMAC-SHA256 gating, and verified RTX 3050 local inference.",
       overview:
-        "A 23-module, 41-tool local-first personal AI operating system engineered to unify autonomous academic tracking, cybersecurity scope guarding, financial/vehicle telemetry, and automated project scaffolding without cloud lock-in.",
+        "Local-first assistant core designed around a 23-module, 41-tool architecture uniting academic tracking, security scope guards, asset telemetry, and local LLM routing without cloud lock-in.",
       arch: [
-        "Centralized ToolRegistry governing 41 tools across 4 strict autonomy tiers (LEVEL_0_READ_ONLY to LEVEL_3_EXTERNAL_MUTATION).",
-        "HMAC-SHA256 approval tokens and strict path fencing preventing unauthorized filesystem access.",
+        "Centralized ToolRegistry governing 41 tools across 4 autonomy tiers (LEVEL_0_READ_ONLY to LEVEL_3_EXTERNAL_MUTATION).",
+        "HMAC-SHA256 approval tokens and path fencing preventing unauthorized filesystem access.",
         "Hybrid LLM router pairing zero-GPU deterministic fallback with local llama-server GPU inference (Qwen2.5-3B Q4_K_M).",
         "SQLite WAL-mode core with integrity diagnostics and verified online backups."
       ],
@@ -60,181 +54,105 @@
       repo: "https://github.com/4asec",
       images: []
     },
-    {
+    nusavision: {
       id: "03",
       slug: "nusavision",
-      filter: "defense-osint",
-      status: "HACKATHON",
-      statusClass: "is-hackathon",
+      group: "security",
+      status: "proto",
       role: "Security Architect",
       category: "Kartika Cyber Hackathon",
       year: "2026",
       title: "NusaVision",
       blueprint: "Multi-Agent Pipeline · Passive OSINT · SOCMINT · Triage",
       stack: ["Python", "Multi-Agent AI", "Passive OSINT", "SOCMINT"],
-      summary:
-        "Multi-agent passive OSINT and threat-intelligence pipeline orchestrating entity correlation and structured defensive briefings for blue-team triage.",
       overview:
-        "A multi-agent OSINT and threat intelligence architecture built for Kartika Cyber Hackathon 2026, orchestrating passive reconnaissance, cross-source entity correlation, and prioritized defensive briefings.",
+        "OSINT threat-intel pipeline built for Kartika Cyber Hackathon 2026, orchestrating passive reconnaissance, cross-source entity correlation, and structured defensive briefings.",
       arch: [
         "Separates signal collection, cross-source entity verification, and threat scoring into isolated agent roles.",
         "Built around passive, non-intrusive OSINT/SOCMINT workflows for operational safety.",
         "Generates structured analyst briefings with confidence indicators and traceable evidence chains."
       ],
-      metrics:
-        "Kartika Cyber Hackathon 2026 — Multi-Agent Defensive Threat Intelligence Concept.",
+      metrics: "Kartika Cyber Hackathon 2026 — Multi-Agent Defensive Threat Intelligence Prototype.",
       repo: "https://github.com/4asec",
       images: []
     },
-    {
+    xploit: {
       id: "04",
-      slug: "iot-sign-glove",
-      filter: "iot-hardware",
-      status: "PROTOTYPE",
-      statusClass: "",
+      slug: "xploit",
+      group: "security",
+      status: "proto",
+      role: "Developer & Researcher",
+      category: "OPSI & Python Defense",
+      year: "2025",
+      title: "X:PLOIT & Discord Audit Bot",
+      blueprint: "OPSI Cyber Simulation · Honeypot Channels · Audit Logs",
+      stack: ["Python", "Discord API", "Honeypot", "Audit Logging"],
+      overview:
+        "OPSI security simulation paired with Python-based Discord honeypot decoy channels and tamper-aware audit-logging bots.",
+      arch: [
+        "Python Discord security bots deploying decoy honeypot channels and event audit logs.",
+        "X:PLOIT OPSI simulation modeling real-world attack vectors and defensive trade-offs.",
+        "Automated input inspection and role-verification guards mitigating spam and phishing raids."
+      ],
+      metrics: "OPSI Cybersecurity Research Simulation + Python SecOps Telemetry Tooling.",
+      repo: "https://github.com/4asec",
+      images: []
+    },
+    "nullbyte-cli": {
+      id: "05",
+      slug: "nullbyte-cli",
+      group: "software-cli",
+      status: "local",
+      role: "Maintainer",
+      category: "CLI & Automation Tooling",
+      year: "2025",
+      title: "NullByte CLI Tooling",
+      blueprint: "Python CLI Helpers · Kali Linux · WSL2 Automation",
+      stack: ["Python", "Bash", "Kali Linux", "WSL2"],
+      overview:
+        "Kali/WSL2 Python & Bash helper scripts maintained for daily security labs, workflow automation, and local developer ergonomics.",
+      arch: [
+        "Modular Python CLI helpers and shell automation tailored for Kali Linux and WSL2 workflows.",
+        "Strict input sanitization and minimal dependency footprint for portable execution.",
+        "Maintained under the 4asec tooling collection."
+      ],
+      metrics: "Local CLI toolkit; public profile at github.com/4asec.",
+      repo: "https://github.com/4asec",
+      images: []
+    },
+    "sign-glove": {
+      id: "06",
+      slug: "sign-glove",
+      group: "hardware-iot",
+      status: "proto",
       role: "Hardware & Firmware",
       category: "SMAN 01 Batu — Best Project",
       year: "2025",
       title: "IoT Sign-Language Glove",
       blueprint: "Arduino Nano · Flex Sensors · C++ Calibration · Wearable",
       stack: ["Arduino Nano", "C++", "Flex Sensors", "Embedded"],
-      summary:
-        "Wearable assistive glove translating real-time hand gestures via flex sensors; awarded Best-in-Cohort at SMAN 01 Batu.",
       overview:
-        "A wearable assistive communication prototype powered by an Arduino Nano microcontroller and multi-finger flex sensors, translating real-time hand articulation into accessible digital output.",
+        "Arduino Nano gesture-to-text glove translating real-time multi-finger flex sensor articulation into accessible digital output.",
       arch: [
         "Arduino Nano microcontroller sampling continuous analog resistance across multi-finger flex sensors.",
         "Embedded C++ calibration and noise-filtering thresholds for reliable gesture recognition.",
         "Low-cost ergonomic build utilizing accessible off-the-shelf embedded hardware."
       ],
-      metrics:
-        "Awarded Best-in-Cohort Hardware Engineering Project at SMAN 01 Batu.",
-      repo: "https://github.com/4asec",
-      images: []
-    },
-    {
-      id: "05",
-      slug: "xploit-and-bots",
-      filter: "defense-osint",
-      status: "RESEARCH",
-      statusClass: "",
-      role: "Developer & Researcher",
-      category: "OPSI & Python Defense",
-      year: "2025",
-      title: "X:PLOIT & Security Bots",
-      blueprint: "OPSI Cyber Simulation · Honeypot Channels · Audit Logs",
-      stack: ["Python", "Discord API", "Honeypot", "Audit Logging"],
-      summary:
-        "OPSI cybersecurity research simulation paired with Python honeypot decoy channels and tamper-aware audit-logging bots.",
-      overview:
-        "A dual defensive initiative combining X:PLOIT—an interactive cybersecurity research simulation for OPSI—with Python-based Discord honeypot traps and immutable audit-logging bots.",
-      arch: [
-        "Python Discord security bots deploying decoy honeypot channels and tamper-aware event audit logs.",
-        "X:PLOIT OPSI simulation modeling real-world attack vectors and defensive trade-offs.",
-        "Automated input inspection and role-verification guards mitigating spam and phishing raids."
-      ],
-      metrics:
-        "OPSI Cybersecurity Research Simulation + Active Python SecOps Telemetry Tooling.",
-      repo: "https://github.com/4asec",
-      images: []
-    },
-    {
-      id: "06",
-      slug: "nullbyte-tooling",
-      filter: "ai-security",
-      status: "OPEN SOURCE",
-      statusClass: "",
-      role: "Maintainer",
-      category: "Open Source Tooling",
-      year: "2025",
-      title: "NullByte-Collective & CLI Tooling",
-      blueprint: "Python CLI Helpers · Kali Linux · WSL2 Automation",
-      stack: ["Python", "Bash", "Kali Linux", "WSL2"],
-      summary:
-        "Open-source security utilities and Kali Linux / WSL2 automation scripts published publicly under the 4asec ecosystem.",
-      overview:
-        "Open-source security utilities, Kali Linux / WSL2 environment automation scripts, and developer tooling maintained under the 4asec & NullByte-Collective ecosystem.",
-      arch: [
-        "Modular Python CLI helpers and shell automation tailored for Kali Linux and WSL2 workflows.",
-        "Strict input sanitization and minimal dependency footprint for portable execution.",
-        "Maintained openly for Informatics Engineering peers and blue-team learners."
-      ],
-      metrics: "Open-source repositories published publicly at github.com/4asec.",
+      metrics: "Awarded Best-in-Cohort Hardware Engineering Project at SMAN 01 Batu.",
       repo: "https://github.com/4asec",
       images: []
     }
-  ];
-
-  // Separated from active code PROJECTS so proposals do not mix with shipped builds.
-  const CONCEPTS = [
-    {
-      id: "R-01",
-      slug: "hydrogrid",
-      status: "PROPOSAL",
-      year: "2026",
-      title: "HydroGrid",
-      category: "PKM-GFT Edge IoT",
-      stack: ["ESP32", "Ultrasonic Sensors", "Edge AI", "Telemetry"],
-      summary:
-        "Smart box-culvert drainage and predictive urban flood mitigation concept created for PKM-GFT / CTPS POLINEMA."
-    }
-  ];
-
-  const CERTS = [
-    {
-      id: "CRT-01",
-      title: "Best-in-Cohort — IoT Sign-Language Glove",
-      note: "Arduino Nano & flex-sensor assistive prototype",
-      issuer: "SMAN 01 Batu",
-      year: "2025",
-      image: ""
-    },
-    {
-      id: "CRT-02",
-      title: "Kartika Cyber Hackathon — NusaVision",
-      note: "Multi-agent OSINT & threat-intelligence architecture",
-      issuer: "Kartika Cyber Hackathon",
-      year: "2026",
-      image: ""
-    },
-    {
-      id: "CRT-03",
-      title: "PKM-GFT — HydroGrid",
-      note: "Smart box-culvert drainage & flood mitigation blueprint",
-      issuer: "POLINEMA",
-      year: "2026",
-      image: ""
-    },
-    {
-      id: "CRT-04",
-      title: "OPSI Research — X:PLOIT",
-      note: "Cybersecurity attack/defense simulation research",
-      issuer: "OPSI / Kemendikbud",
-      year: "2025",
-      image: ""
-    },
-    {
-      id: "CRT-05",
-      title: "Juara Turnamen Karate",
-      note: "Multi-tournament competitive martial arts awards",
-      issuer: "Regional Tournaments",
-      year: "2023–25",
-      image: ""
-    }
-  ];
+  };
 
   /*
    * Drop Karate/competition certificate scans into `assets/certificates/`
-   * and add `{ src: "assets/certificates/file.jpg", caption: "Judul" }` here.
+   * and add `{ src: "assets/certificates/file.jpg", caption: "Title" }` here.
    */
   const CERT_SCANS = [];
 
-  const projectsList = document.getElementById("projectsList");
-  const conceptsList = document.getElementById("conceptsList");
+  const treeGroups = document.querySelectorAll("#projectsList .tree-group");
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const certsList = document.getElementById("certsList");
   const certScansGrid = document.getElementById("certScansGrid");
-  const certScansEmpty = document.getElementById("certScansEmpty");
   const navLinks = document.querySelectorAll(".cli-nav-link");
   const gitGraph = document.getElementById("gitGraph");
   const gitRailFill = document.getElementById("gitRailFill");
@@ -294,7 +212,7 @@
       el._scrambleFrame = null;
     }
 
-    const duration = 260;
+    const duration = 220;
     const startTime = performance.now();
 
     function step(now) {
@@ -308,7 +226,7 @@
       let out = "";
       for (let i = 0; i < original.length; i++) {
         const ch = original[i];
-        if (i < lockedCount || ch === " " || ch === ":" || ch === "-" || ch === "&") {
+        if (i < lockedCount || ch === "/" || ch === "-" || ch === " ") {
           out += ch;
         } else {
           out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
@@ -321,134 +239,57 @@
     el._scrambleFrame = requestAnimationFrame(step);
   }
 
-  function renderProjects(filter = "all") {
-    if (!projectsList) return;
-    const list =
-      filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.filter === filter);
-
-    projectsList.innerHTML = list
-      .map(
-        (p) => `
-        <button
-          type="button"
-          class="project-compact-row"
-          data-open-project="${escapeHtml(p.slug)}"
-          aria-label="Open project ${escapeHtml(p.title)} (${escapeHtml(p.status)})"
-        >
-          <span class="compact-idx">[${escapeHtml(p.id)}]</span>
-          <span class="compact-main">
-            <span class="compact-title" data-text="${escapeHtml(p.title)}">${escapeHtml(p.title)}</span>
-            <span class="compact-summary">${escapeHtml(p.stack.slice(0, 4).join(" · "))} — ${escapeHtml(p.summary)}</span>
-          </span>
-          <span class="compact-status ${escapeHtml(p.statusClass)}">${escapeHtml(p.status)}</span>
-          <span class="compact-open" aria-hidden="true">[open]</span>
-        </button>
-      `
-      )
-      .join("");
-
-    projectsList.querySelectorAll("[data-open-project]").forEach((btn) => {
-      const titleEl = btn.querySelector(".compact-title");
-      btn.addEventListener("mouseenter", () => scrambleText(titleEl));
-      btn.addEventListener("mouseleave", () => {
-        if (titleEl && titleEl._scrambleFrame) {
-          cancelAnimationFrame(titleEl._scrambleFrame);
-          titleEl._scrambleFrame = null;
-          titleEl.textContent = titleEl.getAttribute("data-text") || titleEl.textContent;
-        }
-      });
-      btn.addEventListener("click", () => {
-        lastTriggerEl = btn;
-        openProjectModal(btn.getAttribute("data-open-project"));
-      });
+  // Bind progressive-enhancement handlers onto the static HTML tree rows
+  document.querySelectorAll("[data-open-project]").forEach((btn) => {
+    const slugEl = btn.querySelector(".tree-slug");
+    btn.addEventListener("mouseenter", () => scrambleText(slugEl));
+    btn.addEventListener("mouseleave", () => {
+      if (slugEl && slugEl._scrambleFrame) {
+        cancelAnimationFrame(slugEl._scrambleFrame);
+        slugEl._scrambleFrame = null;
+        slugEl.textContent = slugEl.getAttribute("data-text") || slugEl.textContent;
+      }
     });
-  }
-
-  function renderConcepts() {
-    if (!conceptsList) return;
-    conceptsList.innerHTML = CONCEPTS.map(
-      (c) => `
-        <article class="concept-row">
-          <div class="concept-row-top">
-            <h4 class="concept-row-title">[${escapeHtml(c.id)}] ${escapeHtml(c.title)} <span class="text-muted">(${escapeHtml(c.category)})</span></h4>
-            <span class="compact-status is-proposal">${escapeHtml(c.status)}</span>
-          </div>
-          <p class="concept-row-desc">${escapeHtml(c.summary)}</p>
-          <div class="readme-tags" style="margin-bottom:0;">
-            ${c.stack.map((s) => `<span class="readme-tag">${escapeHtml(s)}</span>`).join("")}
-            <span class="readme-tag">Year: ${escapeHtml(c.year)}</span>
-          </div>
-        </article>
-      `
-    ).join("");
-  }
-
-  filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      renderProjects(btn.getAttribute("data-filter") || "all");
+      lastTriggerEl = btn;
+      openProjectModal(btn.getAttribute("data-open-project"));
     });
   });
 
-  function renderCerts() {
-    if (!certsList) return;
-    certsList.innerHTML = CERTS.map((c) => {
-      const action = c.image
-        ? `<button type="button" class="cert-view-btn" data-lb-src="${escapeHtml(c.image)}" data-lb-cap="${escapeHtml(c.title)}">[view]</button>`
-        : `<span class="cert-status">verified</span>`;
-      return `
-        <div class="cert-row">
-          <span class="cert-id">${escapeHtml(c.id)}</span>
-          <div>
-            <span class="cert-name">${escapeHtml(c.title)}</span>
-            <span class="cert-note">${escapeHtml(c.note)}</span>
-          </div>
-          <span class="cert-issuer">${escapeHtml(c.issuer)}</span>
-          <span class="cert-year">${escapeHtml(c.year)}</span>
-          ${action}
-        </div>
-      `;
-    }).join("");
-
-    certsList.querySelectorAll("[data-lb-src]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        lastTriggerEl = btn;
-        openLightbox(
-          btn.getAttribute("data-lb-src"),
-          btn.getAttribute("data-lb-cap") || "certificate"
-        );
+  // Filter directories without replacing static DOM
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-filter") || "all";
+      filterBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      treeGroups.forEach((grp) => {
+        const grpName = grp.getAttribute("data-group");
+        grp.hidden = target !== "all" && grpName !== target;
       });
     });
+  });
 
-    if (certScansGrid && certScansEmpty) {
-      if (Array.isArray(CERT_SCANS) && CERT_SCANS.length > 0) {
-        certScansEmpty.hidden = true;
-        certScansGrid.hidden = false;
-        certScansGrid.innerHTML = CERT_SCANS.map(
-          (scan) => `
-            <button type="button" class="cert-scan-btn" data-lb-src="${escapeHtml(scan.src)}" data-lb-cap="${escapeHtml(scan.caption || "certificate")}">
-              <img src="${escapeHtml(scan.src)}" alt="${escapeHtml(scan.caption || "Certificate scan")}" loading="lazy">
-              <span class="cert-scan-cap">${escapeHtml(scan.caption || "")}</span>
-            </button>
-          `
-        ).join("");
-        certScansGrid.querySelectorAll("[data-lb-src]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            lastTriggerEl = btn;
-            openLightbox(btn.getAttribute("data-lb-src"), btn.getAttribute("data-lb-cap"));
-          });
-        });
-      } else {
-        certScansGrid.hidden = true;
-        certScansGrid.innerHTML = "";
-        certScansEmpty.hidden = false;
-      }
-    }
+  // Optional certificate scans gallery (hidden when array is empty)
+  if (certScansGrid && Array.isArray(CERT_SCANS) && CERT_SCANS.length > 0) {
+    certScansGrid.hidden = false;
+    certScansGrid.innerHTML = CERT_SCANS.map(
+      (scan) => `
+        <button type="button" class="cert-scan-btn" data-lb-src="${escapeHtml(scan.src)}" data-lb-cap="${escapeHtml(scan.caption || "certificate")}">
+          <img src="${escapeHtml(scan.src)}" alt="${escapeHtml(scan.caption || "Certificate scan")}" loading="lazy">
+          <span class="cert-scan-cap">${escapeHtml(scan.caption || "")}</span>
+        </button>
+      `
+    ).join("");
+    certScansGrid.querySelectorAll("[data-lb-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lastTriggerEl = btn;
+        openLightbox(btn.getAttribute("data-lb-src"), btn.getAttribute("data-lb-cap"));
+      });
+    });
   }
 
   function openProjectModal(slug) {
-    const p = PROJECTS.find((item) => item.slug === slug);
+    const p = PROJECTS_BY_SLUG[slug];
     if (!p || !projectModal || !modalCardHost) return;
 
     const hasImage = Array.isArray(p.images) && p.images.length > 0;
@@ -457,7 +298,7 @@
       : `<div class="readme-placeholder">
           <div class="ph-top">
             <span class="ph-id">[${escapeHtml(p.id)} // ${escapeHtml(p.year)}]</span>
-            <span>./projects/${escapeHtml(p.slug)}</span>
+            <span>./${escapeHtml(p.group)}/${escapeHtml(p.slug)}</span>
           </div>
           <div class="ph-center">
             <div class="ph-title">${escapeHtml(p.title)}</div>
@@ -592,20 +433,24 @@
     if (cmd === "help") {
       appendLine("commands: whoami, about, projects, open <slug>, certs, contact, clear", "term-dim");
     } else if (cmd === "whoami") {
-      appendLine("Muhammad Raffa Danendra (4asec) — AI Systems & Cybersecurity Student @ POLINEMA", "term-ok");
+      appendLine("Muhammad Raffa Danendra (4asec) — Informatics Engineering @ POLINEMA", "term-ok");
       scrollToSection("whoami");
     } else if (cmd === "about" || cmd === "skills") {
       appendLine("-> Opening ~/about terminal window", "term-ok");
       scrollToSection("about");
     } else if (cmd === "projects" || cmd === "ls") {
-      PROJECTS.forEach((p) => appendLine(`  ${p.id}  ${p.slug} — ${p.title} [${p.status}]`, "term-dim"));
+      Object.values(PROJECTS_BY_SLUG).forEach((p) =>
+        appendLine(`  ${p.group}/${p.slug}/  [${p.status}]`, "term-dim")
+      );
       scrollToSection("projects");
     } else if (cmd === "open") {
-      const m = PROJECTS.find((p) => p.slug === arg || p.id === arg || p.title.toLowerCase().includes(arg));
+      const m = Object.values(PROJECTS_BY_SLUG).find(
+        (p) => p.slug === arg || p.id === arg || p.title.toLowerCase().includes(arg)
+      );
       if (m) openProjectModal(m.slug);
       else appendLine(`open: '${arg || "(empty)"}' not found`, "term-err");
     } else if (cmd === "certs") {
-      CERTS.forEach((c) => appendLine(`  ${c.id}  ${c.title} (${c.year})`, "term-dim"));
+      appendLine("-> Jumping to certifications & achievements", "term-ok");
       scrollToSection("certs");
     } else if (cmd === "contact") {
       appendLine("github: https://github.com/4asec", "term-dim");
@@ -679,8 +524,4 @@
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
-
-  renderProjects("all");
-  renderConcepts();
-  renderCerts();
 })();
