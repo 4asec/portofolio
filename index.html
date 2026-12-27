@@ -67,7 +67,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <!-- Ultra-Subtle CRT Scanlines -->
@@ -75,6 +75,7 @@
 
   <!-- Minimal 1-Line Terminal Header (Jon Saxton Style) -->
   <header class="cli-header">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="cli-header-inner">
       <a href="#whoami" class="cli-brand" aria-label="4asec terminal home">4asec@polinema:~$</a>
       <nav class="cli-nav" aria-label="Primary Navigation">
@@ -371,61 +372,133 @@
         <h2 id="certsHeading" class="section-title">CERTIFICATIONS &amp; ACHIEVEMENTS</h2>
       </div>
 
-      <!-- Static crawlable certifications list -->
-      <div class="certs-list reveal" id="certsList">
-        <div class="cert-row">
+      <div class="filter-bar cert-filter-bar reveal" role="group" aria-label="Filter certifications by type">
+        <span class="filter-label">--type=</span>
+        <button type="button" class="filter-btn cert-filter-btn is-active" data-cert-filter="all">all</button>
+        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="tech">tech</button>
+        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="research">research</button>
+        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="sports">sports</button>
+      </div>
+
+      <!-- Static crawlable LinkedIn-style certifications list (enhanced by app.js) -->
+      <div class="certs-list reveal" id="certsList" role="list">
+        <div class="cert-row" role="listitem" data-cert-id="CRT-01" data-category="research">
           <span class="cert-id">CRT-01</span>
-          <div>
-            <span class="cert-name">Best-in-Cohort — IoT Sign-Language Glove</span>
-            <span class="cert-note">Arduino Nano &amp; flex-sensor assistive prototype</span>
-          </div>
-          <span class="cert-issuer">SMAN 01 Batu</span>
-          <span class="cert-year">2025</span>
-          <span class="cert-status">verified</span>
-        </div>
-        <div class="cert-row">
-          <span class="cert-id">CRT-02</span>
-          <div>
+          <div class="cert-main">
             <span class="cert-name">Kartika Cyber Hackathon — NusaVision</span>
-            <span class="cert-note">Multi-agent OSINT &amp; threat-intelligence architecture</span>
+            <span class="cert-meta">Kartika Cyber Hackathon <span class="cert-dot">·</span> <span class="cert-year">2026</span></span>
           </div>
-          <span class="cert-issuer">Kartika Cyber Hackathon</span>
-          <span class="cert-year">2026</span>
-          <span class="cert-status">verified</span>
+          <div class="cert-proof">
+            <a href="https://www.linkedin.com/in/raffa-danendra/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>
+          </div>
         </div>
-        <div class="cert-row">
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-02" data-category="tech">
+          <span class="cert-id">CRT-02</span>
+          <div class="cert-main">
+            <span class="cert-name">Best-in-Cohort — IoT Sign-Language Glove</span>
+            <span class="cert-meta">SMAN 01 Batu <span class="cert-dot">·</span> <span class="cert-year">2025</span></span>
+          </div>
+          <div class="cert-proof">
+            <a href="https://www.linkedin.com/in/raffa-danendra/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>
+          </div>
+        </div>
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-03" data-category="sports">
           <span class="cert-id">CRT-03</span>
-          <div>
-            <span class="cert-name">PKM-GFT — HydroGrid</span>
-            <span class="cert-note">Smart box-culvert drainage &amp; flood mitigation blueprint</span>
+          <div class="cert-main">
+            <span class="cert-name">International Karate UNESA Rector Cup 2 — Juara 1 Kumite</span>
+            <span class="cert-meta">Universitas Negeri Surabaya (UNESA) <span class="cert-dot">·</span> <span class="cert-year">2024</span></span>
+            <span class="cert-cred">ID: 40/PB-FORKI/III/2024</span>
           </div>
-          <span class="cert-issuer">POLINEMA</span>
-          <span class="cert-year">2026</span>
-          <span class="cert-status">verified</span>
+          <div class="cert-proof">
+            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/unesa1.jpg" data-lb-cap="International Karate UNESA Rector Cup 2 — Juara 1 Kumite · Universitas Negeri Surabaya (UNESA) · 2024 · ID: 40/PB-FORKI/III/2024" aria-label="View International Karate UNESA Rector Cup 2 certificate">
+              <img src="assets/certificates/unesa1.jpg" alt="International Karate UNESA Rector Cup 2 — Juara 1 Kumite" class="cert-thumb-img" width="72" height="52" loading="lazy">
+            </button>
+          </div>
         </div>
-        <div class="cert-row">
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-04" data-category="research">
           <span class="cert-id">CRT-04</span>
-          <div>
+          <div class="cert-main">
             <span class="cert-name">OPSI Research — X:PLOIT</span>
-            <span class="cert-note">Cybersecurity attack/defense simulation research</span>
+            <span class="cert-meta">OPSI / Kemendikbud <span class="cert-dot">·</span> <span class="cert-year">2025</span></span>
           </div>
-          <span class="cert-issuer">OPSI / Kemendikbud</span>
-          <span class="cert-year">2025</span>
-          <span class="cert-status">verified</span>
+          <div class="cert-proof">
+            <a href="https://www.linkedin.com/in/raffa-danendra/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>
+          </div>
         </div>
-        <div class="cert-row">
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-05" data-category="research">
           <span class="cert-id">CRT-05</span>
-          <div>
-            <span class="cert-name">Juara Turnamen Karate</span>
-            <span class="cert-note">Multi-tournament competitive martial arts awards</span>
+          <div class="cert-main">
+            <span class="cert-name">PKM-GFT — HydroGrid</span>
+            <span class="cert-meta">Politeknik Negeri Malang <span class="cert-dot">·</span> <span class="cert-year">2026</span></span>
           </div>
-          <span class="cert-issuer">Regional Tournaments</span>
-          <span class="cert-year">2023–25</span>
-          <span class="cert-status">verified</span>
+          <div class="cert-proof">
+            <span class="cert-archived">archived</span>
+          </div>
+        </div>
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-06" data-category="sports">
+          <span class="cert-id">CRT-06</span>
+          <div class="cert-main">
+            <span class="cert-name">Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite</span>
+            <span class="cert-meta">DPRD Kota Malang <span class="cert-dot">·</span> <span class="cert-year">2023</span></span>
+            <span class="cert-cred">ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023</span>
+          </div>
+          <div class="cert-proof">
+            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/dprd1.png" data-lb-cap="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite · DPRD Kota Malang · 2023 · ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023" aria-label="View Piala Kemerdekaan RI DPRD Malang Juara 2 Kumite certificate">
+              <img src="assets/certificates/dprd1.png" alt="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite" class="cert-thumb-img" width="72" height="52" loading="lazy">
+            </button>
+          </div>
+        </div>
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-07" data-category="sports">
+          <span class="cert-id">CRT-07</span>
+          <div class="cert-main">
+            <span class="cert-name">Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata</span>
+            <span class="cert-meta">DPRD Kota Malang <span class="cert-dot">·</span> <span class="cert-year">2023</span></span>
+            <span class="cert-cred">ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023</span>
+          </div>
+          <div class="cert-proof">
+            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/dprd2.png" data-lb-cap="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata · DPRD Kota Malang · 2023 · ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023" aria-label="View Piala Kemerdekaan RI DPRD Malang Juara 3 Kata certificate">
+              <img src="assets/certificates/dprd2.png" alt="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata" class="cert-thumb-img" width="72" height="52" loading="lazy">
+            </button>
+          </div>
+        </div>
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-08" data-category="sports">
+          <span class="cert-id">CRT-08</span>
+          <div class="cert-main">
+            <span class="cert-name">Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1</span>
+            <span class="cert-meta">Dinas Pendidikan Kota Batu <span class="cert-dot">·</span> <span class="cert-year">2022</span></span>
+            <span class="cert-cred">ID: 002.6/8276/422.101/2022</span>
+          </div>
+          <div class="cert-proof">
+            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/o2sn.jpeg" data-lb-cap="Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1 · Dinas Pendidikan Kota Batu · 2022 · ID: 002.6/8276/422.101/2022" aria-label="View O2SN Harapan 1 certificate">
+              <img src="assets/certificates/o2sn.jpeg" alt="Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1" class="cert-thumb-img" width="72" height="52" loading="lazy">
+            </button>
+          </div>
+        </div>
+
+        <div class="cert-row" role="listitem" data-cert-id="CRT-09" data-category="sports">
+          <span class="cert-id">CRT-09</span>
+          <div class="cert-main">
+            <span class="cert-name">Piala Ketua Pengprov — Juara 3 Kumite</span>
+            <span class="cert-meta">Pengprov INKAI Jawa Timur <span class="cert-dot">·</span> <span class="cert-year">2021</span></span>
+          </div>
+          <div class="cert-proof">
+            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/pengprov.jpeg" data-lb-cap="Piala Ketua Pengprov — Juara 3 Kumite · Pengprov INKAI Jawa Timur · 2021" aria-label="View Piala Ketua Pengprov Juara 3 Kumite certificate">
+              <img src="assets/certificates/pengprov.jpeg" alt="Piala Ketua Pengprov — Juara 3 Kumite" class="cert-thumb-img" width="72" height="52" loading="lazy">
+            </button>
+          </div>
         </div>
       </div>
-      <div class="cert-scans-grid reveal" id="certScansGrid" hidden></div>
-      <p class="certs-pending-note reveal" id="certScansEmpty" hidden></p>
+
+      <div class="certs-toggle-wrap reveal">
+        <button type="button" class="cert-toggle-btn" id="certsToggleBtn" aria-expanded="false" hidden>[ show all (9) ↓ ]</button>
+      </div>
     </section>
 
     <!-- CONTACT & OPTIONAL MINI SHELL -->
@@ -504,6 +577,6 @@
 
   <div class="cli-toast" id="cliToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

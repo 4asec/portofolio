@@ -1697,3 +1697,271 @@ code {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   Final Polish (v8): Subtle Dot-Grid BG, Scroll Progress, Unified Cert List
+   ========================================================================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse at center, transparent 42%, rgba(4, 6, 4, 0.72) 100%),
+    radial-gradient(rgba(0, 230, 91, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+.cli-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Thin 2px Scroll Progress Line pinned to top of header */
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--green-neon);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 600;
+  will-change: transform;
+}
+
+/* Micro-animations */
+@keyframes rowFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tree-item-btn {
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.tree-item-btn:hover,
+.tree-item-btn:focus-visible {
+  transform: translateX(4px);
+}
+
+/* Unified LinkedIn-Style Certifications List */
+.cert-filter-bar {
+  margin-bottom: 1.15rem;
+}
+
+.cert-row {
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+  gap: 0.75rem 1.1rem;
+  align-items: center;
+  padding: 0.92rem 0.4rem;
+  border-top: none;
+  border-bottom: 1px dashed var(--border-subtle);
+  transition: background-color 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.cert-row:first-child {
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.cert-row:hover {
+  background: rgba(0, 230, 91, 0.04);
+  transform: translateX(4px);
+}
+
+.cert-row[hidden] {
+  display: none;
+}
+
+.cert-row.is-entering {
+  animation: rowFadeSlide 180ms ease both;
+}
+
+.cert-id {
+  align-self: flex-start;
+  padding-top: 0.16rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cert-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.cert-name {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.cert-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.cert-dot {
+  color: var(--text-dim);
+  margin: 0 0.25rem;
+}
+
+.cert-cred {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.cert-proof {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.cert-thumb-btn {
+  display: block;
+  width: 72px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.cert-thumb-btn:hover,
+.cert-thumb-btn:focus-visible {
+  border-color: var(--green-neon);
+  transform: scale(1.03);
+  outline: none;
+}
+
+.cert-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cert-proof-link {
+  font-size: 0.76rem;
+  color: var(--green);
+  border-bottom: 1px dashed var(--border-dim);
+  white-space: nowrap;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.cert-proof-link:hover,
+.cert-proof-link:focus-visible {
+  color: var(--green-neon);
+  border-bottom-color: var(--green-neon);
+  outline: none;
+}
+
+.cert-archived {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.certs-toggle-wrap {
+  margin-top: 1.15rem;
+}
+
+.cert-toggle-btn {
+  background: transparent;
+  border: 1px solid var(--border-dim);
+  color: var(--green-bright);
+  padding: 0.42rem 0.9rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.cert-toggle-btn:hover,
+.cert-toggle-btn:focus-visible {
+  border-color: var(--green-neon);
+  background: rgba(0, 230, 91, 0.08);
+  color: var(--green-neon);
+  outline: none;
+}
+
+.cert-toggle-btn[hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .cert-row {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    gap: 0.5rem 0.7rem;
+    padding: 0.85rem 0.25rem;
+  }
+
+  .cert-id {
+    font-size: 0.7rem;
+  }
+
+  .cert-name {
+    font-size: 0.84rem;
+  }
+
+  .cert-meta {
+    font-size: 0.74rem;
+  }
+
+  .cert-thumb-btn {
+    width: 64px;
+    height: 46px;
+  }
+
+  .cert-proof-link,
+  .cert-archived {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .cert-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cert-id {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-item-btn,
+  .cert-row,
+  .cert-thumb-btn,
+  .cert-proof-link,
+  .cert-toggle-btn {
+    transition: none;
+  }
+
+  .tree-item-btn:hover,
+  .tree-item-btn:focus-visible,
+  .cert-row:hover,
+  .cert-thumb-btn:hover,
+  .cert-thumb-btn:focus-visible {
+    transform: none;
+  }
+
+  .cert-row.is-entering {
+    animation: none;
+  }
+}
