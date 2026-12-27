@@ -28,7 +28,8 @@
       ],
       metrics: "Public live repository published at github.com/4asec/WAAISCR.",
       repo: "https://github.com/4asec/WAAISCR",
-      images: []
+      images: [],
+      screenshots: []
     },
     "asa-ai": {
       id: "02",
@@ -52,7 +53,8 @@
       metrics:
         "47.97 tokens/sec on RTX 3050 (2,360 MiB peak VRAM) · 300/300 passing assertions across 24 test suites (local build — no public repo link yet).",
       repo: "https://github.com/4asec",
-      images: []
+      images: [],
+      screenshots: []
     },
     nusavision: {
       id: "03",
@@ -74,7 +76,8 @@
       ],
       metrics: "Kartika Cyber Hackathon 2026 — Multi-Agent Defensive Threat Intelligence Prototype.",
       repo: "https://github.com/4asec",
-      images: []
+      images: [],
+      screenshots: []
     },
     xploit: {
       id: "04",
@@ -96,7 +99,8 @@
       ],
       metrics: "OPSI Cybersecurity Research Simulation + Python SecOps Telemetry Tooling.",
       repo: "https://github.com/4asec",
-      images: []
+      images: [],
+      screenshots: []
     },
     "nullbyte-cli": {
       id: "05",
@@ -118,7 +122,8 @@
       ],
       metrics: "Local CLI toolkit; public profile at github.com/4asec.",
       repo: "https://github.com/4asec",
-      images: []
+      images: [],
+      screenshots: []
     },
     "sign-glove": {
       id: "06",
@@ -140,7 +145,8 @@
       ],
       metrics: "Awarded Best-in-Cohort Hardware Engineering Project at SMAN 01 Batu.",
       repo: "https://github.com/4asec",
-      images: []
+      images: [],
+      screenshots: []
     }
   };
 
@@ -161,7 +167,7 @@
           year: "2024",
           credentialId: "40/PB-FORKI/III/2024",
           proofType: "image",
-          proofUrl: "assets/certificates/unesa1.jpg"
+          proofUrl: "assets/certificates/sports/unesa1.jpg"
         },
         {
           id: "CRT-02",
@@ -170,7 +176,7 @@
           year: "2023",
           credentialId: "36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023",
           proofType: "image",
-          proofUrl: "assets/certificates/dprd1.png"
+          proofUrl: "assets/certificates/sports/dprd1.png"
         },
         {
           id: "CRT-03",
@@ -179,7 +185,7 @@
           year: "2023",
           credentialId: "36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023",
           proofType: "image",
-          proofUrl: "assets/certificates/dprd2.png"
+          proofUrl: "assets/certificates/sports/dprd2.png"
         },
         {
           id: "CRT-04",
@@ -188,7 +194,7 @@
           year: "2022",
           credentialId: "002.6/8276/422.101/2022",
           proofType: "image",
-          proofUrl: "assets/certificates/o2sn.jpeg"
+          proofUrl: "assets/certificates/sports/o2sn.jpeg"
         },
         {
           id: "CRT-05",
@@ -196,7 +202,7 @@
           issuer: "Pengprov INKAI Jawa Timur",
           year: "2021",
           proofType: "image",
-          proofUrl: "assets/certificates/pengprov.jpeg"
+          proofUrl: "assets/certificates/sports/pengprov.jpeg"
         }
       ]
     },
@@ -467,6 +473,33 @@
           </div>
         </div>`;
 
+    const screenshots = Array.isArray(p.screenshots) ? p.screenshots.filter((s) => s && s.src) : [];
+    const screenshotsBlock =
+      screenshots.length > 0
+        ? `
+          <div class="modal-screenshots-wrap">
+            <h4 class="modal-extra-label"># screenshots</h4>
+            <div class="modal-screenshots-grid">
+              ${screenshots
+                .map(
+                  (shot, idx) => `
+                <button type="button" class="modal-shot-btn" data-shot-idx="${idx}" aria-label="View screenshot: ${escapeHtml(shot.caption || p.title)}">
+                  <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.caption || p.title)}" class="modal-shot-img" loading="lazy">
+                  ${
+                    shot.caption || shot.desc
+                      ? `<span class="modal-shot-meta">
+                          ${shot.caption ? `<span class="modal-shot-cap">${escapeHtml(shot.caption)}</span>` : ""}
+                          ${shot.desc ? `<span class="modal-shot-desc">${escapeHtml(shot.desc)}</span>` : ""}
+                        </span>`
+                      : ""
+                  }
+                </button>`
+                )
+                .join("")}
+            </div>
+          </div>`
+        : "";
+
     // Render the exact original .readme-card inside the overlay
     modalCardHost.innerHTML = `
       <article class="readme-card">
@@ -499,6 +532,7 @@
               <h4 class="modal-extra-label"># metrics</h4>
               <p class="modal-metrics">${escapeHtml(p.metrics)}</p>
             </div>
+            ${screenshotsBlock}
           </div>
 
           <div class="readme-tags">
@@ -520,6 +554,22 @@
     modalCardHost.querySelectorAll("[data-close-modal]").forEach((el) => {
       el.addEventListener("click", closeProjectModal);
     });
+
+    if (screenshots.length > 0) {
+      const shotGalleryItems = screenshots.map((shot) => ({
+        title: shot.caption || p.title,
+        issuer: shot.desc || p.title,
+        year: p.year,
+        proofUrl: shot.src
+      }));
+      modalCardHost.querySelectorAll(".modal-shot-btn[data-shot-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-shot-idx")) || 0;
+          lastTriggerEl = btn;
+          openGalleryLightbox(shotGalleryItems, idx, `${p.slug}/`);
+        });
+      });
+    }
 
     projectModal.hidden = false;
     document.body.style.overflow = "hidden";
