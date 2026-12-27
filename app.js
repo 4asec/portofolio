@@ -1,6 +1,6 @@
 /* ==========================================================================
-   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v4)
-   README Project Cards • macOS About Window • Cert Lightbox • Mini Shell
+   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v5)
+   Compact Scramble Project List • Original README Card Modal • Mini Shell
    ========================================================================== */
 
 (function () {
@@ -9,8 +9,36 @@
   const PROJECTS = [
     {
       id: "01",
+      slug: "waaiscr",
+      filter: "ai-security",
+      status: "LIVE",
+      statusClass: "is-live",
+      role: "Creator & Developer",
+      category: "AI Systems & Automation",
+      year: "2026",
+      title: "WAAISCR",
+      blueprint: "FastAPI · Baileys · SQLite · Gemini API · APScheduler · yt-dlp · Markdown RAG",
+      stack: ["FastAPI", "Baileys", "SQLite", "Gemini API", "APScheduler", "yt-dlp", "Markdown RAG"],
+      summary:
+        "WhatsApp AI Second Brain & proactive planner with auto-numbering SQLite archive, multi-layer IG extraction, and per-semester Markdown RAG.",
+      overview:
+        "WhatsApp AI Second Brain & proactive planner built to ingest links, summarize critically with Gemini API, archive items with per-category auto-numbering in SQLite, fire scheduled reminders in WIB via APScheduler, and answer course queries from local per-semester Markdown notes.",
+      arch: [
+        "Baileys Node.js WhatsApp bridge with whitelist enforcement, anti-echo protection, and link-preview forwarding.",
+        "Multi-layer Instagram extractor (embed, yt-dlp --ignore-no-formats-error, instaloader, and WhatsApp preview fallback).",
+        "SQLite auto-numbering archive (1.1, 1.2, 2.1) with normalized URL deduplication and /list, /search, /item commands.",
+        "APScheduler proactive reminders with dynamic mode filtering (liburan/kuliah), /tugas, /replan, and token-saving Markdown RAG."
+      ],
+      metrics: "Public live repository published at github.com/4asec/WAAISCR.",
+      repo: "https://github.com/4asec/WAAISCR",
+      images: []
+    },
+    {
+      id: "02",
       slug: "asa-ai",
       filter: "ai-security",
+      status: "LOCAL BUILD",
+      statusClass: "",
       role: "Lead Architect",
       category: "AI Systems & Security",
       year: "2026",
@@ -28,14 +56,16 @@
         "SQLite WAL-mode core with integrity diagnostics and verified online backups."
       ],
       metrics:
-        "47.97 tokens/sec on RTX 3050 (2,360 MiB peak VRAM) · 300/300 passing assertions across 24 test suites.",
+        "47.97 tokens/sec on RTX 3050 (2,360 MiB peak VRAM) · 300/300 passing assertions across 24 test suites (local build — no public repo link yet).",
       repo: "https://github.com/4asec",
       images: []
     },
     {
-      id: "02",
+      id: "03",
       slug: "nusavision",
       filter: "defense-osint",
+      status: "HACKATHON",
+      statusClass: "is-hackathon",
       role: "Security Architect",
       category: "Kartika Cyber Hackathon",
       year: "2026",
@@ -57,32 +87,11 @@
       images: []
     },
     {
-      id: "03",
-      slug: "hydrogrid",
-      filter: "iot-hardware",
-      role: "System Designer",
-      category: "PKM-GFT Edge IoT",
-      year: "2026",
-      title: "HydroGrid",
-      blueprint: "Box-Culvert Telemetry · ESP32 · Ultrasonic Nodes · Alerting",
-      stack: ["ESP32", "Ultrasonic Sensors", "Edge IoT", "Telemetry"],
-      summary:
-        "Smart box-culvert drainage and predictive urban flood mitigation architecture created for PKM-GFT POLINEMA.",
-      overview:
-        "An IoT smart box-culvert drainage and flood mitigation concept designed for PKM-GFT POLINEMA to transform passive urban drainage into an active edge-telemetry and diversion grid.",
-      arch: [
-        "Distributed ultrasonic water-level and flow-velocity sensor nodes embedded inside urban box culverts.",
-        "Edge threshold evaluation triggers early overflow warnings and automated diversion routing.",
-        "Engineered for scalable municipal deployment across flood-prone corridors."
-      ],
-      metrics: "PKM-GFT POLINEMA — Futuristic Civic Flood Resilience Blueprint.",
-      repo: "https://github.com/4asec",
-      images: []
-    },
-    {
       id: "04",
       slug: "iot-sign-glove",
       filter: "iot-hardware",
+      status: "PROTOTYPE",
+      statusClass: "",
       role: "Hardware & Firmware",
       category: "SMAN 01 Batu — Best Project",
       year: "2025",
@@ -107,6 +116,8 @@
       id: "05",
       slug: "xploit-and-bots",
       filter: "defense-osint",
+      status: "RESEARCH",
+      statusClass: "",
       role: "Developer & Researcher",
       category: "OPSI & Python Defense",
       year: "2025",
@@ -131,6 +142,8 @@
       id: "06",
       slug: "nullbyte-tooling",
       filter: "ai-security",
+      status: "OPEN SOURCE",
+      statusClass: "",
       role: "Maintainer",
       category: "Open Source Tooling",
       year: "2025",
@@ -152,7 +165,21 @@
     }
   ];
 
-  // Add `image: "assets/certs/filename.jpg"` to enable lightbox viewer on any row.
+  // Separated from active code PROJECTS so proposals do not mix with shipped builds.
+  const CONCEPTS = [
+    {
+      id: "R-01",
+      slug: "hydrogrid",
+      status: "PROPOSAL",
+      year: "2026",
+      title: "HydroGrid",
+      category: "PKM-GFT Edge IoT",
+      stack: ["ESP32", "Ultrasonic Sensors", "Edge AI", "Telemetry"],
+      summary:
+        "Smart box-culvert drainage and predictive urban flood mitigation concept created for PKM-GFT / CTPS POLINEMA."
+    }
+  ];
+
   const CERTS = [
     {
       id: "CRT-01",
@@ -193,20 +220,21 @@
       issuer: "Regional Tournaments",
       year: "2023–25",
       image: ""
-    },
-    {
-      id: "CRT-06",
-      title: "LDK Dodikjur Brawijaya Malang",
-      note: "Leadership & discipline readiness training",
-      issuer: "Dodikjur Rindam V/Brawijaya",
-      year: "2026",
-      image: ""
     }
   ];
 
+  /*
+   * Drop Karate/competition certificate scans into `assets/certificates/`
+   * and add `{ src: "assets/certificates/file.jpg", caption: "Judul" }` here.
+   */
+  const CERT_SCANS = [];
+
   const projectsList = document.getElementById("projectsList");
+  const conceptsList = document.getElementById("conceptsList");
   const filterBtns = document.querySelectorAll(".filter-btn");
   const certsList = document.getElementById("certsList");
+  const certScansGrid = document.getElementById("certScansGrid");
+  const certScansEmpty = document.getElementById("certScansEmpty");
   const navLinks = document.querySelectorAll(".cli-nav-link");
   const gitGraph = document.getElementById("gitGraph");
   const gitRailFill = document.getElementById("gitRailFill");
@@ -216,16 +244,7 @@
   const terminalInput = document.getElementById("terminalInput");
 
   const projectModal = document.getElementById("projectModal");
-  const modalChromeTitle = document.getElementById("modalChromeTitle");
-  const modalCat = document.getElementById("modalCat");
-  const modalYear = document.getElementById("modalYear");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalOverview = document.getElementById("modalOverview");
-  const modalGallery = document.getElementById("modalGallery");
-  const modalStack = document.getElementById("modalStack");
-  const modalArch = document.getElementById("modalArch");
-  const modalMetrics = document.getElementById("modalMetrics");
-  const modalRepoLink = document.getElementById("modalRepoLink");
+  const modalCardHost = document.getElementById("modalCardHost");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
 
   const lightboxModal = document.getElementById("lightboxModal");
@@ -235,7 +254,13 @@
 
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const cliToast = document.getElementById("cliToast");
+
   let toastTimer = null;
+  let lastTriggerEl = null;
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
 
   function escapeHtml(str) {
     return String(str)
@@ -259,71 +284,103 @@
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  function scrambleText(el) {
+    if (!el || prefersReducedMotion) return;
+    const original = el.getAttribute("data-text") || el.textContent;
+    if (!original) return;
+
+    if (el._scrambleFrame) {
+      cancelAnimationFrame(el._scrambleFrame);
+      el._scrambleFrame = null;
+    }
+
+    const duration = 260;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      if (progress >= 1) {
+        el.textContent = original;
+        el._scrambleFrame = null;
+        return;
+      }
+      const lockedCount = Math.floor(progress * original.length);
+      let out = "";
+      for (let i = 0; i < original.length; i++) {
+        const ch = original[i];
+        if (i < lockedCount || ch === " " || ch === ":" || ch === "-" || ch === "&") {
+          out += ch;
+        } else {
+          out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+      }
+      el.textContent = out;
+      el._scrambleFrame = requestAnimationFrame(step);
+    }
+
+    el._scrambleFrame = requestAnimationFrame(step);
+  }
+
   function renderProjects(filter = "all") {
     if (!projectsList) return;
     const list =
       filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.filter === filter);
 
     projectsList.innerHTML = list
-      .map((p) => {
-        const hasImage = Array.isArray(p.images) && p.images.length > 0;
-        const mediaContent = hasImage
-          ? `<img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(p.title)} preview" class="readme-media-img" loading="lazy" onerror="this.style.display='none';">`
-          : `<div class="readme-placeholder">
-              <div class="ph-top">
-                <span class="ph-id">[${escapeHtml(p.id)} // ${escapeHtml(p.year)}]</span>
-                <span>./projects/${escapeHtml(p.slug)}</span>
-              </div>
-              <div class="ph-center">
-                <div class="ph-title">${escapeHtml(p.title)}</div>
-                <div class="ph-arch">&gt; ${escapeHtml(p.blueprint)}</div>
-              </div>
-              <div class="ph-bottom">
-                <span>STACK: ${escapeHtml(p.stack.slice(0, 4).join(" · "))}</span>
-                <span>[CLICK TO INSPECT]</span>
-              </div>
-            </div>`;
-
-        return `
-          <article class="readme-card">
-            <div class="readme-topbar">
-              <div class="readme-path">
-                <span class="readme-dollar">$</span>
-                <span>cat ./${escapeHtml(p.slug)}/README.md</span>
-              </div>
-              <span class="readme-mode">read</span>
-            </div>
-
-            <div class="readme-media-wrap">
-              <button type="button" class="readme-media-btn" data-open-project="${escapeHtml(p.slug)}" aria-label="Open ${escapeHtml(p.title)} details">
-                ${mediaContent}
-              </button>
-            </div>
-
-            <div class="readme-body">
-              <h3 class="readme-title">${escapeHtml(p.title)}</h3>
-              <p class="readme-desc">${escapeHtml(p.summary)}</p>
-
-              <div class="readme-tags">
-                <span class="readme-tag">Role: ${escapeHtml(p.role)}</span>
-                <span class="readme-tag">Category: ${escapeHtml(p.category)}</span>
-                <span class="readme-tag">Year: ${escapeHtml(p.year)}</span>
-              </div>
-
-              <button type="button" class="readme-btn" data-open-project="${escapeHtml(p.slug)}">
-                → ./open --detail
-              </button>
-            </div>
-          </article>
-        `;
-      })
+      .map(
+        (p) => `
+        <button
+          type="button"
+          class="project-compact-row"
+          data-open-project="${escapeHtml(p.slug)}"
+          aria-label="Open project ${escapeHtml(p.title)} (${escapeHtml(p.status)})"
+        >
+          <span class="compact-idx">[${escapeHtml(p.id)}]</span>
+          <span class="compact-main">
+            <span class="compact-title" data-text="${escapeHtml(p.title)}">${escapeHtml(p.title)}</span>
+            <span class="compact-summary">${escapeHtml(p.stack.slice(0, 4).join(" · "))} — ${escapeHtml(p.summary)}</span>
+          </span>
+          <span class="compact-status ${escapeHtml(p.statusClass)}">${escapeHtml(p.status)}</span>
+          <span class="compact-open" aria-hidden="true">[open]</span>
+        </button>
+      `
+      )
       .join("");
 
     projectsList.querySelectorAll("[data-open-project]").forEach((btn) => {
+      const titleEl = btn.querySelector(".compact-title");
+      btn.addEventListener("mouseenter", () => scrambleText(titleEl));
+      btn.addEventListener("mouseleave", () => {
+        if (titleEl && titleEl._scrambleFrame) {
+          cancelAnimationFrame(titleEl._scrambleFrame);
+          titleEl._scrambleFrame = null;
+          titleEl.textContent = titleEl.getAttribute("data-text") || titleEl.textContent;
+        }
+      });
       btn.addEventListener("click", () => {
+        lastTriggerEl = btn;
         openProjectModal(btn.getAttribute("data-open-project"));
       });
     });
+  }
+
+  function renderConcepts() {
+    if (!conceptsList) return;
+    conceptsList.innerHTML = CONCEPTS.map(
+      (c) => `
+        <article class="concept-row">
+          <div class="concept-row-top">
+            <h4 class="concept-row-title">[${escapeHtml(c.id)}] ${escapeHtml(c.title)} <span class="text-muted">(${escapeHtml(c.category)})</span></h4>
+            <span class="compact-status is-proposal">${escapeHtml(c.status)}</span>
+          </div>
+          <p class="concept-row-desc">${escapeHtml(c.summary)}</p>
+          <div class="readme-tags" style="margin-bottom:0;">
+            ${c.stack.map((s) => `<span class="readme-tag">${escapeHtml(s)}</span>`).join("")}
+            <span class="readme-tag">Year: ${escapeHtml(c.year)}</span>
+          </div>
+        </article>
+      `
+    ).join("");
   }
 
   filterBtns.forEach((btn) => {
@@ -356,51 +413,115 @@
 
     certsList.querySelectorAll("[data-lb-src]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        lastTriggerEl = btn;
         openLightbox(
           btn.getAttribute("data-lb-src"),
           btn.getAttribute("data-lb-cap") || "certificate"
         );
       });
     });
+
+    if (certScansGrid && certScansEmpty) {
+      if (Array.isArray(CERT_SCANS) && CERT_SCANS.length > 0) {
+        certScansEmpty.hidden = true;
+        certScansGrid.hidden = false;
+        certScansGrid.innerHTML = CERT_SCANS.map(
+          (scan) => `
+            <button type="button" class="cert-scan-btn" data-lb-src="${escapeHtml(scan.src)}" data-lb-cap="${escapeHtml(scan.caption || "certificate")}">
+              <img src="${escapeHtml(scan.src)}" alt="${escapeHtml(scan.caption || "Certificate scan")}" loading="lazy">
+              <span class="cert-scan-cap">${escapeHtml(scan.caption || "")}</span>
+            </button>
+          `
+        ).join("");
+        certScansGrid.querySelectorAll("[data-lb-src]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            lastTriggerEl = btn;
+            openLightbox(btn.getAttribute("data-lb-src"), btn.getAttribute("data-lb-cap"));
+          });
+        });
+      } else {
+        certScansGrid.hidden = true;
+        certScansGrid.innerHTML = "";
+        certScansEmpty.hidden = false;
+      }
+    }
   }
 
   function openProjectModal(slug) {
     const p = PROJECTS.find((item) => item.slug === slug);
-    if (!p || !projectModal) return;
+    if (!p || !projectModal || !modalCardHost) return;
 
-    modalChromeTitle.textContent = `cat ./${p.slug}/README.md`;
-    modalCat.textContent = p.category;
-    modalYear.textContent = p.year;
-    modalTitle.textContent = `${p.id} // ${p.title}`;
-    modalOverview.textContent = p.overview;
-    modalStack.textContent = p.stack.join(" · ");
-    modalMetrics.textContent = p.metrics;
-    modalRepoLink.href = p.repo;
-    modalArch.innerHTML = p.arch.map((a) => `<li>${escapeHtml(a)}</li>`).join("");
+    const hasImage = Array.isArray(p.images) && p.images.length > 0;
+    const mediaContent = hasImage
+      ? `<img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(p.title)} preview" class="readme-media-img" loading="lazy">`
+      : `<div class="readme-placeholder">
+          <div class="ph-top">
+            <span class="ph-id">[${escapeHtml(p.id)} // ${escapeHtml(p.year)}]</span>
+            <span>./projects/${escapeHtml(p.slug)}</span>
+          </div>
+          <div class="ph-center">
+            <div class="ph-title">${escapeHtml(p.title)}</div>
+            <div class="ph-arch">&gt; ${escapeHtml(p.blueprint)}</div>
+          </div>
+          <div class="ph-bottom">
+            <span>STACK: ${escapeHtml(p.stack.slice(0, 4).join(" · "))}</span>
+            <span>[${escapeHtml(p.status)}]</span>
+          </div>
+        </div>`;
 
-    if (Array.isArray(p.images) && p.images.length > 0) {
-      modalGallery.hidden = false;
-      modalGallery.innerHTML = p.images
-        .map(
-          (src, idx) =>
-            `<button type="button" class="modal-gallery-btn" data-lb-src="${escapeHtml(src)}" data-lb-cap="${escapeHtml(p.title)} #${idx + 1}">
-              <img src="${escapeHtml(src)}" alt="${escapeHtml(p.title)} screenshot ${idx + 1}" onerror="this.parentElement.style.display='none'">
-            </button>`
-        )
-        .join("");
+    // Render the exact original .readme-card inside the overlay
+    modalCardHost.innerHTML = `
+      <article class="readme-card">
+        <div class="readme-topbar">
+          <div class="readme-path">
+            <span class="readme-dollar">$</span>
+            <span>cat ./${escapeHtml(p.slug)}/README.md</span>
+          </div>
+          <span class="readme-mode">${escapeHtml(p.status)}</span>
+        </div>
 
-      modalGallery.querySelectorAll("[data-lb-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openLightbox(
-            btn.getAttribute("data-lb-src"),
-            btn.getAttribute("data-lb-cap")
-          );
-        });
-      });
-    } else {
-      modalGallery.hidden = true;
-      modalGallery.innerHTML = "";
-    }
+        <div class="readme-media-wrap">
+          <div class="readme-media-btn" style="cursor:default;">
+            ${mediaContent}
+          </div>
+        </div>
+
+        <div class="readme-body">
+          <h3 class="readme-title" id="modalCardTitle">${escapeHtml(p.title)}</h3>
+          <p class="readme-desc modal-readme-desc">${escapeHtml(p.overview)}</p>
+
+          <div class="modal-readme-extra">
+            <div>
+              <h4 class="modal-extra-label"># architecture</h4>
+              <ul class="modal-list">
+                ${p.arch.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <h4 class="modal-extra-label"># metrics</h4>
+              <p class="modal-metrics">${escapeHtml(p.metrics)}</p>
+            </div>
+          </div>
+
+          <div class="readme-tags">
+            <span class="readme-tag">Role: ${escapeHtml(p.role)}</span>
+            <span class="readme-tag">Category: ${escapeHtml(p.category)}</span>
+            <span class="readme-tag">Year: ${escapeHtml(p.year)}</span>
+          </div>
+
+          <div class="modal-actions" style="margin-top:0.25rem;">
+            <a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="readme-btn">
+              → ./open --github
+            </a>
+            <button type="button" class="cli-link-btn" data-close-modal>[close]</button>
+          </div>
+        </div>
+      </article>
+    `;
+
+    modalCardHost.querySelectorAll("[data-close-modal]").forEach((el) => {
+      el.addEventListener("click", closeProjectModal);
+    });
 
     projectModal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -411,6 +532,10 @@
     if (!projectModal || projectModal.hidden) return;
     projectModal.hidden = true;
     document.body.style.overflow = "";
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
   }
 
   function openLightbox(src, caption) {
@@ -428,6 +553,10 @@
     lightboxModal.hidden = true;
     lightboxImg.src = "";
     if (!projectModal || projectModal.hidden) document.body.style.overflow = "";
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
   }
 
   document.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeProjectModal));
@@ -469,7 +598,7 @@
       appendLine("-> Opening ~/about terminal window", "term-ok");
       scrollToSection("about");
     } else if (cmd === "projects" || cmd === "ls") {
-      PROJECTS.forEach((p) => appendLine(`  ${p.id}  ${p.slug} — ${p.title}`, "term-dim"));
+      PROJECTS.forEach((p) => appendLine(`  ${p.id}  ${p.slug} — ${p.title} [${p.status}]`, "term-dim"));
       scrollToSection("projects");
     } else if (cmd === "open") {
       const m = PROJECTS.find((p) => p.slug === arg || p.id === arg || p.title.toLowerCase().includes(arg));
@@ -533,9 +662,8 @@
   onScroll();
 
   // Subtle reveal
-  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !prefersReduced) {
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const obs = new IntersectionObserver(
       (entries, o) => {
         entries.forEach((en) => {
@@ -553,5 +681,6 @@
   }
 
   renderProjects("all");
+  renderConcepts();
   renderCerts();
 })();

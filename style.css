@@ -1207,3 +1207,278 @@ code {
   .cursor-block { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ==========================================================================
+   Surgical Additions (Inherits Original Colors, Borders & Fonts 100%)
+   Compact Project Scramble List • Original Card Modal • Concepts • Cert Scans
+   ========================================================================== */
+.projects-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.project-compact-row {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.7fr) auto 64px;
+  gap: 0.85rem;
+  align-items: center;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.project-compact-row:hover,
+.project-compact-row:focus-visible {
+  border-color: var(--green-bright);
+  background: var(--surface-alt);
+  outline: none;
+}
+
+.compact-idx {
+  font-size: 0.78rem;
+  color: var(--amber);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.compact-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.compact-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.3;
+}
+
+.project-compact-row:hover .compact-title {
+  color: var(--green-neon);
+}
+
+.compact-summary {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compact-status {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.48rem;
+  border: 1px solid var(--border-dim);
+  color: var(--green-soft);
+  background: rgba(34, 197, 94, 0.06);
+  white-space: nowrap;
+}
+
+.compact-status.is-live {
+  color: var(--green-neon);
+  border-color: var(--green-bright);
+  background: rgba(0, 230, 91, 0.1);
+}
+
+.compact-status.is-proposal,
+.compact-status.is-hackathon {
+  color: var(--amber);
+  border-color: var(--amber-border);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.compact-open {
+  font-size: 0.74rem;
+  color: var(--amber);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.project-compact-row:hover .compact-open {
+  color: var(--green-neon);
+}
+
+/* Separated Concepts & Research Sub-Section */
+.concepts-sub {
+  margin-top: 2.35rem;
+  padding-top: 1.75rem;
+  border-top: 1px dashed var(--border-dim);
+}
+
+.concepts-cmd {
+  margin-bottom: 0.25rem;
+}
+
+.concepts-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-pixel);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  color: var(--amber);
+  letter-spacing: 0.02em;
+}
+
+.concepts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.concept-row {
+  background: var(--surface);
+  border: 1px solid var(--border-dim);
+  border-left: 3px solid var(--amber);
+  padding: 0.9rem 1rem;
+}
+
+.concept-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.concept-row-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.concept-row-desc {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Original .readme-card Wrapped Inside Pop-Out Modal */
+.modal-readme-shell {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.modal-readme-closebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.1rem;
+}
+
+.modal-close-hint {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.modal-close-x {
+  background: var(--surface);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-close-x:hover,
+.modal-close-x:focus-visible {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--amber);
+  outline: none;
+}
+
+.modal-readme-desc {
+  -webkit-line-clamp: unset;
+  display: block;
+  overflow: visible;
+}
+
+.modal-readme-extra {
+  margin: 0.2rem 0 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-extra-label {
+  font-size: 0.72rem;
+  color: var(--green);
+  margin: 0 0 0.25rem;
+}
+
+/* Karate / Certificate Scans Grid (Only shown when CERT_SCANS is non-empty) */
+.cert-scans-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.7rem;
+}
+
+.cert-scans-grid[hidden] {
+  display: none;
+}
+
+.cert-scan-btn {
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.cert-scan-btn:hover {
+  border-color: var(--green-bright);
+}
+
+.cert-scan-btn img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+}
+
+.cert-scan-cap {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.certs-pending-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+@media (max-width: 720px) {
+  .project-compact-row {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 0.45rem 0.65rem;
+  }
+
+  .compact-summary {
+    white-space: normal;
+  }
+
+  .compact-open {
+    display: none;
+  }
+}
