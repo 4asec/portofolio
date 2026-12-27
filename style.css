@@ -2584,3 +2584,33 @@ body::before {
     transition: none;
   }
 }
+
+/* Event Viewer live demo + pdf actions (v13) */
+.lb-head-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.lb-live-link {
+  color: var(--amber);
+  border-bottom-color: var(--amber-border);
+}
+
+.lb-live-link:hover,
+.lb-live-link:focus-visible {
+  color: var(--green-neon);
+  border-bottom-color: var(--green-neon);
+}
+
+.lb-live-link[hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .lb-head-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+  }
+}

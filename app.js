@@ -218,11 +218,13 @@
           issuer: "Garuda Spark Innovation Hub — KOMDIGI RI",
           year: "2026",
           credentialId: "093/PRG-GSIHMLG/XI/2026",
-          desc: "Awarded Most Creative Prototype during the 48-hour AI mini hackathon (18–19 November 2026) hosted by Garuda Spark Innovation Hub (KOMDIGI RI) in collaboration with NGALUP.CO and Jagoan Hosting. Collaborated on turning an AI-driven concept into a working digital prototype and pitched it directly to the judges panel.",
+          desc: "Built ANGKASA, a curated competition & scholarship platform designed to eliminate information overload, during the 48-hour AI mini hackathon (18–19 November 2026) hosted by Garuda Spark Innovation Hub (KOMDIGI RI) with NGALUP.CO and Jagoan Hosting. Awarded Most Creative Prototype after pitching the live prototype to the judges panel.",
           proofType: "event",
+          liveUrl: "https://angkasa-mauve.vercel.app/",
           pdfUrl: "assets/certificates/tech/explorAItion-hackathon-2026/cert.pdf",
           media: [
             { src: "assets/certificates/tech/explorAItion-hackathon-2026/01-cert.jpg", caption: "Certificate" },
+            { src: "assets/certificates/tech/explorAItion-hackathon-2026/produk1.png", caption: "ANGKASA — Live Prototype" },
             { src: "assets/certificates/tech/explorAItion-hackathon-2026/awarding.JPG", caption: "Awarding" },
             { src: "assets/certificates/tech/explorAItion-hackathon-2026/pitching.JPG", caption: "Pitching" },
             { src: "assets/certificates/tech/explorAItion-hackathon-2026/diskusi.JPG", caption: "Team Discussion" },
@@ -303,6 +305,7 @@
   const lightboxSub = document.getElementById("lightboxSub");
   const lightboxCred = document.getElementById("lightboxCred");
   const lightboxDesc = document.getElementById("lightboxDesc");
+  const lightboxLiveLink = document.getElementById("lightboxLiveLink");
   const lightboxPdfLink = document.getElementById("lightboxPdfLink");
   const lightboxNav = document.getElementById("lightboxNav");
   const lbPrevBtn = document.getElementById("lbPrevBtn");
@@ -420,6 +423,7 @@
       year: item.year,
       credentialId: item.credentialId || "",
       desc: item.desc || "",
+      liveUrl: item.liveUrl || "",
       pdfUrl: item.pdfUrl || "",
       proofUrl: m.src
     }));
@@ -671,6 +675,15 @@
           lightboxDesc.textContent = "";
         }
       }
+      if (lightboxLiveLink) {
+        if (item.liveUrl) {
+          lightboxLiveLink.hidden = false;
+          lightboxLiveLink.href = item.liveUrl;
+        } else {
+          lightboxLiveLink.hidden = true;
+          lightboxLiveLink.href = "#";
+        }
+      }
       if (lightboxPdfLink) {
         if (item.pdfUrl) {
           lightboxPdfLink.hidden = false;
@@ -747,6 +760,10 @@
     if (lightboxDesc) {
       lightboxDesc.hidden = true;
       lightboxDesc.textContent = "";
+    }
+    if (lightboxLiveLink) {
+      lightboxLiveLink.hidden = true;
+      lightboxLiveLink.href = "#";
     }
     if (lightboxPdfLink) {
       lightboxPdfLink.hidden = true;
