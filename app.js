@@ -148,7 +148,38 @@
    * Drop Karate/competition certificate scans into `assets/certificates/`
    * and add `{ src: "assets/certificates/file.jpg", caption: "Title" }` here.
    */
-  const CERT_SCANS = [];
+  const CERT_SCANS = [
+    {
+      src: "assets/certificates/unesa1.jpg",
+      title: "International Karate UNESA Rector Cup 2 — Juara 1 Kumite",
+      info: "Internasional / UNESA",
+      year: "2024"
+    },
+    {
+      src: "assets/certificates/dprd1.png",
+      title: "Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite",
+      info: "Open / DPRD Kota Malang",
+      year: "2023"
+    },
+    {
+      src: "assets/certificates/dprd2.png",
+      title: "Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata",
+      info: "Open / DPRD Kota Malang",
+      year: "2023"
+    },
+    {
+      src: "assets/certificates/o2sn.jpeg",
+      title: "Olimpiade Olahraga Siswa Nasional — Harapan 1",
+      info: "Tingkat Kota Batu / Dinas Pendidikan Kota Batu",
+      year: "2022"
+    },
+    {
+      src: "assets/certificates/pengprov.jpeg",
+      title: "Piala Ketua Pengprov — Juara 3 Kumite",
+      info: "Provinsi / Pengprov INKAI Jawa Timur",
+      year: "2021"
+    }
+  ];
 
   const treeGroups = document.querySelectorAll("#projectsList .tree-group");
   const filterBtns = document.querySelectorAll(".filter-btn");
@@ -269,17 +300,19 @@
     });
   });
 
-  // Optional certificate scans gallery (hidden when array is empty)
+  // Certificate scans gallery (thumb: title · year, lightbox: title · info · year)
   if (certScansGrid && Array.isArray(CERT_SCANS) && CERT_SCANS.length > 0) {
     certScansGrid.hidden = false;
-    certScansGrid.innerHTML = CERT_SCANS.map(
-      (scan) => `
-        <button type="button" class="cert-scan-btn" data-lb-src="${escapeHtml(scan.src)}" data-lb-cap="${escapeHtml(scan.caption || "certificate")}">
-          <img src="${escapeHtml(scan.src)}" alt="${escapeHtml(scan.caption || "Certificate scan")}" loading="lazy">
-          <span class="cert-scan-cap">${escapeHtml(scan.caption || "")}</span>
+    certScansGrid.innerHTML = CERT_SCANS.map((scan) => {
+      const thumbCap = `${scan.title} · ${scan.year}`;
+      const fullCap = `${scan.title} · ${scan.info} · ${scan.year}`;
+      return `
+        <button type="button" class="cert-scan-btn" data-lb-src="${escapeHtml(scan.src)}" data-lb-cap="${escapeHtml(fullCap)}" aria-label="${escapeHtml(fullCap)}">
+          <img src="${escapeHtml(scan.src)}" alt="${escapeHtml(fullCap)}" loading="lazy">
+          <span class="cert-scan-cap" title="${escapeHtml(fullCap)}">${escapeHtml(thumbCap)}</span>
         </button>
-      `
-    ).join("");
+      `;
+    }).join("");
     certScansGrid.querySelectorAll("[data-lb-src]").forEach((btn) => {
       btn.addEventListener("click", () => {
         lastTriggerEl = btn;

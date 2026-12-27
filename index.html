@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="L2eEfNNbbqE_mP8BF2tgigkIjWAzvyzxEw8ASzItOUw" />
   <link rel="canonical" href="https://4asec.github.io/portofolio/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
@@ -67,7 +67,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <!-- Ultra-Subtle CRT Scanlines -->
@@ -90,8 +90,8 @@
     <section class="hero" id="whoami" aria-label="Profile Introduction">
       <div class="hero-identity">
         <div class="avatar-frame">
-          <!-- Place assets/profile.jpg and enable an <img> tag here when ready -->
-          <div class="avatar-fallback" id="avatarFallback" style="display:flex;" aria-label="4asec monogram">
+          <img src="assets/profile.jpg?v=1" alt="Muhammad Raffa Danendra (4asec)" class="avatar-img" width="142" height="142" onload="var f=document.getElementById('avatarFallback');if(f)f.style.display='none';" onerror="this.style.display='none';var f=document.getElementById('avatarFallback');if(f)f.style.display='flex';">
+          <div class="avatar-fallback" id="avatarFallback" aria-label="4asec monogram">
             <span class="avatar-monogram">4A</span>
           </div>
         </div>
@@ -504,6 +504,6 @@
 
   <div class="cli-toast" id="cliToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

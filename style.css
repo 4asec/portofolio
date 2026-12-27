@@ -194,6 +194,13 @@ code {
   object-fit: cover;
   object-position: center top;
   display: block;
+  /* Remove the filter line below to show the original color photo by default */
+  filter: grayscale(100%) contrast(1.08);
+  transition: filter 200ms ease;
+}
+
+.avatar-frame:hover .avatar-img {
+  filter: none;
 }
 
 .avatar-fallback {
@@ -1644,4 +1651,49 @@ code {
   .tree-arrow {
     display: none;
   }
+}
+
+/* ==========================================================================
+   Certificate Scans Polish (4:3 Thumbnails, 1-Line Caption, Upright Lightbox)
+   ========================================================================== */
+.cert-scans-grid {
+  margin-top: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0.75rem;
+}
+
+.cert-scan-btn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 180ms ease;
+}
+
+.cert-scan-btn:hover,
+.cert-scan-btn:focus-visible {
+  border-color: var(--green-bright);
+  outline: none;
+}
+
+.cert-scan-btn img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.cert-scan-cap {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 1px solid var(--border-subtle);
+}
+
+#lightboxCaption {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
