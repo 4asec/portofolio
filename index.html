@@ -67,7 +67,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <!-- Ultra-Subtle CRT Scanlines -->
@@ -398,7 +398,7 @@
         </button>
 
         <!-- tech/ terminal deck -->
-        <button type="button" class="cert-deck" data-open-deck="tech" aria-label="Open tech certificates list (2 files)">
+        <button type="button" class="cert-deck" data-open-deck="tech" aria-label="Open tech certificates list (3 files)">
           <div class="deck-stage deck-stage-term" aria-hidden="true">
             <div class="deck-term-card deck-card-back">
               <span class="deck-term-bar"></span>
@@ -416,11 +416,12 @@
             <div class="deck-title-row">
               <span class="deck-name">tech/</span>
               <span class="deck-sep">·</span>
-              <span class="deck-count">2 files</span>
+              <span class="deck-count">3 files</span>
             </div>
             <div class="deck-sub">Hackathon &amp; hardware awards (2025–2026)</div>
           </div>
           <ul class="sr-only">
+            <li>explorAItion Chapter Malang — Most Creative Prototype (Garuda Spark Innovation Hub — KOMDIGI RI, 2026)</li>
             <li>Kartika Cyber Hackathon — NusaVision (Kartika Cyber Hackathon, 2026)</li>
             <li>Best-in-Cohort — IoT Sign-Language Glove (SMAN 01 Batu, 2025)</li>
           </ul>
@@ -553,9 +554,13 @@
         <img src="" alt="" id="lightboxImg" class="lightbox-img">
       </div>
       <div class="lightbox-meta" id="lightboxMeta" hidden>
-        <div class="lb-title" id="lightboxTitle"></div>
+        <div class="lb-head-row">
+          <div class="lb-title" id="lightboxTitle"></div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="cert-proof-link lb-pdf-link" id="lightboxPdfLink" hidden>[open pdf ↗]</a>
+        </div>
         <div class="lb-sub" id="lightboxSub"></div>
         <div class="lb-cred" id="lightboxCred" hidden></div>
+        <div class="lb-desc" id="lightboxDesc" hidden></div>
       </div>
       <div class="lightbox-nav" id="lightboxNav" hidden>
         <button type="button" class="lb-nav-btn" id="lbPrevBtn" aria-label="Previous certificate">← prev</button>
@@ -568,6 +573,6 @@
 
   <div class="cli-toast" id="cliToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

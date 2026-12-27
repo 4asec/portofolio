@@ -213,6 +213,24 @@
       items: [
         {
           id: "CRT-06",
+          slug: "explorAItion-hackathon-2026",
+          title: "explorAItion Chapter Malang — Most Creative Prototype",
+          issuer: "Garuda Spark Innovation Hub — KOMDIGI RI",
+          year: "2026",
+          credentialId: "093/PRG-GSIHMLG/XI/2026",
+          desc: "Awarded Most Creative Prototype during the 48-hour AI mini hackathon (18–19 November 2026) hosted by Garuda Spark Innovation Hub (KOMDIGI RI) in collaboration with NGALUP.CO and Jagoan Hosting. Collaborated on turning an AI-driven concept into a working digital prototype and pitched it directly to the judges panel.",
+          proofType: "event",
+          pdfUrl: "assets/certificates/tech/explorAItion-hackathon-2026/cert.pdf",
+          media: [
+            { src: "assets/certificates/tech/explorAItion-hackathon-2026/01-cert.jpg", caption: "Certificate" },
+            { src: "assets/certificates/tech/explorAItion-hackathon-2026/awarding.JPG", caption: "Awarding" },
+            { src: "assets/certificates/tech/explorAItion-hackathon-2026/pitching.JPG", caption: "Pitching" },
+            { src: "assets/certificates/tech/explorAItion-hackathon-2026/diskusi.JPG", caption: "Team Discussion" },
+            { src: "assets/certificates/tech/explorAItion-hackathon-2026/juri.JPG", caption: "Q&A with Judges" }
+          ]
+        },
+        {
+          id: "CRT-07",
           title: "Kartika Cyber Hackathon — NusaVision",
           issuer: "Kartika Cyber Hackathon",
           year: "2026",
@@ -220,7 +238,7 @@
           proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
         },
         {
-          id: "CRT-07",
+          id: "CRT-08",
           title: "Best-in-Cohort — IoT Sign-Language Glove",
           issuer: "SMAN 01 Batu",
           year: "2025",
@@ -284,6 +302,8 @@
   const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxSub = document.getElementById("lightboxSub");
   const lightboxCred = document.getElementById("lightboxCred");
+  const lightboxDesc = document.getElementById("lightboxDesc");
+  const lightboxPdfLink = document.getElementById("lightboxPdfLink");
   const lightboxNav = document.getElementById("lightboxNav");
   const lbPrevBtn = document.getElementById("lbPrevBtn");
   const lbNextBtn = document.getElementById("lbNextBtn");
@@ -414,9 +434,11 @@
     if (certListModalTitle) certListModalTitle.textContent = deck.title;
 
     certListModalBody.innerHTML = deck.items
-      .map((item) => {
+      .map((item, idx) => {
         let proofHtml = `<span class="cert-archived">archived</span>`;
-        if (item.proofType === "linkedin" && item.proofUrl) {
+        if (item.proofType === "event" && Array.isArray(item.media) && item.media.length > 0) {
+          proofHtml = `<button type="button" class="cert-event-btn" data-open-event="${idx}">[open gallery (${item.media.length}) →]</button>`;
+        } else if (item.proofType === "linkedin" && item.proofUrl) {
           proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>`;
         } else if (item.proofType === "link" && item.proofUrl) {
           proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[view pdf ↗]</a>`;
@@ -433,6 +455,25 @@
         `;
       })
       .join("");
+
+    certListModalBody.querySelectorAll("[data-open-event]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-open-event")) || 0;
+        const item = deck.items[idx];
+        if (!item || !Array.isArray(item.media) || !item.media.length) return;
+        const slides = item.media.map((m) => ({
+          title: item.title,
+          issuer: `${m.caption} — ${item.issuer}`,
+          year: item.year,
+          credentialId: item.credentialId || "",
+          desc: item.desc || "",
+          pdfUrl: item.pdfUrl || "",
+          proofUrl: m.src
+        }));
+        lastTriggerEl = btn;
+        openGalleryLightbox(slides, 0, `${deck.label}${item.slug ? item.slug + "/" : ""}`);
+      });
+    });
 
     certListModal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -606,6 +647,24 @@
           lightboxCred.textContent = "";
         }
       }
+      if (lightboxDesc) {
+        if (item.desc) {
+          lightboxDesc.hidden = false;
+          lightboxDesc.textContent = item.desc;
+        } else {
+          lightboxDesc.hidden = true;
+          lightboxDesc.textContent = "";
+        }
+      }
+      if (lightboxPdfLink) {
+        if (item.pdfUrl) {
+          lightboxPdfLink.hidden = false;
+          lightboxPdfLink.href = item.pdfUrl;
+        } else {
+          lightboxPdfLink.hidden = true;
+          lightboxPdfLink.href = "#";
+        }
+      }
     }
 
     if (lightboxNav) {
@@ -670,6 +729,14 @@
     activeGalleryItems = [];
     activeGalleryIndex = 0;
     if (lightboxMeta) lightboxMeta.hidden = true;
+    if (lightboxDesc) {
+      lightboxDesc.hidden = true;
+      lightboxDesc.textContent = "";
+    }
+    if (lightboxPdfLink) {
+      lightboxPdfLink.hidden = true;
+      lightboxPdfLink.href = "#";
+    }
     if (lightboxNav) lightboxNav.hidden = true;
     if (lightboxThumbs) {
       lightboxThumbs.hidden = true;

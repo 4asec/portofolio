@@ -2437,3 +2437,50 @@ body::before {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Event Gallery Viewer Additions (v11) — Description & PDF Link
+   ========================================================================== */
+.lb-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.lb-pdf-link[hidden],
+.lb-desc[hidden] {
+  display: none;
+}
+
+.lb-desc {
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
+  color: var(--text);
+  line-height: 1.48;
+}
+
+.cert-event-btn {
+  background: transparent;
+  border: 1px solid var(--border-dim);
+  color: var(--green-bright);
+  padding: 0.28rem 0.65rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.cert-event-btn:hover,
+.cert-event-btn:focus-visible {
+  border-color: var(--green-neon);
+  background: rgba(0, 230, 91, 0.08);
+  color: var(--green-neon);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-event-btn {
+    transition: none;
+  }
+}
