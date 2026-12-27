@@ -67,7 +67,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <!-- Ultra-Subtle CRT Scanlines -->
@@ -365,139 +365,95 @@
       </div>
     </section>
 
-    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <!-- CERTIFICATIONS & ACHIEVEMENTS (Stacked Category Decks) -->
     <section class="cli-section" id="certs" aria-labelledby="certsHeading">
       <div class="section-head reveal">
-        <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> cat ./certs/index.log</div>
+        <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> ls -d ./certs/*/</div>
         <h2 id="certsHeading" class="section-title">CERTIFICATIONS &amp; ACHIEVEMENTS</h2>
       </div>
 
-      <div class="filter-bar cert-filter-bar reveal" role="group" aria-label="Filter certifications by type">
-        <span class="filter-label">--type=</span>
-        <button type="button" class="filter-btn cert-filter-btn is-active" data-cert-filter="all">all</button>
-        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="tech">tech</button>
-        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="research">research</button>
-        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="sports">sports</button>
-      </div>
+      <div class="cert-decks reveal" id="certDecks">
+        <!-- sports/ photo deck -->
+        <button type="button" class="cert-deck" data-open-deck="sports" aria-label="Open sports certificates gallery (5 files)">
+          <div class="deck-stage deck-stage-photos" aria-hidden="true">
+            <img src="assets/certificates/dprd2.png" alt="" class="deck-card deck-card-back" width="220" height="156" loading="lazy">
+            <img src="assets/certificates/dprd1.png" alt="" class="deck-card deck-card-mid" width="220" height="156" loading="lazy">
+            <img src="assets/certificates/unesa1.jpg" alt="" class="deck-card deck-card-front" width="220" height="156" loading="lazy">
+          </div>
+          <div class="deck-meta">
+            <div class="deck-title-row">
+              <span class="deck-name">sports/</span>
+              <span class="deck-sep">·</span>
+              <span class="deck-count">5 files</span>
+            </div>
+            <div class="deck-sub">Karate championships (2021–2024)</div>
+          </div>
+          <ul class="sr-only">
+            <li>International Karate UNESA Rector Cup 2 — Juara 1 Kumite (Universitas Negeri Surabaya, 2024)</li>
+            <li>Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite (DPRD Kota Malang, 2023)</li>
+            <li>Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata (DPRD Kota Malang, 2023)</li>
+            <li>Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1 (Dinas Pendidikan Kota Batu, 2022)</li>
+            <li>Piala Ketua Pengprov — Juara 3 Kumite (Pengprov INKAI Jawa Timur, 2021)</li>
+          </ul>
+        </button>
 
-      <!-- Static crawlable LinkedIn-style certifications list (enhanced by app.js) -->
-      <div class="certs-list reveal" id="certsList" role="list">
-        <div class="cert-row" role="listitem" data-cert-id="CRT-01" data-category="research">
-          <span class="cert-id">CRT-01</span>
-          <div class="cert-main">
-            <span class="cert-name">Kartika Cyber Hackathon — NusaVision</span>
-            <span class="cert-meta">Kartika Cyber Hackathon <span class="cert-dot">·</span> <span class="cert-year">2026</span></span>
+        <!-- tech/ terminal deck -->
+        <button type="button" class="cert-deck" data-open-deck="tech" aria-label="Open tech certificates list (2 files)">
+          <div class="deck-stage deck-stage-term" aria-hidden="true">
+            <div class="deck-term-card deck-card-back">
+              <span class="deck-term-bar"></span>
+            </div>
+            <div class="deck-term-card deck-card-mid">
+              <span class="deck-term-bar"></span>
+              <span class="deck-term-line"></span>
+            </div>
+            <div class="deck-term-card deck-card-front">
+              <span class="deck-term-glyph">&gt;_</span>
+              <span class="deck-term-tag">TECH_AWARDS.log</span>
+            </div>
           </div>
-          <div class="cert-proof">
-            <a href="https://www.linkedin.com/in/raffa-danendra/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>
+          <div class="deck-meta">
+            <div class="deck-title-row">
+              <span class="deck-name">tech/</span>
+              <span class="deck-sep">·</span>
+              <span class="deck-count">2 files</span>
+            </div>
+            <div class="deck-sub">Hackathon &amp; hardware awards (2025–2026)</div>
           </div>
-        </div>
+          <ul class="sr-only">
+            <li>Kartika Cyber Hackathon — NusaVision (Kartika Cyber Hackathon, 2026)</li>
+            <li>Best-in-Cohort — IoT Sign-Language Glove (SMAN 01 Batu, 2025)</li>
+          </ul>
+        </button>
 
-        <div class="cert-row" role="listitem" data-cert-id="CRT-02" data-category="tech">
-          <span class="cert-id">CRT-02</span>
-          <div class="cert-main">
-            <span class="cert-name">Best-in-Cohort — IoT Sign-Language Glove</span>
-            <span class="cert-meta">SMAN 01 Batu <span class="cert-dot">·</span> <span class="cert-year">2025</span></span>
+        <!-- research/ terminal deck -->
+        <button type="button" class="cert-deck" data-open-deck="research" aria-label="Open research certificates list (2 files)">
+          <div class="deck-stage deck-stage-term" aria-hidden="true">
+            <div class="deck-term-card deck-card-back">
+              <span class="deck-term-bar"></span>
+            </div>
+            <div class="deck-term-card deck-card-mid">
+              <span class="deck-term-bar"></span>
+              <span class="deck-term-line"></span>
+            </div>
+            <div class="deck-term-card deck-card-front">
+              <span class="deck-term-glyph">#/</span>
+              <span class="deck-term-tag">RESEARCH.log</span>
+            </div>
           </div>
-          <div class="cert-proof">
-            <a href="https://www.linkedin.com/in/raffa-danendra/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>
+          <div class="deck-meta">
+            <div class="deck-title-row">
+              <span class="deck-name">research/</span>
+              <span class="deck-sep">·</span>
+              <span class="deck-count">2 files</span>
+            </div>
+            <div class="deck-sub">Security research &amp; proposal (2025–2026)</div>
           </div>
-        </div>
-
-        <div class="cert-row" role="listitem" data-cert-id="CRT-03" data-category="sports">
-          <span class="cert-id">CRT-03</span>
-          <div class="cert-main">
-            <span class="cert-name">International Karate UNESA Rector Cup 2 — Juara 1 Kumite</span>
-            <span class="cert-meta">Universitas Negeri Surabaya (UNESA) <span class="cert-dot">·</span> <span class="cert-year">2024</span></span>
-            <span class="cert-cred">ID: 40/PB-FORKI/III/2024</span>
-          </div>
-          <div class="cert-proof">
-            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/unesa1.jpg" data-lb-cap="International Karate UNESA Rector Cup 2 — Juara 1 Kumite · Universitas Negeri Surabaya (UNESA) · 2024 · ID: 40/PB-FORKI/III/2024" aria-label="View International Karate UNESA Rector Cup 2 certificate">
-              <img src="assets/certificates/unesa1.jpg" alt="International Karate UNESA Rector Cup 2 — Juara 1 Kumite" class="cert-thumb-img" width="72" height="52" loading="lazy">
-            </button>
-          </div>
-        </div>
-
-        <div class="cert-row" role="listitem" data-cert-id="CRT-04" data-category="research">
-          <span class="cert-id">CRT-04</span>
-          <div class="cert-main">
-            <span class="cert-name">OPSI Research — X:PLOIT</span>
-            <span class="cert-meta">OPSI / Kemendikbud <span class="cert-dot">·</span> <span class="cert-year">2025</span></span>
-          </div>
-          <div class="cert-proof">
-            <a href="https://www.linkedin.com/in/raffa-danendra/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>
-          </div>
-        </div>
-
-        <div class="cert-row" role="listitem" data-cert-id="CRT-05" data-category="research">
-          <span class="cert-id">CRT-05</span>
-          <div class="cert-main">
-            <span class="cert-name">PKM-GFT — HydroGrid</span>
-            <span class="cert-meta">Politeknik Negeri Malang <span class="cert-dot">·</span> <span class="cert-year">2026</span></span>
-          </div>
-          <div class="cert-proof">
-            <span class="cert-archived">archived</span>
-          </div>
-        </div>
-
-        <div class="cert-row" role="listitem" data-cert-id="CRT-06" data-category="sports">
-          <span class="cert-id">CRT-06</span>
-          <div class="cert-main">
-            <span class="cert-name">Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite</span>
-            <span class="cert-meta">DPRD Kota Malang <span class="cert-dot">·</span> <span class="cert-year">2023</span></span>
-            <span class="cert-cred">ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023</span>
-          </div>
-          <div class="cert-proof">
-            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/dprd1.png" data-lb-cap="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite · DPRD Kota Malang · 2023 · ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023" aria-label="View Piala Kemerdekaan RI DPRD Malang Juara 2 Kumite certificate">
-              <img src="assets/certificates/dprd1.png" alt="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite" class="cert-thumb-img" width="72" height="52" loading="lazy">
-            </button>
-          </div>
-        </div>
-
-        <div class="cert-row" role="listitem" data-cert-id="CRT-07" data-category="sports">
-          <span class="cert-id">CRT-07</span>
-          <div class="cert-main">
-            <span class="cert-name">Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata</span>
-            <span class="cert-meta">DPRD Kota Malang <span class="cert-dot">·</span> <span class="cert-year">2023</span></span>
-            <span class="cert-cred">ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023</span>
-          </div>
-          <div class="cert-proof">
-            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/dprd2.png" data-lb-cap="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata · DPRD Kota Malang · 2023 · ID: 36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023" aria-label="View Piala Kemerdekaan RI DPRD Malang Juara 3 Kata certificate">
-              <img src="assets/certificates/dprd2.png" alt="Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata" class="cert-thumb-img" width="72" height="52" loading="lazy">
-            </button>
-          </div>
-        </div>
-
-        <div class="cert-row" role="listitem" data-cert-id="CRT-08" data-category="sports">
-          <span class="cert-id">CRT-08</span>
-          <div class="cert-main">
-            <span class="cert-name">Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1</span>
-            <span class="cert-meta">Dinas Pendidikan Kota Batu <span class="cert-dot">·</span> <span class="cert-year">2022</span></span>
-            <span class="cert-cred">ID: 002.6/8276/422.101/2022</span>
-          </div>
-          <div class="cert-proof">
-            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/o2sn.jpeg" data-lb-cap="Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1 · Dinas Pendidikan Kota Batu · 2022 · ID: 002.6/8276/422.101/2022" aria-label="View O2SN Harapan 1 certificate">
-              <img src="assets/certificates/o2sn.jpeg" alt="Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1" class="cert-thumb-img" width="72" height="52" loading="lazy">
-            </button>
-          </div>
-        </div>
-
-        <div class="cert-row" role="listitem" data-cert-id="CRT-09" data-category="sports">
-          <span class="cert-id">CRT-09</span>
-          <div class="cert-main">
-            <span class="cert-name">Piala Ketua Pengprov — Juara 3 Kumite</span>
-            <span class="cert-meta">Pengprov INKAI Jawa Timur <span class="cert-dot">·</span> <span class="cert-year">2021</span></span>
-          </div>
-          <div class="cert-proof">
-            <button type="button" class="cert-thumb-btn" data-lb-src="assets/certificates/pengprov.jpeg" data-lb-cap="Piala Ketua Pengprov — Juara 3 Kumite · Pengprov INKAI Jawa Timur · 2021" aria-label="View Piala Ketua Pengprov Juara 3 Kumite certificate">
-              <img src="assets/certificates/pengprov.jpeg" alt="Piala Ketua Pengprov — Juara 3 Kumite" class="cert-thumb-img" width="72" height="52" loading="lazy">
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="certs-toggle-wrap reveal">
-        <button type="button" class="cert-toggle-btn" id="certsToggleBtn" aria-expanded="false" hidden>[ show all (9) ↓ ]</button>
+          <ul class="sr-only">
+            <li>OPSI Research — X:PLOIT (OPSI / Kemendikbud, 2025)</li>
+            <li>PKM-GFT — HydroGrid (Politeknik Negeri Malang, 2026)</li>
+          </ul>
+        </button>
       </div>
     </section>
 
@@ -561,8 +517,32 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image Lightbox" hidden>
+  <!-- Certificate Category List Modal (tech/ & research/) -->
+  <div class="cli-modal" id="certListModal" role="dialog" aria-modal="true" aria-labelledby="certListModalTitle" hidden>
+    <div class="cli-modal-backdrop" data-close-cert-modal></div>
+    <div class="modal-readme-shell cert-modal-shell">
+      <div class="modal-readme-closebar">
+        <span class="modal-close-hint">esc / click outside to close</span>
+        <button type="button" class="modal-close-x" id="certListCloseBtn" aria-label="Close certificate category">[×]</button>
+      </div>
+      <div class="readme-card">
+        <div class="readme-topbar">
+          <div class="readme-path">
+            <span class="readme-dollar">$</span>
+            <span id="certListModalPath">ls ./certs/</span>
+          </div>
+          <span class="readme-mode" id="certListModalCount">0 files</span>
+        </div>
+        <div class="readme-body">
+          <h3 class="readme-title" id="certListModalTitle">Certificates</h3>
+          <div class="cert-modal-list" id="certListModalBody" role="list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal (supports single image & sports/ stack gallery viewer) -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Certificate Gallery Viewer" hidden>
     <div class="lightbox-backdrop" data-close-lightbox></div>
     <div class="lightbox-box">
       <div class="modal-topbar">
@@ -572,11 +552,22 @@
       <div class="lightbox-wrap">
         <img src="" alt="" id="lightboxImg" class="lightbox-img">
       </div>
+      <div class="lightbox-meta" id="lightboxMeta" hidden>
+        <div class="lb-title" id="lightboxTitle"></div>
+        <div class="lb-sub" id="lightboxSub"></div>
+        <div class="lb-cred" id="lightboxCred" hidden></div>
+      </div>
+      <div class="lightbox-nav" id="lightboxNav" hidden>
+        <button type="button" class="lb-nav-btn" id="lbPrevBtn" aria-label="Previous certificate">← prev</button>
+        <span class="lb-counter" id="lbCounter">1 / 1</span>
+        <button type="button" class="lb-nav-btn" id="lbNextBtn" aria-label="Next certificate">next →</button>
+      </div>
+      <div class="lightbox-thumbs" id="lightboxThumbs" hidden></div>
     </div>
   </div>
 
   <div class="cli-toast" id="cliToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

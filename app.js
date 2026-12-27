@@ -1,6 +1,6 @@
 /* ==========================================================================
-   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v8)
-   Progressive Enhancement over Static HTML • Unified Cert List • Scroll HUD
+   4ASEC // VINTAGE CLI PORTFOLIO ENGINE (v9)
+   Progressive Enhancement over Static HTML • Stacked Cert Decks • Gallery Viewer
    ========================================================================== */
 
 (function () {
@@ -148,100 +148,115 @@
    * Drop Karate/competition certificate scans into `assets/certificates/`
    * and add `{ src: "assets/certificates/file.jpg", caption: "Title" }` here.
    */
-  const CERTIFICATIONS = [
-    {
-      id: "CRT-01",
-      title: "Kartika Cyber Hackathon — NusaVision",
-      issuer: "Kartika Cyber Hackathon",
-      year: "2026",
-      category: "research",
-      proofType: "linkedin",
-      proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
+  const CERT_DECKS = {
+    sports: {
+      label: "sports/",
+      title: "Karate Championships & O2SN",
+      type: "gallery",
+      items: [
+        {
+          id: "CRT-01",
+          title: "International Karate UNESA Rector Cup 2 — Juara 1 Kumite",
+          issuer: "Universitas Negeri Surabaya (UNESA)",
+          year: "2024",
+          credentialId: "40/PB-FORKI/III/2024",
+          proofType: "image",
+          proofUrl: "assets/certificates/unesa1.jpg"
+        },
+        {
+          id: "CRT-02",
+          title: "Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite",
+          issuer: "DPRD Kota Malang",
+          year: "2023",
+          credentialId: "36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023",
+          proofType: "image",
+          proofUrl: "assets/certificates/dprd1.png"
+        },
+        {
+          id: "CRT-03",
+          title: "Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata",
+          issuer: "DPRD Kota Malang",
+          year: "2023",
+          credentialId: "36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023",
+          proofType: "image",
+          proofUrl: "assets/certificates/dprd2.png"
+        },
+        {
+          id: "CRT-04",
+          title: "Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1",
+          issuer: "Dinas Pendidikan Kota Batu",
+          year: "2022",
+          credentialId: "002.6/8276/422.101/2022",
+          proofType: "image",
+          proofUrl: "assets/certificates/o2sn.jpeg"
+        },
+        {
+          id: "CRT-05",
+          title: "Piala Ketua Pengprov — Juara 3 Kumite",
+          issuer: "Pengprov INKAI Jawa Timur",
+          year: "2021",
+          proofType: "image",
+          proofUrl: "assets/certificates/pengprov.jpeg"
+        }
+      ]
     },
-    {
-      id: "CRT-02",
-      title: "Best-in-Cohort — IoT Sign-Language Glove",
-      issuer: "SMAN 01 Batu",
-      year: "2025",
-      category: "tech",
-      proofType: "linkedin",
-      proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
+    tech: {
+      label: "tech/",
+      title: "Hackathon & Hardware Awards",
+      type: "list",
+      items: [
+        {
+          id: "CRT-06",
+          title: "Kartika Cyber Hackathon — NusaVision",
+          issuer: "Kartika Cyber Hackathon",
+          year: "2026",
+          proofType: "linkedin",
+          proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
+        },
+        {
+          id: "CRT-07",
+          title: "Best-in-Cohort — IoT Sign-Language Glove",
+          issuer: "SMAN 01 Batu",
+          year: "2025",
+          proofType: "linkedin",
+          proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
+        }
+      ]
     },
-    {
-      id: "CRT-03",
-      title: "International Karate UNESA Rector Cup 2 — Juara 1 Kumite",
-      issuer: "Universitas Negeri Surabaya (UNESA)",
-      year: "2024",
-      category: "sports",
-      credentialId: "40/PB-FORKI/III/2024",
-      proofType: "image",
-      proofUrl: "assets/certificates/unesa1.jpg"
-    },
-    {
-      id: "CRT-04",
-      title: "OPSI Research — X:PLOIT",
-      issuer: "OPSI / Kemendikbud",
-      year: "2025",
-      category: "research",
-      proofType: "linkedin",
-      proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
-    },
-    {
-      id: "CRT-05",
-      title: "PKM-GFT — HydroGrid",
-      issuer: "Politeknik Negeri Malang",
-      year: "2026",
-      category: "research",
-      proofType: "none",
-      proofUrl: ""
-    },
-    {
-      id: "CRT-06",
-      title: "Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 2 Kumite",
-      issuer: "DPRD Kota Malang",
-      year: "2023",
-      category: "sports",
-      credentialId: "36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023",
-      proofType: "image",
-      proofUrl: "assets/certificates/dprd1.png"
-    },
-    {
-      id: "CRT-07",
-      title: "Piala Kemerdekaan RI - Ketua DPRD Malang — Juara 3 Kata",
-      issuer: "DPRD Kota Malang",
-      year: "2023",
-      category: "sports",
-      credentialId: "36/P.KEJ/KRT/P.K./KETUA-DPRD/OKT/2023",
-      proofType: "image",
-      proofUrl: "assets/certificates/dprd2.png"
-    },
-    {
-      id: "CRT-08",
-      title: "Olimpiade Olahraga Siswa Nasional (O2SN) — Harapan 1",
-      issuer: "Dinas Pendidikan Kota Batu",
-      year: "2022",
-      category: "sports",
-      credentialId: "002.6/8276/422.101/2022",
-      proofType: "image",
-      proofUrl: "assets/certificates/o2sn.jpeg"
-    },
-    {
-      id: "CRT-09",
-      title: "Piala Ketua Pengprov — Juara 3 Kumite",
-      issuer: "Pengprov INKAI Jawa Timur",
-      year: "2021",
-      category: "sports",
-      proofType: "image",
-      proofUrl: "assets/certificates/pengprov.jpeg"
+    research: {
+      label: "research/",
+      title: "Security Research & Proposal",
+      type: "list",
+      items: [
+        {
+          id: "CRT-08",
+          title: "OPSI Research — X:PLOIT",
+          issuer: "OPSI / Kemendikbud",
+          year: "2025",
+          proofType: "linkedin",
+          proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
+        },
+        {
+          id: "CRT-09",
+          title: "PKM-GFT — HydroGrid",
+          issuer: "Politeknik Negeri Malang",
+          year: "2026",
+          proofType: "none",
+          proofUrl: ""
+        }
+      ]
     }
-  ];
-  const CERTS_INITIAL_VISIBLE = 4;
+  };
 
   const treeGroups = document.querySelectorAll("#projectsList .tree-group");
   const filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
-  const certsList = document.getElementById("certsList");
-  const certFilterBtns = document.querySelectorAll(".cert-filter-btn[data-cert-filter]");
-  const certsToggleBtn = document.getElementById("certsToggleBtn");
+  const certDeckBtns = document.querySelectorAll("[data-open-deck]");
+  const certListModal = document.getElementById("certListModal");
+  const certListModalPath = document.getElementById("certListModalPath");
+  const certListModalCount = document.getElementById("certListModalCount");
+  const certListModalTitle = document.getElementById("certListModalTitle");
+  const certListModalBody = document.getElementById("certListModalBody");
+  const certListCloseBtn = document.getElementById("certListCloseBtn");
   const scrollProgress = document.getElementById("scrollProgress");
   const navLinks = document.querySelectorAll(".cli-nav-link");
   const gitGraph = document.getElementById("gitGraph");
@@ -259,12 +274,24 @@
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
   const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  const lightboxMeta = document.getElementById("lightboxMeta");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxSub = document.getElementById("lightboxSub");
+  const lightboxCred = document.getElementById("lightboxCred");
+  const lightboxNav = document.getElementById("lightboxNav");
+  const lbPrevBtn = document.getElementById("lbPrevBtn");
+  const lbNextBtn = document.getElementById("lbNextBtn");
+  const lbCounter = document.getElementById("lbCounter");
+  const lightboxThumbs = document.getElementById("lightboxThumbs");
 
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const cliToast = document.getElementById("cliToast");
 
   let toastTimer = null;
   let lastTriggerEl = null;
+  let activeGalleryItems = [];
+  let activeGalleryIndex = 0;
+  let activeGalleryLabel = "";
 
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -359,84 +386,63 @@
     });
   });
 
-  // Unified LinkedIn-style Certifications List (static HTML enhanced with filter + show all)
-  let activeCertFilter = "all";
-  let certsExpanded = false;
-
-  function certFullCaption(item) {
-    const parts = [item.title, item.issuer, item.year];
-    if (item.credentialId) parts.push(`ID: ${item.credentialId}`);
-    return parts.join(" · ");
-  }
-
-  function applyCertState(animate) {
-    if (!certsList) return;
-    const rows = Array.from(certsList.querySelectorAll(".cert-row"));
-    const matchingRows = rows.filter((row) => {
-      const cat = row.getAttribute("data-category") || "";
-      return activeCertFilter === "all" || cat === activeCertFilter;
-    });
-
-    const isCapped = activeCertFilter === "all" && !certsExpanded;
-    const visibleSet = new Set(
-      isCapped ? matchingRows.slice(0, CERTS_INITIAL_VISIBLE) : matchingRows
-    );
-
-    rows.forEach((row) => {
-      const wasHidden = row.hidden;
-      const shouldShow = visibleSet.has(row);
-      row.hidden = !shouldShow;
-      row.classList.remove("is-entering");
-      if (shouldShow && animate && !prefersReducedMotion && (wasHidden || activeCertFilter !== "all")) {
-        void row.offsetWidth;
-        row.classList.add("is-entering");
-      }
-    });
-
-    if (certsToggleBtn) {
-      if (activeCertFilter === "all" && matchingRows.length > CERTS_INITIAL_VISIBLE) {
-        certsToggleBtn.hidden = false;
-        certsToggleBtn.setAttribute("aria-expanded", String(certsExpanded));
-        certsToggleBtn.textContent = certsExpanded
-          ? "[ show less ↑ ]"
-          : `[ show all (${matchingRows.length}) ↓ ]`;
+  // Bind stacked category decks (sports/ -> gallery viewer, tech/ & research/ -> modal list)
+  certDeckBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-open-deck");
+      const deck = CERT_DECKS[key];
+      if (!deck) return;
+      lastTriggerEl = btn;
+      if (deck.type === "gallery") {
+        openGalleryLightbox(deck.items, 0, deck.label);
       } else {
-        certsToggleBtn.hidden = true;
+        openCertListModal(deck);
       }
-    }
+    });
+  });
+
+  function openCertListModal(deck) {
+    if (!certListModal || !certListModalBody) return;
+    if (certListModalPath) certListModalPath.textContent = `ls ./certs/${deck.label}`;
+    if (certListModalCount) certListModalCount.textContent = `${deck.items.length} files`;
+    if (certListModalTitle) certListModalTitle.textContent = deck.title;
+
+    certListModalBody.innerHTML = deck.items
+      .map((item) => {
+        let proofHtml = `<span class="cert-archived">archived</span>`;
+        if (item.proofType === "linkedin" && item.proofUrl) {
+          proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>`;
+        } else if (item.proofType === "link" && item.proofUrl) {
+          proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[view pdf ↗]</a>`;
+        }
+        return `
+          <div class="cert-modal-row" role="listitem">
+            <div class="cert-modal-main">
+              <div class="cert-modal-title">${escapeHtml(item.title)}</div>
+              <div class="cert-modal-sub">${escapeHtml(item.issuer)} · <span class="cert-modal-year">${escapeHtml(item.year)}</span></div>
+              ${item.credentialId ? `<div class="cert-cred">ID: ${escapeHtml(item.credentialId)}</div>` : ""}
+            </div>
+            <div class="cert-proof">${proofHtml}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    certListModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (certListCloseBtn) certListCloseBtn.focus();
   }
 
-  if (certsList) {
-    // Sync lightbox captions from CERTIFICATIONS schema & bind clicks
-    const certById = new Map(CERTIFICATIONS.map((c) => [c.id, c]));
-    certsList.querySelectorAll(".cert-thumb-btn[data-lb-src]").forEach((btn) => {
-      const row = btn.closest(".cert-row");
-      const entry = row ? certById.get(row.getAttribute("data-cert-id")) : null;
-      const cap = entry ? certFullCaption(entry) : btn.getAttribute("data-lb-cap") || "certificate";
-      btn.setAttribute("data-lb-cap", cap);
-      btn.addEventListener("click", () => {
-        lastTriggerEl = btn;
-        openLightbox(btn.getAttribute("data-lb-src"), cap);
-      });
-    });
-
-    certFilterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCertFilter = btn.getAttribute("data-cert-filter") || "all";
-        certFilterBtns.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        applyCertState(true);
-      });
-    });
-
-    if (certsToggleBtn) {
-      certsToggleBtn.addEventListener("click", () => {
-        certsExpanded = !certsExpanded;
-        applyCertState(true);
-      });
+  function closeCertListModal() {
+    if (!certListModal || certListModal.hidden) return;
+    certListModal.hidden = true;
+    if ((!projectModal || projectModal.hidden) && (!lightboxModal || lightboxModal.hidden)) {
+      document.body.style.overflow = "";
     }
-
-    applyCertState(false);
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
   }
 
   function openProjectModal(slug) {
@@ -530,21 +536,98 @@
     }
   }
 
-  function openLightbox(src, caption) {
-    if (!lightboxModal || !src) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = caption || "Preview";
-    lightboxCaption.textContent = caption || "preview";
+  function renderGallerySlide() {
+    if (!activeGalleryItems.length) return;
+    const item = activeGalleryItems[activeGalleryIndex];
+    lightboxImg.src = item.proofUrl;
+    lightboxImg.alt = `${item.title} (${item.year})`;
+    lightboxCaption.textContent = `./certs/${activeGalleryLabel}${item.proofUrl.split("/").pop()}`;
+
+    if (lightboxMeta) {
+      lightboxMeta.hidden = false;
+      if (lightboxTitle) lightboxTitle.textContent = item.title;
+      if (lightboxSub) lightboxSub.textContent = `${item.issuer} · ${item.year}`;
+      if (lightboxCred) {
+        if (item.credentialId) {
+          lightboxCred.hidden = false;
+          lightboxCred.textContent = `ID: ${item.credentialId}`;
+        } else {
+          lightboxCred.hidden = true;
+          lightboxCred.textContent = "";
+        }
+      }
+    }
+
+    if (lightboxNav) {
+      lightboxNav.hidden = activeGalleryItems.length <= 1;
+      if (lbCounter) lbCounter.textContent = `${activeGalleryIndex + 1} / ${activeGalleryItems.length}`;
+    }
+
+    if (lightboxThumbs) {
+      lightboxThumbs.querySelectorAll(".lb-thumb-btn").forEach((tb, idx) => {
+        tb.classList.toggle("is-active", idx === activeGalleryIndex);
+        tb.setAttribute("aria-current", idx === activeGalleryIndex ? "true" : "false");
+      });
+    }
+  }
+
+  function openGalleryLightbox(items, startIndex, label) {
+    if (!lightboxModal || !Array.isArray(items) || !items.length) return;
+    activeGalleryItems = items;
+    activeGalleryIndex = Math.max(0, Math.min(items.length - 1, startIndex || 0));
+    activeGalleryLabel = label || "";
+
+    if (lightboxThumbs) {
+      if (items.length > 1) {
+        lightboxThumbs.hidden = false;
+        lightboxThumbs.innerHTML = items
+          .map(
+            (it, idx) => `
+              <button type="button" class="lb-thumb-btn${idx === activeGalleryIndex ? " is-active" : ""}" data-lb-idx="${idx}" aria-label="View certificate ${idx + 1}: ${escapeHtml(it.title)}">
+                <img src="${escapeHtml(it.proofUrl)}" alt="" loading="lazy">
+              </button>
+            `
+          )
+          .join("");
+        lightboxThumbs.querySelectorAll(".lb-thumb-btn").forEach((tb) => {
+          tb.addEventListener("click", () => {
+            activeGalleryIndex = Number(tb.getAttribute("data-lb-idx")) || 0;
+            renderGallerySlide();
+          });
+        });
+      } else {
+        lightboxThumbs.hidden = true;
+        lightboxThumbs.innerHTML = "";
+      }
+    }
+
+    renderGallerySlide();
     lightboxModal.hidden = false;
     document.body.style.overflow = "hidden";
-    lightboxCloseBtn.focus();
+    if (lightboxCloseBtn) lightboxCloseBtn.focus();
+  }
+
+  function stepGallery(delta) {
+    if (activeGalleryItems.length <= 1) return;
+    activeGalleryIndex = (activeGalleryIndex + delta + activeGalleryItems.length) % activeGalleryItems.length;
+    renderGallerySlide();
   }
 
   function closeLightbox() {
     if (!lightboxModal || lightboxModal.hidden) return;
     lightboxModal.hidden = true;
     lightboxImg.src = "";
-    if (!projectModal || projectModal.hidden) document.body.style.overflow = "";
+    activeGalleryItems = [];
+    activeGalleryIndex = 0;
+    if (lightboxMeta) lightboxMeta.hidden = true;
+    if (lightboxNav) lightboxNav.hidden = true;
+    if (lightboxThumbs) {
+      lightboxThumbs.hidden = true;
+      lightboxThumbs.innerHTML = "";
+    }
+    if ((!projectModal || projectModal.hidden) && (!certListModal || certListModal.hidden)) {
+      document.body.style.overflow = "";
+    }
     if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
       lastTriggerEl.focus();
       lastTriggerEl = null;
@@ -553,12 +636,22 @@
 
   document.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeProjectModal));
   if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProjectModal);
+  document.querySelectorAll("[data-close-cert-modal]").forEach((el) => el.addEventListener("click", closeCertListModal));
+  if (certListCloseBtn) certListCloseBtn.addEventListener("click", closeCertListModal);
   document.querySelectorAll("[data-close-lightbox]").forEach((el) => el.addEventListener("click", closeLightbox));
   if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+  if (lbPrevBtn) lbPrevBtn.addEventListener("click", () => stepGallery(-1));
+  if (lbNextBtn) lbNextBtn.addEventListener("click", () => stepGallery(1));
 
   window.addEventListener("keydown", (e) => {
+    if (lightboxModal && !lightboxModal.hidden) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepGallery(-1);
+      else if (e.key === "ArrowRight") stepGallery(1);
+      return;
+    }
     if (e.key === "Escape") {
-      if (lightboxModal && !lightboxModal.hidden) closeLightbox();
+      if (certListModal && !certListModal.hidden) closeCertListModal();
       else if (projectModal && !projectModal.hidden) closeProjectModal();
     }
   });
