@@ -125,6 +125,30 @@
       images: [],
       screenshots: []
     },
+    outsider: {
+      id: "07",
+      slug: "outsider",
+      group: "software-cli",
+      status: "live",
+      role: "Co-Developer (with Davin Varian Ikhbar)",
+      category: "Festival Jatim Arek AI 2025",
+      year: "2025",
+      title: "OUTSIDER.py",
+      blueprint: "Python Stdlib · 3 Story Routes · Moral/Clue Stats · ANSI UI",
+      stack: ["Python", "ANSI Escape Codes", "JSON Save", "CLI"],
+      overview:
+        "Interactive Python CLI branching-narrative game built by Muhammad Raffa Danendra (4asec) and Davin Varian Ikhbar (team Lovebird-GPU-RTX-6767-UHD, SMAN 01 Batu) for Festival Jatim Arek AI 2025 (21 Nov 2025). Passed city-level selection.",
+      arch: [
+        "3,507-line pure Python standard-library build with zero external dependencies.",
+        "3 branching routes (firdaus_path, alex_path, neutral_path) driven by moral and clue stats leading to multiple endings.",
+        "Centered responsive dialog boxes, textwrap narration, ASCII portraits/scenes, ANSI color-coding, and JSON save/load."
+      ],
+      metrics: "Festival Jatim Arek AI 2025 (LOMBA TIK MURID JAWA TIMUR 2025) — Passed city-level selection.",
+      repo: "https://github.com/4asec/Lovebird-GPU-RTX-6767-UHD",
+      demoUrl: "http://www.youtube.com/watch?v=k9v-ST_662k",
+      images: [],
+      screenshots: []
+    },
     "sign-glove": {
       id: "06",
       slug: "sign-glove",
@@ -661,6 +685,11 @@
             <a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="readme-btn">
               → ./open --github
             </a>
+            ${
+              p.demoUrl
+                ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[demo video ↗]</a>`
+                : ""
+            }
             ${
               p.reportUrl
                 ? `<a href="${escapeHtml(p.reportUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[report pdf ↗]</a>`
