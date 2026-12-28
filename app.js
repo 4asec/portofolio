@@ -147,7 +147,13 @@
       repo: "https://github.com/4asec/Lovebird-GPU-RTX-6767-UHD",
       demoUrl: "http://www.youtube.com/watch?v=k9v-ST_662k",
       images: [],
-      screenshots: []
+      screenshots: [
+        {
+          src: "assets/projects/outsider/preview.png",
+          caption: "Title & Menu Screen",
+          desc: "Real ANSI terminal startup menu with block ASCII logo, color-coded prompts, and JSON save indicator."
+        }
+      ]
     },
     "sign-glove": {
       id: "06",
