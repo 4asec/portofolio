@@ -144,9 +144,26 @@
         "Low-cost ergonomic build utilizing accessible off-the-shelf embedded hardware."
       ],
       metrics: "Awarded Best-in-Cohort Hardware Engineering Project at SMAN 01 Batu.",
-      repo: "https://github.com/4asec",
+      repo: "https://github.com/4asec/GestureGlove",
+      reportUrl: "assets/projects/sign-glove/gestureglove-report.pdf",
       images: [],
-      screenshots: []
+      screenshots: [
+        {
+          src: "assets/projects/sign-glove/hardware_prototype.jpg",
+          caption: "Prototype",
+          desc: "Arduino Nano & multi-finger flex-sensor circuit prototype."
+        },
+        {
+          src: "assets/projects/sign-glove/hardware_led_active.jpg",
+          caption: "LED Active Test",
+          desc: "Active LED output testing driven by calibrated gesture thresholds."
+        },
+        {
+          src: "assets/projects/sign-glove/together.jpg",
+          caption: "Team & Prototype",
+          desc: "Team documentation with the finished GestureGlove build."
+        }
+      ]
     }
   };
 
@@ -168,6 +185,15 @@
           credentialId: "40/PB-FORKI/III/2024",
           proofType: "image",
           proofUrl: "assets/certificates/sports/unesa1.jpg"
+        },
+        {
+          id: "CRT-01B",
+          title: "Medal Moment — UNESA Rector Cup 2",
+          issuer: "Universitas Negeri Surabaya (UNESA)",
+          year: "2024",
+          credentialId: "40/PB-FORKI/III/2024",
+          proofType: "image",
+          proofUrl: "assets/certificates/sports/unesa-medal.jpeg"
         },
         {
           id: "CRT-02",
@@ -233,11 +259,20 @@
         },
         {
           id: "CRT-07",
+          slug: "kartika-cyber-hackathon-2026",
           title: "Kartika Cyber Hackathon — NusaVision",
-          issuer: "Kartika Cyber Hackathon",
+          issuer: "PUSSIBERAD TNI AD & CODEPOLITAN",
           year: "2026",
-          proofType: "linkedin",
-          proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
+          credentialId: "CPCP-CM/2026/XI/0136",
+          desc: "Participated with team Bhuwawiw in Kartika Cyber Hackathon 2026 (24 November 2026) organized by PUSSIBERAD TNI AD and CODEPOLITAN. Built NusaVision, a multi-agent passive OSINT and threat-intelligence dashboard with interactive entity-graph visualization.",
+          proofType: "event",
+          pdfUrl: "assets/certificates/tech/kartika-cyber-hackathon-2026/certificate.pdf",
+          media: [
+            { src: "assets/certificates/tech/kartika-cyber-hackathon-2026/01-cert.jpg", caption: "Certificate" },
+            { src: "assets/certificates/tech/kartika-cyber-hackathon-2026/page-awal.png", caption: "Landing Page — NusaVision" },
+            { src: "assets/certificates/tech/kartika-cyber-hackathon-2026/dashboard.png", caption: "Threat Dashboard" },
+            { src: "assets/certificates/tech/kartika-cyber-hackathon-2026/graph-board.png", caption: "Graph Board" }
+          ]
         },
         {
           id: "CRT-08",
@@ -245,7 +280,8 @@
           issuer: "SMAN 01 Batu",
           year: "2025",
           proofType: "linkedin",
-          proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/"
+          proofUrl: "https://www.linkedin.com/in/raffa-danendra/details/certifications/",
+          reportUrl: "assets/projects/sign-glove/gestureglove-report.pdf"
         }
       ]
     },
@@ -443,6 +479,23 @@
     });
   });
 
+  // Bind timeline SMAN 01 Batu slots (GestureGlove project modal & UNESA medal slide)
+  document.querySelectorAll("[data-open-project-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      lastTriggerEl = btn;
+      openProjectModal(btn.getAttribute("data-open-project-modal"));
+    });
+  });
+  document.querySelectorAll("[data-open-sports-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-open-sports-idx")) || 0;
+      const deck = CERT_DECKS.sports;
+      if (!deck) return;
+      lastTriggerEl = btn;
+      openGalleryLightbox(deck.items, idx, deck.label);
+    });
+  });
+
   // Bind stacked category decks (sports/ -> gallery viewer, tech/ & research/ -> modal list)
   certDeckBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -471,6 +524,9 @@
           proofHtml = `<button type="button" class="cert-event-btn" data-open-event="${idx}">[open gallery (${item.media.length}) →]</button>`;
         } else if (item.proofType === "linkedin" && item.proofUrl) {
           proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>`;
+          if (item.reportUrl) {
+            proofHtml += ` <a href="${escapeHtml(item.reportUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[report pdf ↗]</a>`;
+          }
         } else if (item.proofType === "link" && item.proofUrl) {
           proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[view pdf ↗]</a>`;
         }
@@ -601,10 +657,15 @@
             <span class="readme-tag">Year: ${escapeHtml(p.year)}</span>
           </div>
 
-          <div class="modal-actions" style="margin-top:0.25rem;">
+          <div class="modal-actions" style="margin-top:0.25rem;flex-wrap:wrap;">
             <a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="readme-btn">
               → ./open --github
             </a>
+            ${
+              p.reportUrl
+                ? `<a href="${escapeHtml(p.reportUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[report pdf ↗]</a>`
+                : ""
+            }
             <button type="button" class="cli-link-btn" data-close-modal>[close]</button>
           </div>
         </div>
