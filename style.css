@@ -2825,3 +2825,21 @@ body::before {
     filter: none;
   }
 }
+
+/* v19: Wrap Event Viewer links cleanly on mobile + inline gallery link button */
+.lb-head-actions {
+  flex-wrap: wrap;
+}
+
+.lb-repo-link[hidden] {
+  display: none;
+}
+
+.git-inline-btn {
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  padding: 0;
+  cursor: pointer;
+}

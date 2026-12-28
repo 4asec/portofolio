@@ -75,7 +75,7 @@
         "Generates structured analyst briefings with confidence indicators and traceable evidence chains."
       ],
       metrics: "Kartika Cyber Hackathon 2026 — Multi-Agent Defensive Threat Intelligence Prototype.",
-      repo: "https://github.com/4asec",
+      repo: "https://github.com/4asec/NusaVision",
       images: [],
       screenshots: []
     },
@@ -276,6 +276,7 @@
           credentialId: "093/PRG-GSIHMLG/XI/2026",
           desc: "Built ANGKASA, a curated competition & scholarship platform designed to eliminate information overload, during the 48-hour AI mini hackathon (18–19 November 2026) hosted by Garuda Spark Innovation Hub (KOMDIGI RI) with NGALUP.CO and Jagoan Hosting. Awarded Most Creative Prototype after pitching the live prototype to the judges panel.",
           proofType: "event",
+          repoUrl: "https://github.com/4asec/explorAItion",
           liveUrl: "https://angkasa-mauve.vercel.app/",
           pdfUrl: "assets/certificates/tech/explorAItion-hackathon-2026/cert.pdf",
           media: [
@@ -294,8 +295,9 @@
           issuer: "PUSSIBERAD TNI AD & CODEPOLITAN",
           year: "2026",
           credentialId: "CPCP-CM/2026/XI/0136",
-          desc: "Participated with team Bhuwawiw in Kartika Cyber Hackathon 2026 (24 November 2026) organized by PUSSIBERAD TNI AD and CODEPOLITAN. Built NusaVision, a multi-agent passive OSINT and threat-intelligence dashboard with interactive entity-graph visualization.",
+          desc: "Participated with team Bhuwawiw in Kartika Cyber Hackathon 2026 (24 November 2026) organized by PUSSIBERAD TNI AD & CODEPOLITAN. Built NusaVision — a Cognitive Domain Defense Radar powered by a hierarchical Multi-Agent AI (ACTF) to detect disinformation, botnet/buzzer networks, and opinion polarization.",
           proofType: "event",
+          repoUrl: "https://github.com/4asec/NusaVision",
           pdfUrl: "assets/certificates/tech/kartika-cyber-hackathon-2026/certificate.pdf",
           media: [
             { src: "assets/certificates/tech/kartika-cyber-hackathon-2026/01-cert.jpg", caption: "Certificate" },
@@ -371,6 +373,7 @@
   const lightboxSub = document.getElementById("lightboxSub");
   const lightboxCred = document.getElementById("lightboxCred");
   const lightboxDesc = document.getElementById("lightboxDesc");
+  const lightboxRepoLink = document.getElementById("lightboxRepoLink");
   const lightboxLiveLink = document.getElementById("lightboxLiveLink");
   const lightboxPdfLink = document.getElementById("lightboxPdfLink");
   const lightboxNav = document.getElementById("lightboxNav");
@@ -489,6 +492,7 @@
       year: item.year,
       credentialId: item.credentialId || "",
       desc: item.desc || "",
+      repoUrl: item.repoUrl || "",
       liveUrl: item.liveUrl || "",
       pdfUrl: item.pdfUrl || "",
       proofUrl: m.src
@@ -771,6 +775,15 @@
           lightboxDesc.textContent = "";
         }
       }
+      if (lightboxRepoLink) {
+        if (item.repoUrl) {
+          lightboxRepoLink.hidden = false;
+          lightboxRepoLink.href = item.repoUrl;
+        } else {
+          lightboxRepoLink.hidden = true;
+          lightboxRepoLink.href = "#";
+        }
+      }
       if (lightboxLiveLink) {
         if (item.liveUrl) {
           lightboxLiveLink.hidden = false;
@@ -856,6 +869,10 @@
     if (lightboxDesc) {
       lightboxDesc.hidden = true;
       lightboxDesc.textContent = "";
+    }
+    if (lightboxRepoLink) {
+      lightboxRepoLink.hidden = true;
+      lightboxRepoLink.href = "#";
     }
     if (lightboxLiveLink) {
       lightboxLiveLink.hidden = true;
