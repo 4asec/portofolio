@@ -2614,3 +2614,78 @@ body::before {
     gap: 0.35rem 0.75rem;
   }
 }
+
+/* ==========================================================================
+   Timeline Domain Split, Portrait Framing & Terminal Scroll Reveal (v15)
+   ========================================================================== */
+.git-photo-single {
+  margin-top: 0.9rem;
+  max-width: 340px;
+}
+
+.git-photo-img {
+  filter: saturate(0.65) brightness(0.92);
+  transition: filter 220ms ease;
+}
+
+.git-photo-btn:hover .git-photo-img,
+.git-photo-btn:focus-visible .git-photo-img {
+  filter: none;
+}
+
+.git-photo-img-portrait {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #0d110d;
+}
+
+/* Terminal-native milestone reveal */
+.git-entry.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.git-entry.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes gitDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 255, 65, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
+  }
+}
+
+.git-entry.is-visible .git-dot {
+  animation: gitDotPulse 0.8s ease-out 1;
+}
+
+@media (max-width: 560px) {
+  .git-photo-single {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .git-photo-img {
+    filter: none;
+    transition: none;
+  }
+
+  .git-entry.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .git-entry.is-visible .git-dot {
+    animation: none;
+  }
+}
