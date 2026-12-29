@@ -2843,3 +2843,79 @@ body::before {
   padding: 0;
   cursor: pointer;
 }
+
+/* v20: Lightweight CLI EN/ID Language Switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.25rem;
+  padding-left: 0.7rem;
+  border-left: 1px dashed var(--border-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  padding: 0.1rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.lang-btn:hover,
+.lang-btn:focus-visible {
+  color: var(--green-bright);
+  outline: none;
+}
+
+.lang-btn.is-active {
+  color: var(--green-neon);
+  font-weight: 700;
+}
+
+.lang-sep {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  user-select: none;
+}
+
+@media (max-width: 720px) {
+  .cli-header-inner {
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .cli-brand {
+    font-size: 0.74rem;
+  }
+
+  .cli-nav {
+    gap: 0.62rem;
+  }
+
+  .cli-nav-link {
+    font-size: 0.7rem;
+  }
+
+  .lang-switch {
+    margin-left: 0;
+    padding-left: 0.45rem;
+    gap: 0.15rem;
+  }
+
+  .lang-btn {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-btn {
+    transition: none;
+  }
+}

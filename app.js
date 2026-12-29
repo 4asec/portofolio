@@ -492,6 +492,7 @@
       year: item.year,
       credentialId: item.credentialId || "",
       desc: item.desc || "",
+      slug: item.slug || "",
       repoUrl: item.repoUrl || "",
       liveUrl: item.liveUrl || "",
       pdfUrl: item.pdfUrl || "",
@@ -530,6 +531,277 @@
     });
   });
 
+  // ---- Lightweight Client-Side EN / ID i18n (v20) ----
+  const I18N_STORAGE_KEY = "4asec_lang";
+  const I18N = {
+    en: {
+      "boot.system.k": "SYSTEM",
+      "boot.system.v": "Portfolio v2.0 loaded",
+      "boot.role.k": "ROLE",
+      "boot.role.v": "AI Systems & Cybersecurity Student @ POLINEMA",
+      "boot.side.k": "SIDE GIG",
+      "boot.side.v": "AI Automation & CLI Tooling Builder",
+      "boot.spec.k": "SPECIALTY",
+      "boot.spec.v": "Python, AI Agents & Web Security",
+      "boot.award.k": "AWARD",
+      "boot.award.v": "Best-in-Cohort IoT Glove (SMAN 01 Batu)",
+      "boot.status.k": "STATUS",
+      "boot.status.v": "Available for research & freelance",
+      "hero.ready": "System ready. Scroll to explore.",
+      "about.role": "AI Systems & Cybersecurity Student specializing in Local-First AI",
+      "about.c1": "// Informatics Engineering @ Politeknik Negeri Malang",
+      "about.c2": "// Local-First AI, Automation & Defensive Security",
+      "about.c3": "// Malang, East Java, Indonesia",
+      "about.s1": "Cybersecurity: Red/Blue Team, PortSwigger Labs, Burp Suite Pro, Kali/WSL2",
+      "about.s2": "OSINT & Threat Intel: Maigret, Social Analyzer, Passive Recon",
+      "about.s3": "AI & Systems: Python, PyTorch, CUDA, FastAPI, llama.cpp",
+      "about.s4": "Security Engineering: SQLite WAL, HMAC-SHA256 Gating, Path Fencing",
+      "about.s5": "Languages & Hardware: Java, C++, HTML/CSS/JS, Arduino Nano, ESP32",
+      "about.s6": "Beyond Code: Waveform Free 13, Yamaha Piano, ECU Juken 5++ & CVT",
+      "about.b1": "D4 Teknik Informatika @ Politeknik Negeri Malang (2026 — Now)",
+      "about.b2": "Building local-first AI agents, WhatsApp automation & security tools",
+      "about.b3": "Alumni SMAN 01 Batu — Best-in-Cohort IoT Glove, Karate",
+      "about.b4": "// Building secure-by-design systems, one commit at a time",
+      "projects.title": "PROJECTS",
+      "concepts.title": "CONCEPTS & RESEARCH",
+      "proj.waaiscr": "WhatsApp AI planner & link curator",
+      "proj.asa": "Local-first assistant core (llama.cpp)",
+      "proj.nusa": "OSINT threat-intel pipeline (hackathon)",
+      "proj.xploit": "OPSI security simulation & Discord audit bot",
+      "proj.nullbyte": "Kali/WSL2 Python & Bash helper scripts",
+      "proj.outsider": "Python CLI branching-narrative game (Arek AI 2025)",
+      "proj.glove": "Arduino Nano gesture-to-text glove",
+      "proj.hydro": "Smart drainage concept (PKM-GFT)",
+      "timeline.title": "TIMELINE",
+      "era.college": "POLINEMA (2026 — NOW)",
+      "tl.polinema.title": "Politeknik Negeri Malang — D4 Teknik Informatika",
+      "tl.polinema.desc": "Focusing on AI systems, automation, and cybersecurity. Built <strong>WAAISCR</strong>, architected <strong>ASA-AI</strong>, shipped <strong>ANGKASA</strong> (<em>explorAItion 2026</em>, Most Creative Prototype), designed <strong>NusaVision</strong>, and proposed <strong>HydroGrid</strong> (PKM-GFT).",
+      "tl.nusa.title": "NusaVision — Kartika Cyber Hackathon 2026",
+      "tl.nusa.desc": "<em>Cognitive Domain Defense Radar</em> powered by Multi-Agent AI (ACTF) for disinformation, botnet/buzzer network, and opinion polarization detection (team <strong>Bhuwawiw</strong>, PUSSIBERAD TNI AD &times; CODEPOLITAN).",
+      "tl.research.title": "Cybersecurity Research & Open-Source Tooling",
+      "tl.research.desc": "Built the <strong>X:PLOIT</strong> cybersecurity simulation for <strong>OPSI</strong>, Python Discord honeypot &amp; audit-logging bots, and Kali Linux / WSL2 automation scripts at <strong>github.com/4asec</strong>.",
+      "tl.outsider.title": "OUTSIDER.py — Festival Jatim Arek AI 2025",
+      "tl.outsider.desc": "Python CLI branching-narrative game (3 routes, <code>moral</code>/<code>clue</code> stats, ANSI color-coding) built with <strong>Davin Varian Ikhbar</strong> as team <strong>Lovebird-GPU-RTX-6767-UHD</strong>. Passed city-level selection.",
+      "tl.glove.title": "GestureGlove — IoT Sign-Language Glove (Best-in-Cohort)",
+      "tl.glove.desc": "Arduino Nano &amp; flex-sensor assistive glove prototype awarded <strong>Best-in-Cohort</strong> at SMAN 01 Batu. Source at <a href=\"https://github.com/4asec/GestureGlove\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tree-inline-link\">4asec/GestureGlove</a>.",
+      "tl.karate.title": "SMAN 01 Batu — Karate & Student Organizations",
+      "tl.karate.desc": "Active across 6 student organizations (including <strong>Pramuka</strong> &amp; <strong>Koperasi Sekolah</strong>) and regional-to-international <strong>Karate</strong> medals, including <strong>Juara 1 Kumite</strong> at <em>UNESA Rector Cup 2</em>.",
+      "certs.title": "CERTIFICATIONS & ACHIEVEMENTS",
+      "certs.sports.count": "6 files",
+      "certs.sports.sub": "Karate championships (2021–2024)",
+      "certs.tech.count": "3 files",
+      "certs.tech.sub": "Hackathon & hardware awards (2025–2026)",
+      "certs.research.count": "2 files",
+      "certs.research.sub": "Security research & proposal (2025–2026)",
+      "contact.title": "CONTACT",
+      "contact.copy": "[copy email]",
+      "contact.send": "[send mail]",
+      "shell.hint": "Type <code>help</code> to run quick commands (whoami, about, projects, open &lt;slug&gt;, certs, contact, clear).",
+      "modal.hint": "esc / click outside to close",
+      "btn.live": "[live demo ↗]",
+      "btn.demo": "[demo video ↗]",
+      "btn.gallery": "[gallery ↗]",
+      "btn.pdf": "[open pdf ↗]",
+      "btn.report": "[report pdf ↗]",
+      "btn.close": "[close]",
+      "btn.archived": "archived",
+      "lb.prev": "← prev",
+      "lb.next": "next →",
+      "modal.arch": "# architecture",
+      "modal.metrics": "# metrics",
+      "modal.shots": "# screenshots",
+      "modal.role": "Role",
+      "modal.category": "Category",
+      "modal.year": "Year"
+    },
+    id: {
+      "boot.system.k": "SISTEM",
+      "boot.system.v": "Portofolio v2.0 dimuat",
+      "boot.role.k": "PERAN",
+      "boot.role.v": "Mahasiswa Sistem AI & Keamanan Siber @ POLINEMA",
+      "boot.side.k": "AKTIVITAS",
+      "boot.side.v": "Pengembang Otomasi AI & Tooling CLI",
+      "boot.spec.k": "FOKUS",
+      "boot.spec.v": "Python, AI Agents & Keamanan Web",
+      "boot.award.k": "PRESTASI",
+      "boot.award.v": "Best-in-Cohort IoT Glove (SMAN 01 Batu)",
+      "boot.status.k": "STATUS",
+      "boot.status.v": "Terbuka untuk riset & proyek freelance",
+      "hero.ready": "Sistem siap. Gulir untuk menjelajahi.",
+      "about.role": "Mahasiswa Sistem AI & Keamanan Siber dengan fokus Local-First AI",
+      "about.c1": "// D4 Teknik Informatika @ Politeknik Negeri Malang",
+      "about.c2": "// Local-First AI, Otomasi & Keamanan Defensif",
+      "about.c3": "// Malang, Jawa Timur, Indonesia",
+      "about.s1": "Keamanan Siber: Red/Blue Team, PortSwigger Labs, Burp Suite Pro, Kali/WSL2",
+      "about.s2": "OSINT & Threat Intel: Maigret, Social Analyzer, Passive Recon",
+      "about.s3": "AI & Sistem: Python, PyTorch, CUDA, FastAPI, llama.cpp",
+      "about.s4": "Rekayasa Keamanan: SQLite WAL, HMAC-SHA256 Gating, Path Fencing",
+      "about.s5": "Bahasa & Perangkat Keras: Java, C++, HTML/CSS/JS, Arduino Nano, ESP32",
+      "about.s6": "Di Luar Kode: Waveform Free 13, Piano Yamaha, ECU Juken 5++ & CVT",
+      "about.b1": "D4 Teknik Informatika @ Politeknik Negeri Malang (2026 — Sekarang)",
+      "about.b2": "Membangun agen AI lokal, otomasi WhatsApp & alat keamanan siber",
+      "about.b3": "Alumni SMAN 01 Batu — Best-in-Cohort IoT Glove, Karate",
+      "about.b4": "// Membangun sistem aman sejak awal, satu commit demi satu commit",
+      "projects.title": "PROYEK",
+      "concepts.title": "KONSEP & RISET",
+      "proj.waaiscr": "Perencana AI & kurator tautan WhatsApp",
+      "proj.asa": "Asisten inti lokal-pertama (llama.cpp)",
+      "proj.nusa": "Pipeline intelijen ancaman OSINT (hackathon)",
+      "proj.xploit": "Simulasi keamanan OPSI & bot audit Discord",
+      "proj.nullbyte": "Skrip bantu Python & Bash untuk Kali/WSL2",
+      "proj.outsider": "Game narasi bercabang CLI Python (Arek AI 2025)",
+      "proj.glove": "Sarung tangan gestur-ke-teks berbasis Arduino Nano",
+      "proj.hydro": "Konsep drainase pintar (PKM-GFT)",
+      "timeline.title": "LINIMASA",
+      "era.college": "POLINEMA (2026 — SEKARANG)",
+      "tl.polinema.title": "Politeknik Negeri Malang — D4 Teknik Informatika",
+      "tl.polinema.desc": "Berfokus pada sistem AI, otomasi, dan keamanan siber. Membangun <strong>WAAISCR</strong>, merancang arsitektur <strong>ASA-AI</strong>, merilis <strong>ANGKASA</strong> (<em>explorAItion 2026</em>, Most Creative Prototype), mendesain <strong>NusaVision</strong>, serta mengusulkan <strong>HydroGrid</strong> (PKM-GFT).",
+      "tl.nusa.title": "NusaVision — Kartika Cyber Hackathon 2026",
+      "tl.nusa.desc": "<em>Cognitive Domain Defense Radar</em> berbasis Multi-Agent AI (ACTF) untuk deteksi disinformasi, jaringan botnet/buzzer, dan polarisasi opini (tim <strong>Bhuwawiw</strong>, PUSSIBERAD TNI AD &times; CODEPOLITAN).",
+      "tl.research.title": "Riset Keamanan Siber & Tooling Open-Source",
+      "tl.research.desc": "Membangun simulasi keamanan siber <strong>X:PLOIT</strong> untuk <strong>OPSI</strong>, bot honeypot &amp; audit-log Discord berbasis Python, serta skrip otomasi Kali Linux / WSL2 di <strong>github.com/4asec</strong>.",
+      "tl.outsider.title": "OUTSIDER.py — Festival Jatim Arek AI 2025",
+      "tl.outsider.desc": "Game narasi bercabang CLI Python (3 rute, statistik <code>moral</code>/<code>clue</code>, pewarnaan ANSI) bersama <strong>Davin Varian Ikhbar</strong> dalam tim <strong>Lovebird-GPU-RTX-6767-UHD</strong>. Lolos seleksi tingkat kota.",
+      "tl.glove.title": "GestureGlove — IoT Sign-Language Glove (Best-in-Cohort)",
+      "tl.glove.desc": "Purwarupa sarung tangan bantu berbasis Arduino Nano &amp; sensor flex peraih <strong>Best-in-Cohort</strong> di SMAN 01 Batu. Kode sumber di <a href=\"https://github.com/4asec/GestureGlove\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tree-inline-link\">4asec/GestureGlove</a>.",
+      "tl.karate.title": "SMAN 01 Batu — Karate & Organisasi Sekolah",
+      "tl.karate.desc": "Aktif di 6 organisasi siswa (termasuk <strong>Pramuka</strong> &amp; <strong>Koperasi Sekolah</strong>) dan meraih medali <strong>Karate</strong> tingkat regional hingga internasional, termasuk <strong>Juara 1 Kumite</strong> di <em>UNESA Rector Cup 2</em>.",
+      "certs.title": "SERTIFIKASI & PRESTASI",
+      "certs.sports.count": "6 berkas",
+      "certs.sports.sub": "Kejuaraan karate (2021–2024)",
+      "certs.tech.count": "3 berkas",
+      "certs.tech.sub": "Penghargaan hackathon & perangkat keras (2025–2026)",
+      "certs.research.count": "2 berkas",
+      "certs.research.sub": "Riset keamanan & proposal (2025–2026)",
+      "contact.title": "KONTAK",
+      "contact.copy": "[salin email]",
+      "contact.send": "[kirim email]",
+      "shell.hint": "Ketik <code>help</code> untuk perintah cepat (whoami, about, projects, open &lt;slug&gt;, certs, contact, clear).",
+      "modal.hint": "esc / klik di luar untuk tutup",
+      "btn.live": "[demo langsung ↗]",
+      "btn.demo": "[video demo ↗]",
+      "btn.gallery": "[galeri ↗]",
+      "btn.pdf": "[buka pdf ↗]",
+      "btn.report": "[laporan pdf ↗]",
+      "btn.close": "[tutup]",
+      "btn.archived": "arsip",
+      "lb.prev": "← sblm",
+      "lb.next": "lanjut →",
+      "modal.arch": "# arsitektur",
+      "modal.metrics": "# capaian",
+      "modal.shots": "# tangkapan layar",
+      "modal.role": "Peran",
+      "modal.category": "Kategori",
+      "modal.year": "Tahun"
+    }
+  };
+
+  const I18N_PROJECTS_ID = {
+    waaiscr: {
+      role: "Pembuat & Pengembang",
+      category: "Otomasi AI",
+      overview: "Perencana AI dan kurator tautan WhatsApp yang merangkum tautan secara kritis dengan Gemini API, menyimpan item bernomor otomatis per kategori di SQLite, mengirim pengingat WIB terjadwal via APScheduler, dan menjawab pertanyaan kuliah dari catatan Markdown lokal."
+    },
+    "asa-ai": {
+      role: "Arsitek Utama",
+      category: "Sistem AI & Keamanan",
+      overview: "Inti asisten lokal-pertama berarsitektur 23 modul dan 41 tools yang menyatukan pelacakan akademik, pengaman cakupan keamanan, telemetri aset, dan perutean LLM lokal tanpa ketergantungan cloud."
+    },
+    nusavision: {
+      role: "Arsitek Keamanan",
+      category: "Kartika Cyber Hackathon",
+      overview: "Pipeline intelijen ancaman OSINT untuk Kartika Cyber Hackathon 2026 yang mengorkestrasi pengintaian pasif, korelasi entitas lintas sumber, dan laporan defensif terstruktur."
+    },
+    xploit: {
+      role: "Pengembang & Peneliti",
+      category: "OPSI & Pertahanan Python",
+      overview: "Simulasi keamanan siber OPSI yang dipadukan dengan bot honeypot dan audit-logging Discord berbasis Python."
+    },
+    "nullbyte-cli": {
+      role: "Pengelola",
+      category: "CLI & Otomasi",
+      overview: "Kumpulan skrip bantu Python & Bash untuk Kali Linux/WSL2 guna menunjang lab keamanan harian, otomasi alur kerja, dan produktivitas lokal."
+    },
+    outsider: {
+      role: "Co-Developer (bersama Davin Varian Ikhbar)",
+      category: "Festival Jatim Arek AI 2025",
+      overview: "Game narasi bercabang CLI Python karya Muhammad Raffa Danendra (4asec) dan Davin Varian Ikhbar (tim Lovebird-GPU-RTX-6767-UHD, SMAN 01 Batu) untuk Festival Jatim Arek AI 2025 (21 Nov 2025). Lolos seleksi tingkat kota."
+    },
+    "sign-glove": {
+      role: "Perangkat Keras & Firmware",
+      category: "SMAN 01 Batu — Proyek Terbaik",
+      overview: "Sarung tangan gestur-ke-teks berbasis Arduino Nano yang menerjemahkan tekukan sensor flex multi-jari secara real-time menjadi keluaran digital yang aksesibel."
+    }
+  };
+
+  const I18N_CERTS_ID = {
+    tech: {
+      title: "Penghargaan Hackathon & Perangkat Keras",
+      descs: {
+        "explorAItion-hackathon-2026": "Membangun ANGKASA, platform kurasi lomba & beasiswa untuk mengurangi information overload, dalam mini hackathon AI 48 jam (18–19 November 2026) yang diselenggarakan Garuda Spark Innovation Hub (KOMDIGI RI) bersama NGALUP.CO dan Jagoan Hosting. Meraih Most Creative Prototype setelah sesi pitching di hadapan dewan juri.",
+        "kartika-cyber-hackathon-2026": "Berpartisipasi bersama tim Bhuwawiw dalam Kartika Cyber Hackathon 2026 (24 November 2026) yang diselenggarakan PUSSIBERAD TNI AD & CODEPOLITAN. Membangun NusaVision — Cognitive Domain Defense Radar berbasis Multi-Agent AI (ACTF) untuk mendeteksi disinformasi, jaringan botnet/buzzer, dan polarisasi opini."
+      }
+    },
+    research: {
+      title: "Riset Keamanan & Proposal"
+    }
+  };
+
+  let currentLang = "en";
+  try {
+    const saved = localStorage.getItem(I18N_STORAGE_KEY);
+    if (saved === "id" || saved === "en") currentLang = saved;
+  } catch (_) {}
+
+  function t(key, fallback) {
+    const dict = I18N[currentLang] || I18N.en;
+    return Object.prototype.hasOwnProperty.call(dict, key)
+      ? dict[key]
+      : (I18N.en[key] !== undefined ? I18N.en[key] : (fallback || key));
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {
+      const active = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (val !== undefined) el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      const val = t(key);
+      if (val !== undefined) el.innerHTML = val;
+    });
+  }
+
+  function setLanguage(lang) {
+    if (lang !== "en" && lang !== "id") return;
+    currentLang = lang;
+    try { localStorage.setItem(I18N_STORAGE_KEY, lang); } catch (_) {}
+    applyStaticI18n();
+    if (activeDeckKey && certListModal && !certListModal.hidden && CERT_DECKS[activeDeckKey]) {
+      openCertListModal(CERT_DECKS[activeDeckKey], activeDeckKey);
+    }
+    if (activeProjectSlug && projectModal && !projectModal.hidden) {
+      openProjectModal(activeProjectSlug);
+    }
+    if (activeGalleryItems.length > 0 && lightboxModal && !lightboxModal.hidden) {
+      renderGallerySlide();
+    }
+  }
+
+  document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+  });
+
+  let activeDeckKey = "";
+  let activeProjectSlug = "";
+
   // Bind stacked category decks (sports/ -> gallery viewer, tech/ & research/ -> modal list)
   certDeckBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -540,29 +812,34 @@
       if (deck.type === "gallery") {
         openGalleryLightbox(deck.items, 0, deck.label);
       } else {
-        openCertListModal(deck);
+        openCertListModal(deck, key);
       }
     });
   });
 
-  function openCertListModal(deck) {
+  function openCertListModal(deck, deckKey) {
     if (!certListModal || !certListModalBody) return;
+    activeDeckKey = deckKey || activeDeckKey || "";
+    const idDeck = currentLang === "id" && I18N_CERTS_ID[activeDeckKey] ? I18N_CERTS_ID[activeDeckKey] : null;
     if (certListModalPath) certListModalPath.textContent = `ls ./certs/${deck.label}`;
-    if (certListModalCount) certListModalCount.textContent = `${deck.items.length} files`;
-    if (certListModalTitle) certListModalTitle.textContent = deck.title;
+    if (certListModalCount) certListModalCount.textContent = currentLang === "id" ? `${deck.items.length} berkas` : `${deck.items.length} files`;
+    if (certListModalTitle) certListModalTitle.textContent = (idDeck && idDeck.title) ? idDeck.title : deck.title;
 
     certListModalBody.innerHTML = deck.items
       .map((item, idx) => {
-        let proofHtml = `<span class="cert-archived">archived</span>`;
+        let proofHtml = `<span class="cert-archived">${escapeHtml(t("btn.archived", "archived"))}</span>`;
         if (item.proofType === "event" && Array.isArray(item.media) && item.media.length > 0) {
-          proofHtml = `<button type="button" class="cert-event-btn" data-open-event="${idx}">[open gallery (${item.media.length}) →]</button>`;
+          const galLbl = currentLang === "id"
+            ? `[buka galeri (${item.media.length}) →]`
+            : `[open gallery (${item.media.length}) →]`;
+          proofHtml = `<button type="button" class="cert-event-btn" data-open-event="${idx}">${escapeHtml(galLbl)}</button>`;
         } else if (item.proofType === "linkedin" && item.proofUrl) {
           proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[linkedin ↗]</a>`;
           if (item.reportUrl) {
-            proofHtml += ` <a href="${escapeHtml(item.reportUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[report pdf ↗]</a>`;
+            proofHtml += ` <a href="${escapeHtml(item.reportUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">${escapeHtml(t("btn.report", "[report pdf ↗]"))}</a>`;
           }
         } else if (item.proofType === "link" && item.proofUrl) {
-          proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[view pdf ↗]</a>`;
+          proofHtml = `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">${escapeHtml(t("btn.pdf", "[open pdf ↗]"))}</a>`;
         }
         return `
           <div class="cert-modal-row" role="listitem">
@@ -592,6 +869,7 @@
   function closeCertListModal() {
     if (!certListModal || certListModal.hidden) return;
     certListModal.hidden = true;
+    activeDeckKey = "";
     if ((!projectModal || projectModal.hidden) && (!lightboxModal || lightboxModal.hidden)) {
       document.body.style.overflow = "";
     }
@@ -602,8 +880,11 @@
   }
 
   function openProjectModal(slug) {
-    const p = PROJECTS_BY_SLUG[slug];
-    if (!p || !projectModal || !modalCardHost) return;
+    const base = PROJECTS_BY_SLUG[slug];
+    if (!base || !projectModal || !modalCardHost) return;
+    activeProjectSlug = slug;
+    const idProj = currentLang === "id" && I18N_PROJECTS_ID[slug] ? I18N_PROJECTS_ID[slug] : null;
+    const p = idProj ? { ...base, ...idProj } : base;
 
     const hasImage = Array.isArray(p.images) && p.images.length > 0;
     const mediaContent = hasImage
@@ -673,22 +954,22 @@
 
           <div class="modal-readme-extra">
             <div>
-              <h4 class="modal-extra-label"># architecture</h4>
+              <h4 class="modal-extra-label">${escapeHtml(t("modal.arch", "# architecture"))}</h4>
               <ul class="modal-list">
                 ${p.arch.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}
               </ul>
             </div>
             <div>
-              <h4 class="modal-extra-label"># metrics</h4>
+              <h4 class="modal-extra-label">${escapeHtml(t("modal.metrics", "# metrics"))}</h4>
               <p class="modal-metrics">${escapeHtml(p.metrics)}</p>
             </div>
             ${screenshotsBlock}
           </div>
 
           <div class="readme-tags">
-            <span class="readme-tag">Role: ${escapeHtml(p.role)}</span>
-            <span class="readme-tag">Category: ${escapeHtml(p.category)}</span>
-            <span class="readme-tag">Year: ${escapeHtml(p.year)}</span>
+            <span class="readme-tag">${escapeHtml(t("modal.role", "Role"))}: ${escapeHtml(p.role)}</span>
+            <span class="readme-tag">${escapeHtml(t("modal.category", "Category"))}: ${escapeHtml(p.category)}</span>
+            <span class="readme-tag">${escapeHtml(t("modal.year", "Year"))}: ${escapeHtml(p.year)}</span>
           </div>
 
           <div class="modal-actions" style="margin-top:0.25rem;flex-wrap:wrap;">
@@ -697,15 +978,15 @@
             </a>
             ${
               p.demoUrl
-                ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[demo video ↗]</a>`
+                ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">${escapeHtml(t("btn.demo", "[demo video ↗]"))}</a>`
                 : ""
             }
             ${
               p.reportUrl
-                ? `<a href="${escapeHtml(p.reportUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[report pdf ↗]</a>`
+                ? `<a href="${escapeHtml(p.reportUrl)}" target="_blank" rel="noopener noreferrer" class="cert-proof-link">${escapeHtml(t("btn.report", "[report pdf ↗]"))}</a>`
                 : ""
             }
-            <button type="button" class="cli-link-btn" data-close-modal>[close]</button>
+            <button type="button" class="cli-link-btn" data-close-modal>${escapeHtml(t("btn.close", "[close]"))}</button>
           </div>
         </div>
       </article>
@@ -739,6 +1020,7 @@
   function closeProjectModal() {
     if (!projectModal || projectModal.hidden) return;
     projectModal.hidden = true;
+    activeProjectSlug = "";
     document.body.style.overflow = "";
     if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
       lastTriggerEl.focus();
@@ -767,9 +1049,14 @@
         }
       }
       if (lightboxDesc) {
-        if (item.desc) {
+        const idEventDesc =
+          currentLang === "id" && item.slug && I18N_CERTS_ID.tech && I18N_CERTS_ID.tech.descs
+            ? I18N_CERTS_ID.tech.descs[item.slug]
+            : null;
+        const descText = idEventDesc || item.desc;
+        if (descText) {
           lightboxDesc.hidden = false;
-          lightboxDesc.textContent = item.desc;
+          lightboxDesc.textContent = descText;
         } else {
           lightboxDesc.hidden = true;
           lightboxDesc.textContent = "";
@@ -1044,4 +1331,7 @@
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
+
+  // Apply saved language preference (EN default) on startup
+  applyStaticI18n();
 })();

@@ -67,7 +67,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <!-- Ultra-Subtle CRT Scanlines -->
@@ -82,6 +82,9 @@
         <a href="#whoami" class="cli-nav-link">whoami</a>
         <a href="#projects" class="cli-nav-link">projects</a>
         <a href="#contact" class="cli-nav-link">contact</a>
+        <span class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button><span class="lang-sep" aria-hidden="true">/</span><button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </span>
       </nav>
     </div>
   </header>
@@ -102,32 +105,32 @@
 
       <dl class="boot-log" aria-label="System Boot Summary">
         <div class="boot-row">
-          <dt>SYSTEM</dt>
-          <dd><span class="boot-ok">[OK]</span> <span class="boot-val">Portfolio v2.0 loaded</span></dd>
+          <dt data-i18n="boot.system.k">SYSTEM</dt>
+          <dd><span class="boot-ok">[OK]</span> <span class="boot-val" data-i18n="boot.system.v">Portfolio v2.0 loaded</span></dd>
         </div>
         <div class="boot-row">
-          <dt>ROLE</dt>
-          <dd><span class="boot-ok">[OK]</span> <span class="boot-val">AI Systems &amp; Cybersecurity Student @ POLINEMA</span></dd>
+          <dt data-i18n="boot.role.k">ROLE</dt>
+          <dd><span class="boot-ok">[OK]</span> <span class="boot-val" data-i18n="boot.role.v">AI Systems &amp; Cybersecurity Student @ POLINEMA</span></dd>
         </div>
         <div class="boot-row">
-          <dt>SIDE GIG</dt>
-          <dd><span class="boot-ok">[OK]</span> <span class="boot-val">AI Automation &amp; CLI Tooling Builder</span></dd>
+          <dt data-i18n="boot.side.k">SIDE GIG</dt>
+          <dd><span class="boot-ok">[OK]</span> <span class="boot-val" data-i18n="boot.side.v">AI Automation &amp; CLI Tooling Builder</span></dd>
         </div>
         <div class="boot-row">
-          <dt>SPECIALTY</dt>
-          <dd><span class="boot-ok">[OK]</span> <span class="boot-val">Python, AI Agents &amp; Web Security</span></dd>
+          <dt data-i18n="boot.spec.k">SPECIALTY</dt>
+          <dd><span class="boot-ok">[OK]</span> <span class="boot-val" data-i18n="boot.spec.v">Python, AI Agents &amp; Web Security</span></dd>
         </div>
         <div class="boot-row">
-          <dt>AWARD</dt>
-          <dd><span class="boot-ok">[OK]</span> <span class="boot-val">Best-in-Cohort IoT Glove (SMAN 01 Batu)</span></dd>
+          <dt data-i18n="boot.award.k">AWARD</dt>
+          <dd><span class="boot-ok">[OK]</span> <span class="boot-val" data-i18n="boot.award.v">Best-in-Cohort IoT Glove (SMAN 01 Batu)</span></dd>
         </div>
         <div class="boot-row">
-          <dt>STATUS</dt>
-          <dd><span class="boot-ok">[OK]</span> <span class="boot-val boot-amber">Available for research &amp; freelance</span></dd>
+          <dt data-i18n="boot.status.k">STATUS</dt>
+          <dd><span class="boot-ok">[OK]</span> <span class="boot-val boot-amber" data-i18n="boot.status.v">Available for research &amp; freelance</span></dd>
         </div>
       </dl>
 
-      <p class="hero-ready">System ready. Scroll to explore.<span class="cursor-block" aria-hidden="true"></span></p>
+      <p class="hero-ready"><span data-i18n="hero.ready">System ready. Scroll to explore.</span><span class="cursor-block" aria-hidden="true"></span></p>
     </section>
 
     <!-- ABOUT WINDOW (macOS-Style Terminal Window — Jon Saxton Reference) -->
@@ -153,11 +156,11 @@
             </div>
             <div class="mac-out">
               <div class="about-name">Muhammad Raffa Danendra (4asec)</div>
-              <div class="about-role">AI Systems &amp; Cybersecurity Student specializing in Local-First AI</div>
+              <div class="about-role" data-i18n="about.role">AI Systems &amp; Cybersecurity Student specializing in Local-First AI</div>
               <div class="about-comments">
-                <div>// Informatics Engineering @ Politeknik Negeri Malang</div>
-                <div>// Local-First AI, Automation &amp; Defensive Security</div>
-                <div>// Malang, East Java, Indonesia</div>
+                <div data-i18n="about.c1">// Informatics Engineering @ Politeknik Negeri Malang</div>
+                <div data-i18n="about.c2">// Local-First AI, Automation &amp; Defensive Security</div>
+                <div data-i18n="about.c3">// Malang, East Java, Indonesia</div>
               </div>
             </div>
           </div>
@@ -168,12 +171,12 @@
               <span class="cmd-user">4asec</span><span class="cmd-at">@</span><span class="cmd-host">polinema</span><span class="cmd-path">:~/about$</span> <span class="cmd-text">cat ./skills.txt</span>
             </div>
             <ul class="about-skills">
-              <li><span class="skill-arrow">→</span> <span>Cybersecurity: Red/Blue Team, PortSwigger Labs, Burp Suite Pro, Kali/WSL2</span></li>
-              <li><span class="skill-arrow">→</span> <span>OSINT &amp; Threat Intel: Maigret, Social Analyzer, Passive Recon</span></li>
-              <li><span class="skill-arrow">→</span> <span>AI &amp; Systems: Python, PyTorch, CUDA, FastAPI, llama.cpp</span></li>
-              <li><span class="skill-arrow">→</span> <span>Security Engineering: SQLite WAL, HMAC-SHA256 Gating, Path Fencing</span></li>
-              <li><span class="skill-arrow">→</span> <span>Languages &amp; Hardware: Java, C++, HTML/CSS/JS, Arduino Nano, ESP32</span></li>
-              <li><span class="skill-arrow">→</span> <span>Beyond Code: Waveform Free 13, Yamaha Piano, ECU Juken 5++ &amp; CVT</span></li>
+              <li><span class="skill-arrow">→</span> <span data-i18n="about.s1">Cybersecurity: Red/Blue Team, PortSwigger Labs, Burp Suite Pro, Kali/WSL2</span></li>
+              <li><span class="skill-arrow">→</span> <span data-i18n="about.s2">OSINT &amp; Threat Intel: Maigret, Social Analyzer, Passive Recon</span></li>
+              <li><span class="skill-arrow">→</span> <span data-i18n="about.s3">AI &amp; Systems: Python, PyTorch, CUDA, FastAPI, llama.cpp</span></li>
+              <li><span class="skill-arrow">→</span> <span data-i18n="about.s4">Security Engineering: SQLite WAL, HMAC-SHA256 Gating, Path Fencing</span></li>
+              <li><span class="skill-arrow">→</span> <span data-i18n="about.s5">Languages &amp; Hardware: Java, C++, HTML/CSS/JS, Arduino Nano, ESP32</span></li>
+              <li><span class="skill-arrow">→</span> <span data-i18n="about.s6">Beyond Code: Waveform Free 13, Yamaha Piano, ECU Juken 5++ &amp; CVT</span></li>
             </ul>
           </div>
 
@@ -183,10 +186,10 @@
               <span class="cmd-user">4asec</span><span class="cmd-at">@</span><span class="cmd-host">polinema</span><span class="cmd-path">:~/about$</span> <span class="cmd-text">cat ./background.txt</span>
             </div>
             <div class="mac-out about-bg">
-              <div>D4 Teknik Informatika @ Politeknik Negeri Malang (2026 — Now)</div>
-              <div>Building local-first AI agents, WhatsApp automation &amp; security tools</div>
-              <div>Alumni SMAN 01 Batu — Best-in-Cohort IoT Glove, Karate</div>
-              <div class="about-comment-end">// Building secure-by-design systems, one commit at a time</div>
+              <div data-i18n="about.b1">D4 Teknik Informatika @ Politeknik Negeri Malang (2026 — Now)</div>
+              <div data-i18n="about.b2">Building local-first AI agents, WhatsApp automation &amp; security tools</div>
+              <div data-i18n="about.b3">Alumni SMAN 01 Batu — Best-in-Cohort IoT Glove, Karate</div>
+              <div class="about-comment-end" data-i18n="about.b4">// Building secure-by-design systems, one commit at a time</div>
             </div>
           </div>
         </div>
@@ -197,7 +200,7 @@
     <section class="cli-section" id="projects" aria-labelledby="projectsHeading">
       <div class="section-head reveal">
         <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> ls -la ./projects/</div>
-        <h2 id="projectsHeading" class="section-title">PROJECTS</h2>
+        <h2 id="projectsHeading" class="section-title" data-i18n="projects.title">PROJECTS</h2>
       </div>
 
       <div class="filter-bar reveal" role="group" aria-label="Filter projects by directory">
@@ -218,7 +221,7 @@
             <button type="button" class="tree-item-btn" data-open-project="waaiscr" data-group="ai-automation" aria-label="Open waaiscr details">
               <span class="tree-slug" data-text="waaiscr/">waaiscr/</span>
               <span class="tree-status status-live">live</span>
-              <span class="tree-desc">WhatsApp AI planner &amp; link curator</span>
+              <span class="tree-desc" data-i18n="proj.waaiscr">WhatsApp AI planner &amp; link curator</span>
               <span class="tree-arrow" aria-hidden="true">-&gt;</span>
             </button>
           </div>
@@ -227,7 +230,7 @@
             <button type="button" class="tree-item-btn" data-open-project="asa-ai" data-group="ai-automation" aria-label="Open asa-ai details">
               <span class="tree-slug" data-text="asa-ai/">asa-ai/</span>
               <span class="tree-status status-local">local</span>
-              <span class="tree-desc">Local-first assistant core (llama.cpp)</span>
+              <span class="tree-desc" data-i18n="proj.asa">Local-first assistant core (llama.cpp)</span>
               <span class="tree-arrow" aria-hidden="true">-&gt;</span>
             </button>
           </div>
@@ -240,7 +243,7 @@
             <button type="button" class="tree-item-btn" data-open-project="nusavision" data-group="security" aria-label="Open nusavision details">
               <span class="tree-slug" data-text="nusavision/">nusavision/</span>
               <span class="tree-status status-proto">proto</span>
-              <span class="tree-desc">OSINT threat-intel pipeline (hackathon)</span>
+              <span class="tree-desc" data-i18n="proj.nusa">OSINT threat-intel pipeline (hackathon)</span>
               <span class="tree-arrow" aria-hidden="true">-&gt;</span>
             </button>
           </div>
@@ -249,7 +252,7 @@
             <button type="button" class="tree-item-btn" data-open-project="xploit" data-group="security" aria-label="Open xploit details">
               <span class="tree-slug" data-text="xploit/">xploit/</span>
               <span class="tree-status status-proto">proto</span>
-              <span class="tree-desc">OPSI security simulation &amp; Discord audit bot</span>
+              <span class="tree-desc" data-i18n="proj.xploit">OPSI security simulation &amp; Discord audit bot</span>
               <span class="tree-arrow" aria-hidden="true">-&gt;</span>
             </button>
           </div>
@@ -262,7 +265,7 @@
             <button type="button" class="tree-item-btn" data-open-project="nullbyte-cli" data-group="software-cli" aria-label="Open nullbyte-cli details">
               <span class="tree-slug" data-text="nullbyte-cli/">nullbyte-cli/</span>
               <span class="tree-status status-local">local</span>
-              <span class="tree-desc">Kali/WSL2 Python &amp; Bash helper scripts</span>
+              <span class="tree-desc" data-i18n="proj.nullbyte">Kali/WSL2 Python &amp; Bash helper scripts</span>
               <span class="tree-arrow" aria-hidden="true">-&gt;</span>
             </button>
           </div>
@@ -271,7 +274,7 @@
             <button type="button" class="tree-item-btn" data-open-project="outsider" data-group="software-cli" aria-label="Open OUTSIDER.py details">
               <span class="tree-slug" data-text="outsider/">outsider/</span>
               <span class="tree-status status-live">live</span>
-              <span class="tree-desc">Python CLI branching-narrative game (Arek AI 2025)</span>
+              <span class="tree-desc" data-i18n="proj.outsider">Python CLI branching-narrative game (Arek AI 2025)</span>
               <span class="tree-arrow" aria-hidden="true">-&gt;</span>
             </button>
           </div>
@@ -284,7 +287,7 @@
             <button type="button" class="tree-item-btn" data-open-project="sign-glove" data-group="hardware-iot" aria-label="Open sign-glove details">
               <span class="tree-slug" data-text="sign-glove/">sign-glove/</span>
               <span class="tree-status status-proto">proto</span>
-              <span class="tree-desc">Arduino Nano gesture-to-text glove</span>
+              <span class="tree-desc" data-i18n="proj.glove">Arduino Nano gesture-to-text glove</span>
               <span class="tree-arrow" aria-hidden="true">-&gt;</span>
             </button>
           </div>
@@ -306,7 +309,7 @@
       <!-- Separated Concepts & Research Sub-Section -->
       <div class="concepts-sub" id="concepts">
         <div class="cmd-line concepts-cmd"><span class="prompt-green">4asec@polinema:~$</span> ls ./concepts/</div>
-        <h3 class="concepts-heading">CONCEPTS &amp; RESEARCH</h3>
+        <h3 class="concepts-heading" data-i18n="concepts.title">CONCEPTS &amp; RESEARCH</h3>
         <div class="tree-listing" id="conceptsList" role="list">
           <div class="tree-group" data-group="concepts">
             <div class="tree-dir">concepts/</div>
@@ -315,7 +318,7 @@
               <div class="tree-item-static">
                 <span class="tree-slug">hydrogrid/</span>
                 <span class="tree-status status-proposal">proposal</span>
-                <span class="tree-desc">Smart drainage concept (PKM-GFT)</span>
+                <span class="tree-desc" data-i18n="proj.hydro">Smart drainage concept (PKM-GFT)</span>
               </div>
             </div>
           </div>
@@ -327,7 +330,7 @@
     <section class="cli-section" id="timeline" aria-labelledby="timelineHeading">
       <div class="section-head reveal">
         <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> git log --graph --oneline</div>
-        <h2 id="timelineHeading" class="section-title">TIMELINE</h2>
+        <h2 id="timelineHeading" class="section-title" data-i18n="timeline.title">TIMELINE</h2>
       </div>
 
       <div class="git-list" id="gitGraph">
@@ -336,7 +339,7 @@
         <div class="timeline-era-header reveal">
           <span class="era-path">~/college</span>
           <span class="era-sep">·</span>
-          <span class="era-name">POLINEMA (2026 — NOW)</span>
+          <span class="era-name" data-i18n="era.college">POLINEMA (2026 — NOW)</span>
         </div>
 
         <article class="git-entry reveal">
@@ -352,13 +355,13 @@
                 <span class="git-period">2026 — NOW</span>
                 <span class="git-branch">HEAD -&gt; polinema</span>
               </div>
-              <h3 class="git-title">Politeknik Negeri Malang — D4 Teknik Informatika</h3>
-              <p class="git-desc">
+              <h3 class="git-title" data-i18n="tl.polinema.title">Politeknik Negeri Malang — D4 Teknik Informatika</h3>
+              <p class="git-desc" data-i18n-html="tl.polinema.desc">
                 Focusing on AI systems, automation, and cybersecurity. Built <strong>WAAISCR</strong>, architected <strong>ASA-AI</strong>, shipped <strong>ANGKASA</strong> (<em>explorAItion 2026</em>, Most Creative Prototype), designed <strong>NusaVision</strong>, and proposed <strong>HydroGrid</strong> (PKM-GFT).
               </p>
               <div class="git-inline-links" style="display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:0.45rem;">
                 <a href="https://github.com/4asec/explorAItion" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[github ↗]</a>
-                <a href="https://angkasa-mauve.vercel.app/" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[live demo ↗]</a>
+                <a href="https://angkasa-mauve.vercel.app/" target="_blank" rel="noopener noreferrer" class="cert-proof-link" data-i18n="btn.live">[live demo ↗]</a>
               </div>
             </div>
           </div>
@@ -377,13 +380,13 @@
                 <span class="git-period">24 Nov 2026</span>
                 <span class="git-branch">competition/ai-cyber</span>
               </div>
-              <h3 class="git-title">NusaVision — Kartika Cyber Hackathon 2026</h3>
-              <p class="git-desc">
+              <h3 class="git-title" data-i18n="tl.nusa.title">NusaVision — Kartika Cyber Hackathon 2026</h3>
+              <p class="git-desc" data-i18n-html="tl.nusa.desc">
                 <em>Cognitive Domain Defense Radar</em> powered by Multi-Agent AI (ACTF) for disinformation, botnet/buzzer network, and opinion polarization detection (team <strong>Bhuwawiw</strong>, PUSSIBERAD TNI AD &times; CODEPOLITAN).
               </p>
               <div class="git-inline-links" style="display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:0.45rem;">
                 <a href="https://github.com/4asec/NusaVision" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[github ↗]</a>
-                <button type="button" class="cert-proof-link git-inline-btn" data-open-event-deck="tech" data-open-event-slug="kartika-cyber-hackathon-2026" data-open-event-idx="1">[gallery ↗]</button>
+                <button type="button" class="cert-proof-link git-inline-btn" data-open-event-deck="tech" data-open-event-slug="kartika-cyber-hackathon-2026" data-open-event-idx="1" data-i18n="btn.gallery">[gallery ↗]</button>
               </div>
             </div>
           </div>
@@ -403,8 +406,8 @@
               <span class="git-period">2025 — 2026</span>
               <span class="git-branch">origin/research</span>
             </div>
-            <h3 class="git-title">Cybersecurity Research &amp; Open-Source Tooling</h3>
-            <p class="git-desc">
+            <h3 class="git-title" data-i18n="tl.research.title">Cybersecurity Research &amp; Open-Source Tooling</h3>
+            <p class="git-desc" data-i18n-html="tl.research.desc">
               Built the <strong>X:PLOIT</strong> cybersecurity simulation for <strong>OPSI</strong>, Python Discord honeypot &amp; audit-logging bots, and Kali Linux / WSL2 automation scripts at <strong>github.com/4asec</strong>.
             </p>
           </div>
@@ -422,13 +425,13 @@
                 <span class="git-period">21 Nov 2025</span>
                 <span class="git-branch">competition/cli</span>
               </div>
-              <h3 class="git-title">OUTSIDER.py — Festival Jatim Arek AI 2025</h3>
-              <p class="git-desc">
+              <h3 class="git-title" data-i18n="tl.outsider.title">OUTSIDER.py — Festival Jatim Arek AI 2025</h3>
+              <p class="git-desc" data-i18n-html="tl.outsider.desc">
                 Python CLI branching-narrative game (3 routes, <code>moral</code>/<code>clue</code> stats, ANSI color-coding) built with <strong>Davin Varian Ikhbar</strong> as team <strong>Lovebird-GPU-RTX-6767-UHD</strong>. Passed city-level selection.
               </p>
               <div class="git-inline-links" style="display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:0.45rem;">
                 <a href="https://github.com/4asec/Lovebird-GPU-RTX-6767-UHD" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[github ↗]</a>
-                <a href="http://www.youtube.com/watch?v=k9v-ST_662k" target="_blank" rel="noopener noreferrer" class="cert-proof-link">[demo video ↗]</a>
+                <a href="http://www.youtube.com/watch?v=k9v-ST_662k" target="_blank" rel="noopener noreferrer" class="cert-proof-link" data-i18n="btn.demo">[demo video ↗]</a>
               </div>
             </div>
           </div>
@@ -447,8 +450,8 @@
                 <span class="git-period">2024 — 2026</span>
                 <span class="git-branch">feat/hardware</span>
               </div>
-              <h3 class="git-title">GestureGlove — IoT Sign-Language Glove (Best-in-Cohort)</h3>
-              <p class="git-desc">
+              <h3 class="git-title" data-i18n="tl.glove.title">GestureGlove — IoT Sign-Language Glove (Best-in-Cohort)</h3>
+              <p class="git-desc" data-i18n-html="tl.glove.desc">
                 Arduino Nano &amp; flex-sensor assistive glove prototype awarded <strong>Best-in-Cohort</strong> at SMAN 01 Batu. Source at <a href="https://github.com/4asec/GestureGlove" target="_blank" rel="noopener noreferrer" class="tree-inline-link">4asec/GestureGlove</a>.
               </p>
             </div>
@@ -468,8 +471,8 @@
                 <span class="git-period">2023 — 2026</span>
                 <span class="git-branch">tag: sman01-batu</span>
               </div>
-              <h3 class="git-title">SMAN 01 Batu — Karate &amp; Student Organizations</h3>
-              <p class="git-desc">
+              <h3 class="git-title" data-i18n="tl.karate.title">SMAN 01 Batu — Karate &amp; Student Organizations</h3>
+              <p class="git-desc" data-i18n-html="tl.karate.desc">
                 Active across 6 student organizations (including <strong>Pramuka</strong> &amp; <strong>Koperasi Sekolah</strong>) and regional-to-international <strong>Karate</strong> medals, including <strong>Juara 1 Kumite</strong> at <em>UNESA Rector Cup 2</em>.
               </p>
             </div>
@@ -482,7 +485,7 @@
     <section class="cli-section" id="certs" aria-labelledby="certsHeading">
       <div class="section-head reveal">
         <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> ls -d ./certs/*/</div>
-        <h2 id="certsHeading" class="section-title">CERTIFICATIONS &amp; ACHIEVEMENTS</h2>
+        <h2 id="certsHeading" class="section-title" data-i18n="certs.title">CERTIFICATIONS &amp; ACHIEVEMENTS</h2>
       </div>
 
       <div class="cert-decks reveal" id="certDecks">
@@ -497,9 +500,9 @@
             <div class="deck-title-row">
               <span class="deck-name">sports/</span>
               <span class="deck-sep">·</span>
-              <span class="deck-count">6 files</span>
+              <span class="deck-count" data-i18n="certs.sports.count">6 files</span>
             </div>
-            <div class="deck-sub">Karate championships (2021–2024)</div>
+            <div class="deck-sub" data-i18n="certs.sports.sub">Karate championships (2021–2024)</div>
           </div>
           <ul class="sr-only">
             <li>International Karate UNESA Rector Cup 2 — Juara 1 Kumite (Universitas Negeri Surabaya, 2024)</li>
@@ -530,9 +533,9 @@
             <div class="deck-title-row">
               <span class="deck-name">tech/</span>
               <span class="deck-sep">·</span>
-              <span class="deck-count">3 files</span>
+              <span class="deck-count" data-i18n="certs.tech.count">3 files</span>
             </div>
-            <div class="deck-sub">Hackathon &amp; hardware awards (2025–2026)</div>
+            <div class="deck-sub" data-i18n="certs.tech.sub">Hackathon &amp; hardware awards (2025–2026)</div>
           </div>
           <ul class="sr-only">
             <li>explorAItion Chapter Malang — Most Creative Prototype (Garuda Spark Innovation Hub — KOMDIGI RI, 2026)</li>
@@ -560,9 +563,9 @@
             <div class="deck-title-row">
               <span class="deck-name">research/</span>
               <span class="deck-sep">·</span>
-              <span class="deck-count">2 files</span>
+              <span class="deck-count" data-i18n="certs.research.count">2 files</span>
             </div>
-            <div class="deck-sub">Security research &amp; proposal (2025–2026)</div>
+            <div class="deck-sub" data-i18n="certs.research.sub">Security research &amp; proposal (2025–2026)</div>
           </div>
           <ul class="sr-only">
             <li>OPSI Research — X:PLOIT (OPSI / Kemendikbud, 2025)</li>
@@ -576,7 +579,7 @@
     <section class="cli-section" id="contact" aria-labelledby="contactHeading">
       <div class="section-head reveal">
         <div class="cmd-line"><span class="prompt-green">4asec@polinema:~$</span> cat contact.json</div>
-        <h2 id="contactHeading" class="section-title">CONTACT</h2>
+        <h2 id="contactHeading" class="section-title" data-i18n="contact.title">CONTACT</h2>
       </div>
 
       <pre class="json-block reveal"><code><span class="j-dim">{</span>
@@ -589,8 +592,8 @@
 <span class="j-dim">}</span></code></pre>
 
       <div class="contact-actions reveal">
-        <button type="button" class="cli-link-btn" id="copyEmailBtn" data-email="raffadanendraa@gmail.com">[copy email]</button>
-        <a href="mailto:raffadanendraa@gmail.com" class="cli-link-btn">[send mail]</a>
+        <button type="button" class="cli-link-btn" id="copyEmailBtn" data-email="raffadanendraa@gmail.com" data-i18n="contact.copy">[copy email]</button>
+        <a href="mailto:raffadanendraa@gmail.com" class="cli-link-btn" data-i18n="contact.send">[send mail]</a>
         <a href="https://github.com/4asec" target="_blank" rel="noopener noreferrer" class="cli-link-btn">[github ↗]</a>
         <a href="https://www.linkedin.com/in/raffa-danendra/" target="_blank" rel="noopener noreferrer" class="cli-link-btn">[linkedin ↗]</a>
       </div>
@@ -598,7 +601,7 @@
       <!-- Compact Interactive CLI -->
       <div class="mini-shell reveal" aria-label="Interactive Terminal Prompt">
         <div class="mini-shell-out" id="terminalOutput" role="log" aria-live="polite">
-          <div class="term-line term-dim">Type <code>help</code> to run quick commands (whoami, about, projects, open &lt;slug&gt;, certs, contact, clear).</div>
+          <div class="term-line term-dim" data-i18n-html="shell.hint">Type <code>help</code> to run quick commands (whoami, about, projects, open &lt;slug&gt;, certs, contact, clear).</div>
         </div>
         <form class="mini-shell-form" id="terminalForm" autocomplete="off">
           <label for="terminalInput" class="mini-prompt">guest@4asec:~$</label>
@@ -625,7 +628,7 @@
     <div class="cli-modal-backdrop" data-close-modal></div>
     <div class="modal-readme-shell">
       <div class="modal-readme-closebar">
-        <span class="modal-close-hint">esc / click outside to close</span>
+        <span class="modal-close-hint" data-i18n="modal.hint">esc / click outside to close</span>
         <button type="button" class="modal-close-x" id="modalCloseBtn" aria-label="Close project detail">[×]</button>
       </div>
       <div id="modalCardHost"></div>
@@ -637,7 +640,7 @@
     <div class="cli-modal-backdrop" data-close-cert-modal></div>
     <div class="modal-readme-shell cert-modal-shell">
       <div class="modal-readme-closebar">
-        <span class="modal-close-hint">esc / click outside to close</span>
+        <span class="modal-close-hint" data-i18n="modal.hint">esc / click outside to close</span>
         <button type="button" class="modal-close-x" id="certListCloseBtn" aria-label="Close certificate category">[×]</button>
       </div>
       <div class="readme-card">
@@ -672,8 +675,8 @@
           <div class="lb-title" id="lightboxTitle"></div>
           <div class="lb-head-actions">
             <a href="#" target="_blank" rel="noopener noreferrer" class="cert-proof-link lb-repo-link" id="lightboxRepoLink" hidden>[github ↗]</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="cert-proof-link lb-live-link" id="lightboxLiveLink" hidden>[live demo ↗]</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="cert-proof-link lb-pdf-link" id="lightboxPdfLink" hidden>[open pdf ↗]</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="cert-proof-link lb-live-link" id="lightboxLiveLink" hidden data-i18n="btn.live">[live demo ↗]</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="cert-proof-link lb-pdf-link" id="lightboxPdfLink" hidden data-i18n="btn.pdf">[open pdf ↗]</a>
           </div>
         </div>
         <div class="lb-sub" id="lightboxSub"></div>
@@ -681,9 +684,9 @@
         <div class="lb-desc" id="lightboxDesc" hidden></div>
       </div>
       <div class="lightbox-nav" id="lightboxNav" hidden>
-        <button type="button" class="lb-nav-btn" id="lbPrevBtn" aria-label="Previous certificate">← prev</button>
+        <button type="button" class="lb-nav-btn" id="lbPrevBtn" aria-label="Previous certificate" data-i18n="lb.prev">← prev</button>
         <span class="lb-counter" id="lbCounter">1 / 1</span>
-        <button type="button" class="lb-nav-btn" id="lbNextBtn" aria-label="Next certificate">next →</button>
+        <button type="button" class="lb-nav-btn" id="lbNextBtn" aria-label="Next certificate" data-i18n="lb.next">next →</button>
       </div>
       <div class="lightbox-thumbs" id="lightboxThumbs" hidden></div>
     </div>
@@ -691,6 +694,6 @@
 
   <div class="cli-toast" id="cliToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
