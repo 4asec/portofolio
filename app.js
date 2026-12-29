@@ -779,6 +779,34 @@
     });
   }
 
+  let langGlitchTimer = null;
+
+  function triggerLangGlitch() {
+    if (prefersReducedMotion) return;
+    const targets = Array.from(document.querySelectorAll("[data-i18n], [data-i18n-html]"));
+    if (projectModal && !projectModal.hidden && modalCardHost) targets.push(modalCardHost);
+    if (certListModal && !certListModal.hidden && certListModalBody) targets.push(certListModalBody);
+    if (lightboxModal && !lightboxModal.hidden && lightboxMeta) targets.push(lightboxMeta);
+
+    if (langGlitchTimer) {
+      clearTimeout(langGlitchTimer);
+      langGlitchTimer = null;
+    }
+
+    targets.forEach((el) => {
+      el.classList.remove("i18n-glitching");
+      void el.offsetWidth;
+      el.classList.add("i18n-glitching");
+    });
+
+    langGlitchTimer = setTimeout(() => {
+      document.querySelectorAll(".i18n-glitching").forEach((el) => {
+        el.classList.remove("i18n-glitching");
+      });
+      langGlitchTimer = null;
+    }, 220);
+  }
+
   function setLanguage(lang) {
     if (lang !== "en" && lang !== "id") return;
     currentLang = lang;
@@ -793,6 +821,7 @@
     if (activeGalleryItems.length > 0 && lightboxModal && !lightboxModal.hidden) {
       renderGallerySlide();
     }
+    triggerLangGlitch();
   }
 
   document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {

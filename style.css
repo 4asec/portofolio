@@ -2919,3 +2919,37 @@ body::before {
     transition: none;
   }
 }
+
+/* v21: Subtle 220ms terminal glitch transition on EN/ID toggle */
+@keyframes cliLangGlitch {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 0 6px rgba(0, 255, 65, 0.45);
+  }
+  25% {
+    opacity: 0.35;
+    transform: translateX(-1.5px);
+    text-shadow: -1px 0 rgba(245, 158, 11, 0.45), 1px 0 rgba(0, 255, 65, 0.45);
+  }
+  55% {
+    opacity: 0.88;
+    transform: translateX(1.5px);
+    text-shadow: 0 0 6px rgba(0, 255, 65, 0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: none;
+  }
+}
+
+.i18n-glitching {
+  animation: cliLangGlitch 220ms steps(2, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .i18n-glitching {
+    animation: none;
+  }
+}
